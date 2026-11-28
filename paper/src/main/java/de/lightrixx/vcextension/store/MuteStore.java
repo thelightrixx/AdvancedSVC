@@ -6,14 +6,12 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.io.File;
 import java.io.IOException;
 import java.util.Map;
+import java.util.HashMap;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Speichert Voice-Mutes.
- * Key: Spieler-UUID. Value: MuteEintrag mit Scope (Gruppenname klein geschrieben oder "*").
- * Scope "*" = everywhere (Proximity + alle Gruppen).
- * Optional: Ablaufzeit (0 = permanent bis unmute).
+ * Pro Spieler gilt ein Mute: für eine Gruppe oder mit Scope "*" überall.
+ * expiresAt=0 bedeutet dauerhaft bis zum Aufheben.
  */
 public final class MuteStore {
 
@@ -26,7 +24,7 @@ public final class MuteStore {
     public static final String EVERYWHERE = "*";
 
     private final JavaPlugin plugin;
-    private final Map<UUID, MuteEntry> mutes = new ConcurrentHashMap<>();
+    private volatile Map<UUID, MuteEntry> mutes = Map.of();
     private File file;
 
     public MuteStore(JavaPlugin plugin) {
@@ -34,33 +32,49 @@ public final class MuteStore {
     }
 
     public synchronized void load() {
+        mutes = readEntries();
+    }
+
+    public synchronized Map<UUID, MuteEntry> readEntries() {
         file = new File(plugin.getDataFolder(), "mutes.yml");
-        mutes.clear();
         if (!file.exists()) {
-            return;
+            return Map.of();
         }
         YamlConfiguration cfg = YamlDateien.laden(file);
+        Map<UUID, MuteEntry> loaded = new HashMap<>();
         for (String key : cfg.getKeys(false)) {
             try {
                 UUID id = UUID.fromString(key);
-                String scope = cfg.getString(key + ".scope", EVERYWHERE);
-                long expires = cfg.getLong(key + ".expiresAt", 0L);
-                String reason = cfg.getString(key + ".reason", "");
-                String by = cfg.getString(key + ".by", "");
-                mutes.put(id, new MuteEntry(normalizeScope(scope), expires, reason, by));
+                if (!id.toString().equalsIgnoreCase(key) || !cfg.isConfigurationSection(key)) {
+                    throw new IllegalArgumentException("Ungültiger Strafeneintrag: " + key);
+                }
+                String scope = YamlDateien.text(cfg, key + ".scope", EVERYWHERE);
+                long expires = YamlDateien.ablauf(cfg, key);
+                String reason = YamlDateien.text(cfg, key + ".reason", "");
+                String by = YamlDateien.text(cfg, key + ".by", "");
+                loaded.put(id, new MuteEntry(normalizeScope(scope), expires, reason, by));
             } catch (IllegalArgumentException failure) {
-                plugin.getSLF4JLogger().warn("Ungültiger UUID-Eintrag wird übersprungen: {}", key, failure);
+                throw new IllegalStateException("mutes.yml enthält einen ungültigen Eintrag: " + key + ". Datei und bisheriger Speicherstand bleiben erhalten.", failure);
             }
         }
-        purgeExpired();
+        return Map.copyOf(loaded);
+    }
+
+    public synchronized void useLoadedEntries(Map<UUID, MuteEntry> loaded) {
+        mutes = Map.copyOf(loaded);
     }
 
     public synchronized void save() {
+        persist(mutes);
+    }
+
+    private void persist(Map<UUID, MuteEntry> pending) {
+        Map<UUID, MuteEntry> next = Map.copyOf(pending);
         if (file == null) {
             file = new File(plugin.getDataFolder(), "mutes.yml");
         }
         YamlConfiguration cfg = new YamlConfiguration();
-        for (Map.Entry<UUID, MuteEntry> e : mutes.entrySet()) {
+        for (Map.Entry<UUID, MuteEntry> e : next.entrySet()) {
             String key = e.getKey().toString();
             cfg.set(key + ".scope", e.getValue().scope());
             cfg.set(key + ".expiresAt", e.getValue().expiresAt());
@@ -70,9 +84,10 @@ public final class MuteStore {
         try {
             YamlDateien.speichern(cfg, file);
         } catch (IOException e) {
-            plugin.getSLF4JLogger().warn("mutes.yml konnte nicht gespeichert werden: " + e.getMessage());
+            plugin.getSLF4JLogger().warn("mutes.yml konnte nicht gespeichert werden. Die Änderung wurde verworfen.", e);
             throw new IllegalStateException("Voice-Strafen konnten nicht dauerhaft gespeichert werden.", e);
         }
+        mutes = next;
     }
 
     public static String normalizeScope(String scope) {
@@ -91,8 +106,9 @@ public final class MuteStore {
     }
 
     public synchronized void mute(UUID player, String scope, long expiresAt, String reason, String by) {
-        mutes.put(player, new MuteEntry(normalizeScope(scope), expiresAt, reason == null ? "" : reason, by == null ? "" : by));
-        save();
+        Map<UUID, MuteEntry> pending = new HashMap<>(mutes);
+        pending.put(player, new MuteEntry(normalizeScope(scope), expiresAt, reason == null ? "" : reason, by == null ? "" : by));
+        persist(pending);
     }
 
     public synchronized boolean unmute(UUID player, String scope) {
@@ -101,32 +117,27 @@ public final class MuteStore {
             return false;
         }
         if (scope != null && scope.equalsIgnoreCase("all")) {
-            mutes.remove(player);
-            save();
-            return true;
+            return unmuteAll(player);
         }
         String norm = normalizeScope(scope);
         if (EVERYWHERE.equals(norm)) {
             // "everywhere" entfernt nur Everywhere-Mutes; für alles "all" nutzen.
             if (EVERYWHERE.equals(current.scope())) {
-                mutes.remove(player);
-                save();
-                return true;
+                return unmuteAll(player);
             }
             return false;
         }
         if (current.scope().equals(norm)) {
-            mutes.remove(player);
-            save();
-            return true;
+            return unmuteAll(player);
         }
         return false;
     }
 
-    public boolean unmuteAll(UUID player) {
-        boolean removed = mutes.remove(player) != null;
+    public synchronized boolean unmuteAll(UUID player) {
+        Map<UUID, MuteEntry> pending = new HashMap<>(mutes);
+        boolean removed = pending.remove(player) != null;
         if (removed) {
-            save();
+            persist(pending);
         }
         return removed;
     }
@@ -137,15 +148,18 @@ public final class MuteStore {
     }
 
     public Map<UUID, MuteEntry> snapshot() {
-        purgeExpired();
-        return Map.copyOf(mutes);
+        long now = System.currentTimeMillis();
+        Map<UUID, MuteEntry> active = new HashMap<>(mutes);
+        active.values().removeIf(entry -> entry.expired(now));
+        return Map.copyOf(active);
     }
 
     public synchronized void purgeExpired() {
         long now = System.currentTimeMillis();
-        boolean changed = mutes.entrySet().removeIf(e -> e.getValue().expired(now));
+        Map<UUID, MuteEntry> pending = new HashMap<>(mutes);
+        boolean changed = pending.entrySet().removeIf(e -> e.getValue().expired(now));
         if (changed) {
-            save();
+            persist(pending);
         }
     }
 }

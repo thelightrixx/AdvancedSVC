@@ -33,8 +33,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.HashMap;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 /** Hauptklasse der Simple-Voice-Chat-Admin-Erweiterung. */
 public final class VcExtensionPlugin extends JavaPlugin implements Listener {
@@ -43,12 +43,14 @@ public final class VcExtensionPlugin extends JavaPlugin implements Listener {
     private BanStore banStore;
     private VoiceManager voiceManager;
     private final TimeParser timeParser = new TimeParser();
-    private final Map<UUID, String> nameCache = new ConcurrentHashMap<>();
+    private volatile Map<UUID, String> nameCache = Map.of();
     private File namesFile;
+    private volatile YamlConfiguration settings;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        reloadSettings();
         getDataFolder().mkdirs();
 
         muteStore = new MuteStore(this);
@@ -101,13 +103,13 @@ public final class VcExtensionPlugin extends JavaPlugin implements Listener {
 
         getServer().getPluginManager().registerEvents(this, this);
 
-        // Minütlicher Cleanup für abgelaufene Mutes/Bans.
+        // Dateiänderungen nicht auf dem Voice-Paketpfad ausführen.
         getServer().getScheduler().runTaskTimerAsynchronously(this, () -> {
             try {
                 muteStore.purgeExpired();
                 banStore.purgeExpired();
             } catch (Exception e) {
-                getSLF4JLogger().warn("Cleanup fehlgeschlagen: " + e.getMessage());
+                getSLF4JLogger().warn("Abgelaufene Voice-Strafen konnten nicht aus den Dateien entfernt werden.", e);
             }
         }, 1200L, 1200L);
 
@@ -154,24 +156,42 @@ public final class VcExtensionPlugin extends JavaPlugin implements Listener {
         return timeParser;
     }
 
+    public YamlConfiguration settings() {
+        return settings;
+    }
+
+    public void reloadSettings() {
+        settings = VcEinstellungen.laden(new File(getDataFolder(), "config.yml"), getResource("config.yml"));
+    }
+
+    public void reloadAll() {
+        // Erst alle drei Dateien lesen. Ein Fehler in bans.yml darf keine halbe Übernahme auslösen.
+        var nextSettings = VcEinstellungen.laden(new File(getDataFolder(), "config.yml"), getResource("config.yml"));
+        synchronized (muteStore) {
+            synchronized (banStore) {
+                var nextMutes = muteStore.readEntries();
+                var nextBans = banStore.readEntries();
+                muteStore.useLoadedEntries(nextMutes);
+                banStore.useLoadedEntries(nextBans);
+                settings = nextSettings;
+            }
+        }
+    }
+
     public Component msg(String key) {
-        String prefix = getConfig().getString("prefix", "");
-        String raw = getConfig().getString(key, key);
+        String prefix = settings().getString("prefix", "");
+        String raw = settings().getString(key, key);
         return Nachrichten.text((prefix + raw).replace("{prefix}", prefix));
     }
 
     public Component msg(String key, Map<String, String> placeholders) {
-        Component result = msg(key);
-        for (Map.Entry<String, String> entry : placeholders.entrySet()) {
-            String replacement = entry.getValue() == null ? "" : entry.getValue();
-            result = result.replaceText(builder -> builder.matchLiteral("{" + entry.getKey() + "}")
-                    .replacement(Component.text(replacement)));
-        }
-        return result;
+        String prefix = settings().getString("prefix", "");
+        String raw = settings().getString(key, key);
+        return Nachrichten.text((prefix + raw).replace("{prefix}", prefix), placeholders);
     }
 
     public String defaultReason() {
-        return getConfig().getString("default-reason", "Kein Grund angegeben");
+        return settings().getString("default-reason", "Kein Grund angegeben");
     }
 
     // ---------- Spieler-Auflösung (online + offline) ----------
@@ -210,13 +230,16 @@ public final class VcExtensionPlugin extends JavaPlugin implements Listener {
         return null;
     }
 
-    public void remember(UUID id, String name) {
+    public synchronized void remember(UUID id, String name) {
         if (id == null || name == null) {
             return;
         }
-        String prev = nameCache.put(id, name);
-        if (!name.equals(prev)) {
-            saveNameCache();
+        if (!name.equals(nameCache.get(id))) {
+            Map<UUID, String> pending = new HashMap<>(nameCache);
+            pending.put(id, name);
+            if (saveNameCache(pending)) {
+                nameCache = Map.copyOf(pending);
+            }
         }
     }
 
@@ -229,33 +252,41 @@ public final class VcExtensionPlugin extends JavaPlugin implements Listener {
         return off.getName() != null ? off.getName() : id.toString().substring(0, 8);
     }
 
-    private void loadNameCache() {
+    private synchronized void loadNameCache() {
         namesFile = new File(getDataFolder(), "names.yml");
         if (!namesFile.exists()) {
             return;
         }
         YamlConfiguration cfg = YamlDateien.laden(namesFile);
+        Map<UUID, String> loaded = new HashMap<>();
         for (String key : cfg.getKeys(false)) {
             try {
-                nameCache.put(UUID.fromString(key), cfg.getString(key, key));
+                UUID id = UUID.fromString(key);
+                if (!id.toString().equalsIgnoreCase(key) || !cfg.isString(key) || cfg.getString(key).isBlank()) {
+                    throw new IllegalArgumentException("Ungültiger Namenseintrag: " + key);
+                }
+                loaded.put(id, cfg.getString(key));
             } catch (IllegalArgumentException failure) {
-                getSLF4JLogger().warn("Ungültiger UUID-Eintrag wird übersprungen: {}", key, failure);
+                throw new IllegalStateException("names.yml enthält einen ungültigen Eintrag: " + key + ". Die Datei bleibt erhalten.", failure);
             }
         }
+        nameCache = Map.copyOf(loaded);
     }
 
-    private void saveNameCache() {
+    private boolean saveNameCache(Map<UUID, String> pending) {
         if (namesFile == null) {
             namesFile = new File(getDataFolder(), "names.yml");
         }
         YamlConfiguration cfg = new YamlConfiguration();
-        for (Map.Entry<UUID, String> e : nameCache.entrySet()) {
+        for (Map.Entry<UUID, String> e : pending.entrySet()) {
             cfg.set(e.getKey().toString(), e.getValue());
         }
         try {
             YamlDateien.speichern(cfg, namesFile);
+            return true;
         } catch (IOException e) {
-            getSLF4JLogger().warn("names.yml konnte nicht gespeichert werden: " + e.getMessage());
+            getSLF4JLogger().warn("names.yml konnte nicht gespeichert werden. Der bisherige Namenscache bleibt erhalten.", e);
+            return false;
         }
     }
 

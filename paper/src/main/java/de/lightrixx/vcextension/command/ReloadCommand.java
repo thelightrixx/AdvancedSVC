@@ -9,7 +9,7 @@ import org.bukkit.command.TabCompleter;
 
 import java.util.List;
 
-/** /vc-reload – Config + Mutes + Bans neu laden. */
+/** /vc-reload lädt Einstellungen, Mutes und Bans nach vollständiger Leseprüfung. */
 public final class ReloadCommand implements CommandExecutor, TabCompleter {
 
     private final VcExtensionPlugin plugin;
@@ -20,9 +20,13 @@ public final class ReloadCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        plugin.reloadConfig();
-        plugin.mutes().load();
-        plugin.bans().load();
+        try {
+            plugin.reloadAll();
+        } catch (IllegalStateException failure) {
+            plugin.getSLF4JLogger().warn("VcExtension konnte die Dateien nicht neu laden.", failure);
+            sender.sendMessage(Nachrichten.text("<red>Die Dateien konnten nicht geladen werden. Der bisherige Stand gilt weiter; Details stehen im Serverlog."));
+            return true;
+        }
         sender.sendMessage(Nachrichten.text("<green>VcExtension neu geladen."));
         return true;
     }

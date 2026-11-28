@@ -80,4 +80,11 @@ public final class TimeParser {
             default -> -1L;
         };
     }
+
+    public static long expiresAt(long now, long duration) {
+        if (now < 0 || duration <= 0) {
+            throw new IllegalArgumentException("Der Zeitpunkt und die Dauer müssen positiv sein.");
+        }
+        return Math.addExact(now, duration);
+    }
 }

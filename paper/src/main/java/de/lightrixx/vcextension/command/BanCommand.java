@@ -18,7 +18,7 @@ import java.util.Map;
 
 /**
  * /vc-ban &lt;Spieler&gt; &lt;Dauer|perm&gt; [Grund].
- * Fehlt die Dauer oder ist sie ungültig, wird default-ban-duration aus der Config genutzt.
+ * Ohne Dauer gilt default-ban-duration. Ein Grund darf direkt nach dem Namen folgen.
  * Blockiert Sprechen (Proximity + Gruppe) und Gruppenbeitritt bis zum Ablauf.
  */
 public final class BanCommand implements CommandExecutor, TabCompleter {
@@ -37,7 +37,7 @@ public final class BanCommand implements CommandExecutor, TabCompleter {
         }
         OfflinePlayer target = plugin.resolve(args[0]);
         if (target == null) {
-            sender.sendMessage(Nachrichten.text("<red>Spieler '" + args[0] + "' wurde noch nie gesehen."));
+            sender.sendMessage(Nachrichten.text("<red>Spieler '{name}' ist auf diesem Server nicht bekannt.", Map.of("name", args[0])));
             return true;
         }
         plugin.remember(target.getUniqueId(), target.getName() != null ? target.getName() : args[0]);
@@ -50,53 +50,54 @@ public final class BanCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        // Dauer + Grund auflösen
+        int reasonStart = 1;
+        TimeParser.Result parsed = plugin.timeParser().parse(
+                plugin.settings().getString("default-ban-duration", "1h"));
+        if (args.length >= 2) {
+            TimeParser.Result explicit = plugin.timeParser().parse(args[1]);
+            if (!(explicit instanceof TimeParser.Result.Invalid)) {
+                parsed = explicit;
+                reasonStart = 2;
+            } else if (args[1].matches("[+\\-]?[0-9].*")) {
+                sender.sendMessage(Nachrichten.text("<red>Ungültige Dauer. Beispiel: 30m, 1h30m oder perm."));
+                return true;
+            }
+        }
+        if (parsed instanceof TimeParser.Result.Invalid) {
+            sender.sendMessage(Nachrichten.text("<red>default-ban-duration in config.yml ist ungültig."));
+            return true;
+        }
         long expiresAt;
         String durationDisplay;
-        String reason;
-        if (args.length >= 2) {
-            TimeParser.Result parsed = plugin.timeParser().parse(args[1]);
-            if (parsed instanceof TimeParser.Result.Duration d) {
-                expiresAt = System.currentTimeMillis() + d.millis();
-                durationDisplay = DurationFormat.formatDuration(d.millis());
-                reason = join(args, 2);
-                // Max-Dauer prüfen
-                TimeParser.Result maxParsed = plugin.timeParser().parse(
-                        plugin.getConfig().getString("max-ban-duration", "30d"));
-                if (maxParsed instanceof TimeParser.Result.Duration max && d.millis() > max.millis()) {
-                    sender.sendMessage(Nachrichten.text("<red>Maximale Ban-Dauer ist "
-                            + DurationFormat.formatDuration(max.millis()) + "."));
-                    return true;
-                }
-            } else if (parsed instanceof TimeParser.Result.Permanent) {
-                expiresAt = 0L;
-                durationDisplay = "permanent";
-                reason = join(args, 2);
-            } else {
-                // args[1] ist kein gültiger Dauerwert → Default-Dauer + Grund ab args[1]
-                TimeParser.Result def = plugin.timeParser().parse(
-                        plugin.getConfig().getString("default-ban-duration", "1h"));
-                if (def instanceof TimeParser.Result.Duration dd) {
-                    expiresAt = System.currentTimeMillis() + dd.millis();
-                    durationDisplay = DurationFormat.formatDuration(dd.millis());
-                } else {
-                    expiresAt = System.currentTimeMillis() + 3600_000L;
-                    durationDisplay = "1h";
-                }
-                reason = join(args, 1);
+        if (parsed instanceof TimeParser.Result.Permanent) {
+            if (!sender.hasPermission("vc-extension.ban.perm")) {
+                sender.sendMessage(Nachrichten.text("<red>Für dauerhafte Voice-Bans fehlt dir vc-extension.ban.perm."));
+                return true;
             }
+            expiresAt = 0L;
+            durationDisplay = "permanent";
         } else {
-            TimeParser.Result def = plugin.timeParser().parse(
-                    plugin.getConfig().getString("default-ban-duration", "1h"));
-            if (def instanceof TimeParser.Result.Duration dd) {
-                expiresAt = System.currentTimeMillis() + dd.millis();
-                durationDisplay = DurationFormat.formatDuration(dd.millis());
-            } else {
-                expiresAt = System.currentTimeMillis() + 3600_000L;
-                durationDisplay = "1h";
+            long duration = ((TimeParser.Result.Duration) parsed).millis();
+            TimeParser.Result maximum = plugin.timeParser().parse(
+                    plugin.settings().getString("max-ban-duration", "30d"));
+            if (maximum instanceof TimeParser.Result.Invalid) {
+                sender.sendMessage(Nachrichten.text("<red>max-ban-duration in config.yml ist ungültig."));
+                return true;
             }
-            reason = "";
+            if (maximum instanceof TimeParser.Result.Duration max && duration > max.millis()) {
+                sender.sendMessage(Nachrichten.text("<red>Ein Voice-Ban darf höchstens {duration} dauern.",
+                        Map.of("duration", DurationFormat.formatDuration(max.millis()))));
+                return true;
+            }
+            try {
+                expiresAt = TimeParser.expiresAt(System.currentTimeMillis(), duration);
+            } catch (ArithmeticException failure) {
+                sender.sendMessage(Nachrichten.text("<red>Diese Dauer ist zu groß."));
+                return true;
+            }
+            durationDisplay = DurationFormat.formatDuration(duration);
         }
+        String reason = join(args, reasonStart);
         if (reason.isBlank()) {
             reason = plugin.defaultReason();
         }
@@ -111,7 +112,12 @@ public final class BanCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        plugin.bans().ban(target.getUniqueId(), expiresAt, reason, sender.getName());
+        try {
+            plugin.bans().ban(target.getUniqueId(), expiresAt, reason, sender.getName());
+        } catch (IllegalStateException failure) {
+            sender.sendMessage(Nachrichten.text("<red>Die Änderung konnte nicht gespeichert werden. Der bisherige Stand gilt weiter; Details stehen im Serverlog."));
+            return true;
+        }
         // Sofort aus der Gruppe werfen (wenn Voice bereit und verbunden)
         if (plugin.voice().api() != null) {
             plugin.voice().leaveGroup(target.getUniqueId());

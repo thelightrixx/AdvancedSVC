@@ -28,6 +28,7 @@ SOFTWARE.
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VcExtension Handbuch</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2028%2028%22%3E%3Crect%20width%3D%2228%22%20height%3D%2228%22%20rx%3D%227%22%20fill%3D%22%23b32a70%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%2211%22%20y%3D%224%22%20width%3D%226%22%20height%3D%2212%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M7%2012v2a7%207%200%200%200%2014%200v-2M14%2021v3M10%2024h8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <meta name="description" content="Administration fuer Simple Voice Chat mit Gruppenbeitritt, Mute, Kick und Ban. Deutsches Offline-Handbuch.">
 <script>
 (function(){try{var t=localStorage.getItem(document.documentElement.getAttribute('data-project') + '-theme')||'system';var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.setAttribute('data-pref',t);}catch(e){}})();
@@ -531,6 +532,24 @@ details>div{padding:14px 18px 2px}
 .wk-result.error{color:var(--danger)}
 .plot-plan{display:block;width:100%;height:auto}
 .license-text{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 var(--mono)}
+
+/* Projektfarben: gleiche Oberfläche, eigener Akzent je Plugin. */
+:root[data-project="PunishSystem"]{--accent:#d62a1d;--accent-ink:#b51f14;--accent-soft:#fdeceb;--link:#b51f14;--focus:#b51f14}
+:root[data-project="PunishSystem"][data-theme="dark"]{--accent:#ff6c5d;--accent-ink:#ff8e81;--accent-soft:#2c1714;--link:#ff8e81;--focus:#ff8e81;--chrome-active:#2c1714}
+:root[data-project="EasySpawners"]{--accent:#99620a;--accent-ink:#805000;--accent-soft:#fff3d6;--link:#805000;--focus:#805000}
+:root[data-project="EasySpawners"][data-theme="dark"]{--accent:#e9b74e;--accent-ink:#f5cd7a;--accent-soft:#302510;--link:#f5cd7a;--focus:#f5cd7a;--chrome-active:#302510}
+:root[data-project="FakeName"]{--accent:#7544bd;--accent-ink:#6630a6;--accent-soft:#f2eafd;--link:#6630a6;--focus:#6630a6}
+:root[data-project="FakeName"][data-theme="dark"]{--accent:#ac8bed;--accent-ink:#c2a6f5;--accent-soft:#291d3b;--link:#c2a6f5;--focus:#c2a6f5;--chrome-active:#291d3b}
+:root[data-project="ItemLock"]{--accent:#2563b3;--accent-ink:#184e91;--accent-soft:#e8f1fd;--link:#184e91;--focus:#184e91}
+:root[data-project="ItemLock"][data-theme="dark"]{--accent:#75b2ff;--accent-ink:#9cc8ff;--accent-soft:#17283e;--link:#9cc8ff;--focus:#9cc8ff;--chrome-active:#17283e}
+:root[data-project="RulesBook"]{--accent:#b34b0b;--accent-ink:#923c08;--accent-soft:#fff0e7;--link:#923c08;--focus:#923c08}
+:root[data-project="RulesBook"][data-theme="dark"]{--accent:#ffab72;--accent-ink:#ffc49e;--accent-soft:#362216;--link:#ffc49e;--focus:#ffc49e;--chrome-active:#362216}
+:root[data-project="ServerMonitor"]{--accent:#087784;--accent-ink:#08616c;--accent-soft:#e5f6f8;--link:#08616c;--focus:#08616c}
+:root[data-project="ServerMonitor"][data-theme="dark"]{--accent:#58d1df;--accent-ink:#88e1eb;--accent-soft:#102e33;--link:#88e1eb;--focus:#88e1eb;--chrome-active:#102e33}
+:root[data-project="SimplePlots"]{--accent:#187850;--accent-ink:#12613f;--accent-soft:#e8f5ee;--link:#12613f;--focus:#12613f}
+:root[data-project="SimplePlots"][data-theme="dark"]{--accent:#67d6a0;--accent-ink:#86e3b5;--accent-soft:#112a20;--link:#86e3b5;--focus:#86e3b5;--chrome-active:#112a20}
+:root[data-project="VcExtension"]{--accent:#b32a70;--accent-ink:#96205d;--accent-soft:#fce8f2;--link:#96205d;--focus:#96205d}
+:root[data-project="VcExtension"][data-theme="dark"]{--accent:#f68dbd;--accent-ink:#ffaed1;--accent-soft:#331a28;--link:#ffaed1;--focus:#ffaed1;--chrome-active:#331a28}
 </style>
 </head>
 <body>
@@ -541,8 +560,8 @@ details>div{padding:14px 18px 2px}
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Navigation öffnen" aria-controls="sidebar" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
   </button>
-  <button class="brand" id="brand" aria-label="Zur Startseite des Handbuchs"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#d62a1d"/><text x="14" y="20" text-anchor="middle" fill="#fff" font-size="18" font-family="sans-serif">V</text></svg>VcExtension <small>Handbuch</small></button>
-  <span class="ver">v1.1.0</span>
+  <button class="brand" id="brand" aria-label="Zur Startseite des Handbuchs"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#b32a70"/><g fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="4" width="6" height="12" rx="3"/><path d="M7 12v2a7 7 0 0 0 14 0v-2M14 21v3M10 24h8"/></g></svg>VcExtension <small>Handbuch</small></button>
+  <span class="ver">v1.1.1</span>
   <div class="grow"></div>
   <button class="search-btn" id="searchBtn" aria-label="Handbuch durchsuchen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -563,129 +582,120 @@ details>div{padding:14px 18px 2px}
 <!-- =============================== START =============================== -->
 
 <section class="page" data-id="ueberblick" data-title="Überblick" data-group="Start">
-<h1>Überblick</h1>
-<p class="lead">Administration fuer Simple Voice Chat mit Gruppenbeitritt, Mute, Kick und Ban.</p><div class="hero-actions"><a class="hero-action primary" href="#/installation">Einrichten</a><a class="hero-action" href="#/befehle">Befehle</a></div><h2>Erste Schritte</h2><p>Installations- und Versionshinweise zuerst lesen. Die Befehlsreferenz und die vollständige Standardkonfiguration beschreiben den vorliegenden Quellstand.</p><h2 data-anchor="offline">Offline lesen</h2><p>Diese HTML-Datei kann direkt im Browser geöffnet werden. Suche mit Strg+K oder /, Navigation, Farbschema, Schriften und Druckansicht funktionieren ohne Internet. Externe Download- und Quellcode-Links benötigen eine Verbindung.</p>
+<h1>VcExtension</h1><p class="lead">VcExtension ergänzt Simple Voice Chat um Verwaltungsbefehle. Du kannst Gruppen betreten, Spieler aus Gruppen entfernen und Voice-Mutes oder Voice-Bans setzen.</p><p>Die Erweiterung läuft auf dem Server. Die Teilnehmer brauchen weiterhin den passenden Simple-Voice-Chat-Client. Ein Voice-Kick beendet nur die Gruppenmitgliedschaft, nicht die Minecraft-Verbindung.</p><p><a href="#/installation">Installation</a> · <a href="#/schnellstart">Erste Schritte</a> · <a href="#/befehle">Befehle</a></p><h2 data-anchor="offline-lesen">Das Handbuch benutzen</h2><p>Links wählst du ein Thema. Mit <kbd>Strg+K</kbd> oder <kbd>/</kbd> suchst du nach Befehlen und Einstellungen. Du kannst diese Datei auch ohne Internet öffnen und das ganze Handbuch über den Browser drucken.</p>
 </section>
 
 <section class="page" data-id="installation" data-title="Installation und Voraussetzungen" data-group="Start">
-<h1>Installation und Voraussetzungen</h1>
-<p>Download: <a href="https://github.com/thelightrixx/VcExtension/releases/tag/v1.1.0">Release v1.1.0</a>. Installiere genau eine passende Datei in den <code>plugins/</code>-Ordner des Backends.</p><div class="tbl"><table><thead><tr><th>Server</th><th>Java</th><th>Datei</th></tr></thead><tbody><tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><code>VcExtension-v1.1.0-paper-1.21.jar</code></td></tr><tr><td>Paper/Purpur 26.1</td><td>25</td><td><code>VcExtension-v1.1.0-paper.jar</code></td></tr></tbody></table></div><p>Erforderlich: voicechat. Keine optionalen Plugin-Abhängigkeiten. Folia wird nicht unterstützt.</p><h2>Download prüfen</h2><p><code>SHA256SUMS.txt</code> aus demselben Release laden und den Hash mit dem Eintrag für die gewählte JAR vergleichen.</p><pre data-lang="shell">Get-FileHash -Algorithm SHA256 &quot;VcExtension-v1.1.0-paper.jar&quot;
-# Linux: sha256sum DATEI.jar
-# macOS: shasum -a 256 DATEI.jar</pre><ol><li>Server stoppen und vorhandene Plugin-Daten und Welten sichern.</li><li>Alte Plugin-JAR ersetzen; keine zweite Plattformvariante danebenlegen.</li><li>Server regulär starten und Konsole auf Fehler prüfen.</li><li>Rechte vergeben und mit einem Testspieler prüfen.</li></ol>
+<h1>Installation</h1><p>Im <a href="https://github.com/thelightrixx/VcExtension/releases/tag/v1.1.1">Release v1.1.1</a> findest du beide Varianten. Wähle genau eine für deinen Server:</p><div class="tbl"><table><thead><tr><th>Server</th><th>Java</th><th>Datei</th></tr></thead><tbody><tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><code>VcExtension-v1.1.1-paper-1.21.jar</code></td></tr><tr><td>Paper/Purpur 26.1</td><td>25</td><td><code>VcExtension-v1.1.1-paper.jar</code></td></tr></tbody></table></div><p>Zusätzlich muss Simple Voice Chat auf dem Server und auf den Clients laufen. Folia wird nicht unterstützt.</p><h2 data-anchor="download-pruefen">Herunterladen und starten</h2><ol><li>JAR und <code>SHA256SUMS.txt</code> aus demselben Release laden. Den SHA-256-Wert der JAR mit ihrem Eintrag vergleichen.</li><li>Server stoppen und vorhandene Plugin-Daten sichern.</li><li>Die JAR in <code>plugins/</code> legen. Bei einem Update die alte JAR ersetzen.</li><li>Server starten und im Log prüfen, ob das Plugin aktiviert wurde.</li></ol><p>Mit <code>Get-FileHash -Algorithm SHA256 &lt;Dateiname&gt;</code> zeigt PowerShell den Hash an; unter Linux geht das mit <code>sha256sum &lt;Dateiname&gt;</code>, unter macOS mit <code>shasum -a 256 &lt;Dateiname&gt;</code>.</p><p>Danach geht es mit den <a href="#/schnellstart">ersten Schritten</a> weiter.</p>
 </section>
 
 <section class="page" data-id="schnellstart" data-title="Schnellstart" data-group="Start">
-<h1>Schnellstart</h1>
-<p>Nach Installation und Rechtevergabe mit einem Testspieler prüfen:</p><pre data-lang="cmd">/vc-list
-/vc-status Testspieler
-/vc-mute Testspieler everywhere 5m Test
-/vc-unmute Testspieler all</pre><p>Die Wirkung anschließend prüfen und Teständerungen wieder aufheben. Für die Anzeige genügt das eigene Spielerkonto; Voice-Aktionen nur mit einem geeigneten Testaccount ausführen.</p>
+<h1>Eine Voice-Strafe ausprobieren</h1><p>Richte zuerst Simple Voice Chat auf Server und Clients ein. Verwende einen Testspieler, den du für den Test stummschalten darfst. Diese Befehle zeigen die Gruppen, schalten Alex für eine Minute überall stumm und heben den Mute wieder auf:</p><pre data-lang="cmd">/vc-list
+/vc-mute Alex everywhere 1m Test
+/vc-status Alex
+/vc-unmute Alex all</pre><p>Prüfe die Wirkung mit einem zweiten verbundenen Voice-Client. <code>vc-extension.bypass</code> schützt online befindliche Ziele vor Verwaltungsaktionen, solange der ausführende Nutzer dieses Recht nicht ebenfalls hat.</p>
 </section>
 
 <section class="page" data-id="funktionsweise" data-title="Funktionsweise" data-group="Nutzung">
-<h1>Funktionsweise</h1>
-<p>Die Erweiterung registriert sich beim Bukkit-Service von Simple Voice Chat. <code>vc-adminjoin</code> erlaubt den administrativen Gruppenbeitritt, <code>vc-kick</code> verlässt die aktuelle Gruppe. Ein Voice-Kick trennt keinen Spieler vom Minecraft-Server.</p>
-<p>Mutes blockieren Sprache in einer bestimmten Gruppe oder mit <code>everywhere</code> überall. Voice-Bans blockieren Sprache und Gruppenbeitritte. <code>vc-extension.bypass</code> schützt vor Verwaltungsaktionen; die Wildcard enthält diesen Schutz ausdrücklich.</p>
-<p>Dauern können kombiniert werden, etwa <code>1h30m</code>. Unterstützt werden Sekunden, Minuten, Stunden, Tage, Wochen, Monate zu 30 Tagen und Jahre zu 365 Tagen. Ohne Einheit gelten Minuten. <code>perm</code>, <code>permanent</code> und <code>perma</code> bezeichnen eine dauerhafte Strafe. Ungültige Werte und Überläufe werden abgewiesen. Für dauerhafte Bans zusätzlich das vom Befehl geprüfte Recht <code>vc-extension.ban.perm</code> vergeben.</p>
-<p>Simple Voice Chat muss sowohl auf dem Server als auch auf den teilnehmenden Clients eingerichtet sein. Die passende Voicechat-Version für die jeweilige Minecraft-Version separat installieren. Das Plugin liefert keine Client-Mod mit.</p>
+<h1>Mutes, Bans und Gruppen</h1><p>Ein <strong>Mute</strong> unterbindet das Sprechen in einer benannten Gruppe oder mit <code>everywhere</code> überall, einschließlich Umgebungschat. Pro Spieler gibt es genau einen Mute. Ein neuer Mute in einem anderen Bereich ersetzt den bisherigen. Gruppen-Mutes beziehen sich auf den Gruppennamen; eine Umbenennung der Gruppe ändert den gespeicherten Mute nicht.</p><p>Ein <strong>Voice-Ban</strong> blockiert Sprache und Gruppenbeitritte. Beim Setzen wird der Spieler außerdem aus seiner aktuellen Gruppe entfernt, sofern die Voice-Verbindung bereit ist. Ein <strong>Voice-Kick</strong> entfernt ihn einmalig aus der Gruppe.</p><h2 data-anchor="dauern">Dauern angeben</h2><p>Beispiele sind <code>30s</code>, <code>10m</code>, <code>1h30m</code> und <code>7d</code>. Ohne Einheit zählen Minuten. Unterstützt werden auch <code>w</code> für Wochen, <code>mo</code> für 30 Tage und <code>y</code> für 365 Tage. <code>perm</code>, <code>permanent</code> und <code>perma</code> bedeuten dauerhaft.</p><p>Bei <code>/vc-mute</code> ist die Strafe ohne Dauer dauerhaft. Bei <code>/vc-ban</code> gilt stattdessen <code>default-ban-duration</code>. Beginnt die Dauer mit einer Zahl, muss sie gültig sein. Reiner Text wird als Grund behandelt. Zu große Zeiten werden abgelehnt. Dauerhafte Bans brauchen zusätzlich <code>vc-extension.ban.perm</code>.</p><h2 data-anchor="gruppen">Gruppennamen</h2><p><code>/vc-adminjoin</code> umgeht das Gruppenpasswort. Verwende möglichst den vollständigen Namen aus <code>/vc-list</code>. Mute-Befehle erwarten den Gruppennamen als einzelnes Argument; für Namen mit Leerzeichen ist <code>everywhere</code> die eindeutige Alternative.</p>
 </section>
 
-<section class="page" data-id="befehle" data-title="Befehlsreferenz" data-group="Nutzung">
-<h1>Befehlsreferenz</h1><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
-<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th>Verwendung</th><th>Aufgabe</th><th>Recht</th></tr></thead><tbody><tr><td><code>/vc-adminjoin &lt;Gruppenname&gt;</code></td><td>Tritt als Admin einer Voice-Gruppe bei (Passwort wird umgangen).</td><td>vc-extension.adminjoin</td></tr><tr><td><code>/vc-mute &lt;Spieler&gt; &lt;Gruppenname|everywhere&gt; [Dauer] [Grund]</code></td><td>Mutet einen Spieler im VoiceChat (Gruppe oder überall).</td><td>vc-extension.mute</td></tr><tr><td><code>/vc-unmute &lt;Spieler&gt; [Gruppenname|everywhere|all]</code></td><td>Hebt einen Voice-Mute auf.</td><td>vc-extension.unmute</td></tr><tr><td><code>/vc-kick &lt;Spieler&gt; [Grund]</code></td><td>Wirft einen Spieler aus seiner aktuellen Voice-Gruppe.</td><td>vc-extension.kick</td></tr><tr><td><code>/vc-ban &lt;Spieler&gt; &lt;Dauer|perm&gt; [Grund]</code></td><td>Sperrt einen Spieler zeitweise vom VoiceChat aus.</td><td>vc-extension.ban</td></tr><tr><td><code>/vc-unban &lt;Spieler&gt;</code></td><td>Hebt einen Voice-Ban auf.</td><td>vc-extension.unban</td></tr><tr><td><code>/vc-list</code></td><td>Listet alle aktiven Voice-Gruppen auf.</td><td>vc-extension.list</td></tr><tr><td><code>/vc-status [Spieler]</code></td><td>Zeigt Voice-Status eines Spielers (Gruppe, Mute, Ban).</td><td>vc-extension.status</td></tr><tr><td><code>/vc-reload</code></td><td>Lädt die VcExtension-Konfiguration neu.</td><td>vc-extension.reload</td></tr></tbody></table></div>
+<section class="page" data-id="befehle" data-title="Befehle" data-group="Nutzung">
+<h1>Befehle</h1><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
+<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th>Befehl</th><th>Wirkung</th><th>Recht</th></tr></thead><tbody><tr><td><code>/vc-adminjoin &lt;Gruppenname&gt;</code></td><td>Betritt die Gruppe ohne Passwort. Nur im Spiel.</td><td><code>vc-extension.adminjoin</code></td></tr><tr><td><code>/vc-mute &lt;Spieler&gt; &lt;Gruppe|everywhere&gt; [Dauer] [Grund]</code></td><td>Schaltet Sprache für den angegebenen Bereich aus.</td><td><code>vc-extension.mute</code></td></tr><tr><td><code>/vc-unmute &lt;Spieler&gt; [Gruppe|everywhere|all]</code></td><td>Hebt den passenden Mute auf. Ohne Bereich gilt all.</td><td><code>vc-extension.unmute</code></td></tr><tr><td><code>/vc-kick &lt;Spieler&gt; [Grund]</code></td><td>Entfernt einen Spieler aus seiner Voice-Gruppe.</td><td><code>vc-extension.kick</code></td></tr><tr><td><code>/vc-ban &lt;Spieler&gt; [Dauer|perm] [Grund]</code></td><td>Sperrt Sprache und Gruppenbeitritte. Ohne Dauer gilt die Vorgabe.</td><td><code>vc-extension.ban</code></td></tr><tr><td><code>/vc-unban &lt;Spieler&gt;</code></td><td>Hebt den Voice-Ban auf.</td><td><code>vc-extension.unban</code></td></tr><tr><td><code>/vc-list</code></td><td>Zeigt Gruppen, Mitglieder, Passwort- und Persistenzkennzeichen.</td><td><code>vc-extension.list</code></td></tr><tr><td><code>/vc-status [Spieler]</code></td><td>Zeigt Verbindung, Gruppe, Mute und Ban. Ohne Spieler: eigener Status.</td><td><code>vc-extension.status</code></td></tr><tr><td><code>/vc-reload</code></td><td>Lädt Nachrichtentexte und Einstellungen neu.</td><td><code>vc-extension.reload</code></td></tr></tbody></table></div>
 </section>
 
 <section class="page" data-id="rechte" data-title="Permissions" data-group="Referenz">
 <h1>Permissions</h1>
-<p>Rechte auf dem Backend vergeben. <code>op</code> bedeutet standardmäßig Operatoren, <code>true</code> alle Spieler, <code>false</code> nur ausdrückliche Vergabe.</p><div class="tbl"><table><thead><tr><th>Recht</th><th>Standard</th><th>Aufgabe</th></tr></thead><tbody><tr><td><code>vc-extension.adminjoin</code></td><td>op</td><td>Darf jeder Voice-Gruppe per AdminJoin beitreten.</td></tr><tr><td><code>vc-extension.mute</code></td><td>op</td><td>Darf Spieler im VoiceChat muten.</td></tr><tr><td><code>vc-extension.unmute</code></td><td>op</td><td>Darf Voice-Mutes aufheben.</td></tr><tr><td><code>vc-extension.kick</code></td><td>op</td><td>Darf Spieler aus Voice-Gruppen kicken.</td></tr><tr><td><code>vc-extension.ban</code></td><td>op</td><td>Darf Spieler vom VoiceChat aussperren.</td></tr><tr><td><code>vc-extension.unban</code></td><td>op</td><td>Darf Voice-Bans aufheben.</td></tr><tr><td><code>vc-extension.list</code></td><td>op</td><td>Darf Voice-Gruppen auflisten.</td></tr><tr><td><code>vc-extension.status</code></td><td>op</td><td>Darf Voice-Status einsehen.</td></tr><tr><td><code>vc-extension.reload</code></td><td>op</td><td>Darf die Config neu laden.</td></tr><tr><td><code>vc-extension.bypass</code></td><td>op</td><td>Schutz vor Voice-Mute/Kick/Ban.</td></tr><tr><td><code>vc-extension.admin</code></td><td>op</td><td>Alle Voice-Adminrechte (ohne Bypass-Immunität).</td></tr><tr><td><code>vc-extension.*</code></td><td>op</td><td>Alle Rechte inkl. Bypass-Immunität (vorsichtig vergeben).</td></tr></tbody></table></div>
+<p>Vergib die Rechte auf dem Paper-Server. <code>op</code> gilt für Operatoren, <code>true</code> für alle Spieler. Bei <code>false</code> musst du das Recht selbst vergeben.</p><div class="tbl"><table><thead><tr><th>Recht</th><th>Standard</th><th>Aufgabe</th></tr></thead><tbody><tr><td><code>vc-extension.adminjoin</code></td><td>op</td><td>Darf jeder Voice-Gruppe per AdminJoin beitreten.</td></tr><tr><td><code>vc-extension.mute</code></td><td>op</td><td>Darf Spieler im VoiceChat muten.</td></tr><tr><td><code>vc-extension.unmute</code></td><td>op</td><td>Darf Voice-Mutes aufheben.</td></tr><tr><td><code>vc-extension.kick</code></td><td>op</td><td>Darf Spieler aus Voice-Gruppen kicken.</td></tr><tr><td><code>vc-extension.ban</code></td><td>op</td><td>Darf Spieler vom VoiceChat aussperren.</td></tr><tr><td><code>vc-extension.ban.perm</code></td><td>op</td><td>Dauerhafte Voice-Bans setzen; zusätzlich zu vc-extension.ban.</td></tr><tr><td><code>vc-extension.unban</code></td><td>op</td><td>Darf Voice-Bans aufheben.</td></tr><tr><td><code>vc-extension.list</code></td><td>op</td><td>Darf Voice-Gruppen auflisten.</td></tr><tr><td><code>vc-extension.status</code></td><td>op</td><td>Darf Voice-Status einsehen.</td></tr><tr><td><code>vc-extension.reload</code></td><td>op</td><td>Darf die Config neu laden.</td></tr><tr><td><code>vc-extension.bypass</code></td><td>op</td><td>Schutz vor Voice-Mute/Kick/Ban.</td></tr><tr><td><code>vc-extension.admin</code></td><td>op</td><td>Alle Voice-Adminrechte (ohne Bypass-Immunität).</td></tr><tr><td><code>vc-extension.*</code></td><td>op</td><td>Alle Rechte inkl. Bypass-Immunität (vorsichtig vergeben).</td></tr></tbody></table></div>
 </section>
 
 <section class="page" data-id="config-uebersicht" data-title="Konfiguration" data-group="Referenz">
-<h1>Konfiguration</h1>
-<p>Die Datei <code>plugins/VcExtension/config.yml</code> wird beim ersten Start angelegt. Vor Änderungen sichern und den Server regulär neu starten, sofern unten kein Reload-Befehl genannt ist.</p><pre data-lang="yaml"># VcExtension Konfiguration
+<h1>Konfiguration</h1><p>Nachrichten, Vorgabedauer und Zeitgrenze stehen in <code>plugins/VcExtension/config.yml</code>. <code>/vc-reload</code> liest diese Datei sowie <code>mutes.yml</code> und <code>bans.yml</code> neu. Erst wenn alle drei Dateien gültig sind, werden ihre Werte übernommen. Der Namenscache wird nur beim Start geladen.</p><p>Die Vorgabe für Bans ist eine Stunde, die Grenze 30 Tage. Die Grenze gilt auch für die Vorgabedauer. Bei <code>max-ban-duration: "perm"</code> entfällt die Grenze für befristete Bans. Dauerhafte Bans setzen trotzdem <code>vc-extension.ban.perm</code> voraus.</p><p>Nachrichten unterstützen MiniMessage und vorhandene §-Farbcodes. Werte wie <code>{target}</code>, <code>{group}</code> und <code>{reason}</code> werden als Text eingesetzt. Sie können deshalb keine Formatierung oder Klickaktionen einschleusen.</p><pre data-lang="yaml" data-source="paper/src/main/resources/config.yml"># VcExtension Konfiguration
 # Nachrichten verwenden MiniMessage; vorhandene Legacy-Farben bleiben lesbar.
 
-prefix: &quot;&lt;dark_gray&gt;[&lt;aqua&gt;Voice&lt;dark_gray&gt;] &lt;reset&gt;&quot;
-no-voicechat: &quot;&lt;red&gt;Simple Voice Chat ist nicht bereit (Plugin fehlt oder Server noch nicht gestartet).&quot;
-not-connected: &quot;&lt;red&gt;Dieser Spieler ist aktuell nicht im VoiceChat verbunden.&quot;
-no-group: &quot;&lt;red&gt;Diese Voice-Gruppe existiert nicht. Nutze /vc-list.&quot;
-already-in-group: &quot;&lt;yellow&gt;Du bist bereits in dieser Gruppe.&quot;
-adminjoin-ok: &quot;&lt;green&gt;Du bist der Gruppe &lt;yellow&gt;{group} &lt;green&gt;beigetreten.&quot;
-adminjoin-ok-target: &quot;&lt;green&gt;{admin} &lt;gray&gt;ist deiner Gruppe &lt;yellow&gt;{group} &lt;gray&gt;beigetreten (AdminJoin).&quot;
-kick-ok: &quot;&lt;green&gt;{target} &lt;gray&gt;wurde aus der Gruppe &lt;yellow&gt;{group} &lt;gray&gt;geworfen.&quot;
-kick-target: &quot;&lt;red&gt;Du wurdest aus der Voice-Gruppe &lt;yellow&gt;{group} &lt;red&gt;geworfen. Grund: {reason}&quot;
-kick-no-group: &quot;&lt;red&gt;{target} ist in keiner Voice-Gruppe.&quot;
-mute-ok: &quot;&lt;green&gt;{target} &lt;gray&gt;wurde im VoiceChat gemutet ({scope}).&quot;
-mute-target: &quot;&lt;red&gt;Du wurdest im VoiceChat gemutet ({scope}). Grund: {reason}&quot;
-unmute-ok: &quot;&lt;green&gt;Mute für {target} aufgehoben ({scope}).&quot;
-ban-ok: &quot;&lt;green&gt;{target} &lt;gray&gt;wurde für &lt;yellow&gt;{duration} &lt;gray&gt;vom VoiceChat gesperrt.&quot;
-ban-target: &quot;&lt;red&gt;Du wurdest für &lt;yellow&gt;{duration} &lt;red&gt;vom VoiceChat gesperrt. Grund: {reason}&quot;
-unban-ok: &quot;&lt;green&gt;Voice-Ban für {target} aufgehoben.&quot;
-ban-active: &quot;&lt;red&gt;{target} ist bereits bis {until} gebannt. Grund: {reason}&quot;
-mute-active: &quot;&lt;red&gt;{target} ist in diesem Bereich bereits gemutet.&quot;
-bypass-block: &quot;&lt;red&gt;{target} ist durch vc-extension.bypass geschützt.&quot;
-default-reason: &quot;Kein Grund angegeben&quot;
-# Soll /vc-ban ohne Dauer möglich sein? Falls true, wird default-ban-duration verwendet.
-default-ban-duration: &quot;1h&quot;
-# Maximale Ban-Dauer (verhindert Tippfehler wie 999y). &quot;perm&quot; umgeht das Limit nur mit vc-extension.ban.perm.
-max-ban-duration: &quot;30d&quot;</pre>
+prefix: "&lt;dark_gray&gt;[&lt;aqua&gt;Voice&lt;dark_gray&gt;] &lt;reset&gt;"
+no-voicechat: "&lt;red&gt;Simple Voice Chat ist nicht bereit (Plugin fehlt oder Server noch nicht gestartet)."
+not-connected: "&lt;red&gt;Dieser Spieler ist aktuell nicht im VoiceChat verbunden."
+no-group: "&lt;red&gt;Diese Voice-Gruppe existiert nicht. Nutze /vc-list."
+already-in-group: "&lt;yellow&gt;Du bist bereits in dieser Gruppe."
+adminjoin-ok: "&lt;green&gt;Du bist der Gruppe &lt;yellow&gt;{group} &lt;green&gt;beigetreten."
+adminjoin-ok-target: "&lt;green&gt;{admin} &lt;gray&gt;ist deiner Gruppe &lt;yellow&gt;{group} &lt;gray&gt;beigetreten (AdminJoin)."
+kick-ok: "&lt;green&gt;{target} &lt;gray&gt;wurde aus der Gruppe &lt;yellow&gt;{group} &lt;gray&gt;geworfen."
+kick-target: "&lt;red&gt;Du wurdest aus der Voice-Gruppe &lt;yellow&gt;{group} &lt;red&gt;geworfen. Grund: {reason}"
+kick-no-group: "&lt;red&gt;{target} ist in keiner Voice-Gruppe."
+mute-ok: "&lt;green&gt;{target} &lt;gray&gt;wurde im VoiceChat gemutet ({scope})."
+mute-target: "&lt;red&gt;Du wurdest im VoiceChat gemutet ({scope}). Grund: {reason}"
+unmute-ok: "&lt;green&gt;Mute für {target} aufgehoben ({scope})."
+ban-ok: "&lt;green&gt;{target} &lt;gray&gt;wurde für &lt;yellow&gt;{duration} &lt;gray&gt;vom VoiceChat gesperrt."
+ban-target: "&lt;red&gt;Du wurdest für &lt;yellow&gt;{duration} &lt;red&gt;vom VoiceChat gesperrt. Grund: {reason}"
+unban-ok: "&lt;green&gt;Voice-Ban für {target} aufgehoben."
+ban-active: "&lt;red&gt;{target} ist bereits bis {until} gebannt. Grund: {reason}"
+mute-active: "&lt;red&gt;{target} ist in diesem Bereich bereits gemutet."
+bypass-block: "&lt;red&gt;{target} ist durch vc-extension.bypass geschützt."
+default-reason: "Kein Grund angegeben"
+# Diese Dauer gilt, wenn bei /vc-ban nur ein Spieler oder ein Grund angegeben wird.
+default-ban-duration: "1h"
+# Obergrenze für befristete Bans, auch bei Verwendung der Vorgabedauer.
+# "perm" hebt die Zeitgrenze auf. Dauerhafte Bans benötigen vc-extension.ban.perm.
+max-ban-duration: "30d"</pre>
 </section>
 
 <section class="page" data-id="speicher" data-title="Speicherung und Sicherungen" data-group="Betrieb">
-<h1>Speicherung und Sicherungen</h1>
-<p>plugins/VcExtension/mutes.yml, bans.yml und names.yml enthalten Strafen und den lokalen Namenscache. Alle drei Dateien und config.yml gemeinsam sichern. expiresAt ist ein Unix-Zeitpunkt in Millisekunden; 0 bezeichnet dauerhaft. Direkte Bearbeitung nur bei gestopptem Server.</p>
+<h1>Speicherung und Sicherungen</h1><p><code>mutes.yml</code> und <code>bans.yml</code> im Ordner <code>plugins/VcExtension/</code> speichern die Strafen. <code>names.yml</code> ist der lokale Namenscache. Sichere diese Dateien zusammen mit <code>config.yml</code>.</p><p><code>expiresAt</code> ist ein Unix-Zeitpunkt in Millisekunden; <code>0</code> bedeutet dauerhaft. Bearbeite die Dateien nur bei gestopptem Server. Beim Speichern bleibt der vorige Dateistand als <code>.bak</code> erhalten.</p><p>Defekte Einträge verhindern das Laden der Datei. Sie werden nicht übersprungen und später überschrieben. Scheitert das Speichern einer Strafe, bleibt der vorherige aktive Stand gültig. Ablaufprüfungen für Sprachpakete lesen nur den Arbeitsspeicher.</p>
 </section>
 
 <section class="page" data-id="betrieb" data-title="Betrieb und Updates" data-group="Betrieb">
-<h1>Betrieb und Updates</h1>
-<p>Für Updates die passende Plattform-JAR aus demselben stabilen Release verwenden, Prüfsumme vergleichen, Daten sichern und den Server regulär neu starten. Laufende JARs nicht ersetzen und keine zweite Variante parallel installieren.</p><p>plugins/VcExtension/mutes.yml, bans.yml und names.yml enthalten Strafen und den lokalen Namenscache. Alle drei Dateien und config.yml gemeinsam sichern. expiresAt ist ein Unix-Zeitpunkt in Millisekunden; 0 bezeichnet dauerhaft. Direkte Bearbeitung nur bei gestopptem Server.</p><h2>Reload</h2><p><code>/vc-reload</code> lädt die Konfiguration. Änderungen an installierten JARs oder Voicechat-Versionen erfordern einen Neustart.</p>
+<h1>Betrieb und Updates</h1><p>Stoppe den Server vor einem Update. Ersetze VcExtension durch die passende JAR und prüfe auch die Simple-Voice-Chat-Version für Server und Clients. Die Dateien mit Strafen und Namen bleiben erhalten.</p><p><code>/vc-reload</code> lädt Konfiguration, Mutes und Bans nach erneuter Prüfung. Dateien nicht während laufender Verwaltungsaktionen von Hand bearbeiten. Neue JARs, eine andere Voicechat-Version und ein geänderter Namenscache benötigen einen Neustart. Prüfe danach <code>/vc-list</code> und den Status eines Testspielers.</p>
 </section>
 
 <section class="page" data-id="fehlerbehebung" data-title="Fehlerbehebung" data-group="Betrieb">
-<h1>Fehlerbehebung</h1>
-<div class="tbl"><table><thead><tr><th>Problem</th><th>Prüfung</th></tr></thead><tbody><tr><td>Plugin startet nicht</td><td>Java-Version, Minecraft-Version, gewählte JAR und erforderliche Plugins prüfen. Den ersten Fehler im Startlog lesen.</td></tr><tr><td>Befehl ohne Wirkung</td><td>Backend-Rechte und Spielerkontext prüfen; mit den dokumentierten Beispielen beginnen.</td></tr><tr><td>Verhalten nach Update abweichend</td><td>Nur eine Plugin-JAR installiert? Datenordner erhalten? Alle beteiligten Plugins kompatibel?</td></tr></tbody></table></div><p>Für einen Fehlerbericht Versionen, reproduzierbare Schritte, erwartete und tatsächliche Wirkung sowie bereinigte Logs angeben. Keine Zugangsdaten veröffentlichen.</p>
+<h1>Fehlerbehebung</h1><div class="tbl"><table><thead><tr><th>Problem</th><th>Nächster Schritt</th></tr></thead><tbody><tr><td>Simple Voice Chat ist nicht bereit.</td><td>Das Voicechat-Plugin muss auf dem Server laufen und seinen Dienst registriert haben. Die Startmeldungen beider Plugins lesen.</td></tr><tr><td>Ein Spieler ist nicht verbunden.</td><td>Der Minecraft-Login allein reicht nicht. Client-Mod, Voice-Verbindung und die Netzwerkeinstellungen von Simple Voice Chat prüfen.</td></tr><tr><td>Eine Verwaltungsaktion wird blockiert.</td><td>Recht des Absenders und vc-extension.bypass am online befindlichen Ziel prüfen. Für perm-Bans ist außerdem vc-extension.ban.perm nötig.</td></tr><tr><td>Ein Mute wirkt nur in manchen Situationen.</td><td>Mit /vc-status den Bereich prüfen. Ein Gruppen-Mute sperrt den Umgebungschat nicht und gilt nach Gruppennamen.</td></tr><tr><td>Speichern schlägt fehl.</td><td>Der alte Strafstand gilt weiter. Schreibrechte, freien Speicher und den genauen Fehler im Serverlog prüfen.</td></tr></tbody></table></div><p>Für einen Fehlerbericht helfen Plugin- und Serverversion, die ausgeführten Schritte und der zugehörige Fehler aus dem Log. Entferne Zugangsdaten aus dem Bericht.</p>
 </section>
 
-<section class="page" data-id="projektstandard" data-title="Projektstandard und Entwicklung" data-group="Projekt">
-<h1>Projektstandard und Entwicklung</h1>
-
-<p>Aufbau, Werkzeuge, Handbuch und Veröffentlichungsregeln folgen PunishSystem. Fachliche Unterschiede und zusätzliche Speicher- oder Protokollmodule bleiben erhalten. Die Hauptnummer gehört zum jeweiligen Plugin.</p>
-<h2>Verbindliche Ablage</h2>
-<div class="tbl"><table><thead><tr><th>Pfad</th><th>Zuständigkeit</th></tr></thead><tbody>
-<tr><td><code>common/</code></td><td>Gemeinsamer Kern, Modelle, Regeln und serverfreie Tests.</td></tr>
-<tr><td>paper, paper-1.21</td><td>Plattformadapter und separat gegen die passende API geprüfte JARs.</td></tr>
-<tr><td><code>scripts/</code></td><td>Build, explizite Versionierung, Projektmanifest, Handbuch- und Artefaktprüfungen.</td></tr>
-<tr><td><code>docs/index.html</code></td><td>Deutsches Offline-Handbuch; dieselbe Navigation, Suche, Typografie, Druckansicht und Farbschema wie PunishSystem.</td></tr>
-<tr><td><code>.tools/</code>, <code>target/</code>, <code>dist/</code></td><td>Ignorierte lokale Werkzeuge, Buildausgaben und geprüfte Übergabedateien.</td></tr>
-<tr><td><code>AGENTS.md</code></td><td>Lokale Agentenregeln; bewusst nicht im Repository.</td></tr>
-</tbody></table></div>
-<h2>Build und Prüfung</h2>
-<pre data-lang="shell">build_all_jars.bat nobump ci
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1
-mvn -B -ntp clean verify
+<section class="page" data-id="projektstandard" data-title="Entwicklung" data-group="Projekt">
+<h1>Entwicklung</h1>
+<p><code>common/</code> enthält die Logik ohne Server-API. Die Module <code>paper, paper-1.21</code> bauen die jeweiligen Server-JARs. Die Befehle zum Bauen und Veröffentlichen sind in allen Projekten gleich und stammen aus PunishSystem.</p>
+<h2 data-anchor="verbindliche-ablage">Die wichtigsten Dateien</h2>
+<p>Das Offline-Handbuch liegt in <code>docs/index.html</code>. Unter <code>scripts/</code> stehen die Werkzeuge; <code>scripts/project.json</code> nennt Projekt, Repository und Release-Module. <code>target/</code>, <code>dist/</code> und <code>.tools/</code> sind lokale Ausgaben. Auch <code>AGENTS.md</code> bleibt lokal.</p>
+<h2 data-anchor="build-und-pruefung">Bauen</h2>
+<p>Du brauchst JDK 25 oder neuer und Python ab 3.10. Unter Windows startet dieser Befehl alle Prüfungen und baut sämtliche Module:</p>
+<pre data-lang="shell">build_all_jars.bat nobump ci</pre>
+<p>Das Skript findet Maven oder lädt Maven 3.9.11 mit Prüfsummenkontrolle nach <code>.tools/</code>. Unter Linux und macOS kannst du mit installiertem Maven dieselben Schritte ausführen:</p>
+<pre data-lang="shell">python scripts/check-standard.py
 python scripts/check-version.py
 python scripts/check-docs.py
+python -m unittest discover -s scripts -p test_project_tools.py
+mvn -B -ntp clean verify
 python scripts/prepare-release.py</pre>
-<p>Zum Bauen JDK 25 oder neuer, Maven 3.9.11 und Python 3.10 oder neuer verwenden. Der Windows-Einstieg kann Maven nach <code>.tools/</code> laden und prüft dessen SHA-512. Der Java-Bytecode zielt auf Java 21. Paper 26.1 benötigt zur Laufzeit Java 25; Paper 1.21.8 benötigt Java 21. Builds ändern keine Versionen oder Quellen.</p>
-<h2>Versionen und Releases</h2>
-<p>Stabile Versionen heißen <code>vMajor.Minor.Patch</code>. Patch ist die Vorgabe für Korrekturen, Kompatibilität, interne Verbesserungen und kleine Erweiterungen. Minor ist für umfassende Änderungen oder größere Funktionspakete vorgesehen; Patch wird dann auf null gesetzt. Neue Hauptnummern und inkompatible Änderungen werden vorher geklärt. Reine Dokumentationsänderungen brauchen keine neue Plugin-Version.</p>
-<pre data-lang="shell">powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bump-build.ps1 -Increment patch
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bump-build.ps1 -Increment minor</pre>
-<p>Nach einer expliziten Versionsänderung README, Handbuch und Changelog inhaltlich aktualisieren. Ein Changelog-Eintrag enthält Version, Datum, belegte Änderungen und nötige Update-Schritte. Alle Module und Plugin-Metadaten tragen dieselbe Version.</p>
-<p>GitHub Actions prüft jeden Push auf <code>main</code> unter Linux und Windows. Nach erfolgreichen Builds und erfolgreicher Pages-Veröffentlichung genau diesen Commit mit der vollständigen Version taggen. Erst der Tag-Push erstellt den stabilen Release. JARs und <code>SHA256SUMS.txt</code> nach Veröffentlichung erneut prüfen. Bestehende Versionen und Tags bleiben unverändert.</p>
-<p>Release-Dateien heißen <code>Projekt-Version-Modul.jar</code>, lokale Kopien <code>Projekt-Version-(Modul).jar</code>. Die vollständige Liste steht in <code>scripts/project.json</code>. <code>dist/</code> enthält zusätzlich Release-Text und einen maschinenlesbaren Prüfbericht. Serverinstallation und Neustart sind ein eigener Arbeitsschritt.</p>
-<h2>Gemeinsamen Standard pflegen</h2><p>Änderungen an gemeinsamen Werkzeugen oder der Handbuchoberfläche zuerst in PunishSystem umsetzen. <code>python scripts/sync-standard.py --check</code> prüft die Geschwisterprojekte; <code>--write</code> überträgt die geprüfte Vorlage und erneuert das Prüfsummenmanifest. Plugin-Inhalte, Versionsnummern, Modul-POMs und projektspezifische Handbuchwerkzeuge bleiben dabei erhalten. Jedes Repository lässt sich weiterhin separat mit <code>python scripts/check-standard.py</code> prüfen.</p><h2>Grenzen der automatischen Prüfung</h2>
-<p>Kompilierung, serverfreie Tests und JAR-Prüfungen belegen API-Kompatibilität und geprüfte Regeln. Sie ersetzen keinen Spielertest auf beiden Servervarianten. Vor dem Produktiveinsatz insbesondere Plugin-Abhängigkeiten, vorhandene Daten, Rechte, Neustart und Updatepfade auf einer getrennten Testinstanz prüfen.</p>
-
+<p>Die fertigen JARs, das Quellarchiv und <code>SHA256SUMS.txt</code> liegen danach in <code>dist/</code>. Der Bytecode zielt auf Java 21. Die moderne Paper-Variante braucht trotzdem Java 25, weil der Server das voraussetzt.</p>
+<h2 data-anchor="versionen-und-releases">Eine Version veröffentlichen</h2>
+<p>Ein Build ändert keine Versionsnummer. Für Fehlerkorrekturen und kleine Erweiterungen erhöhen wir Patch, für größere Funktionspakete Minor. Jede Plugin-Reihe behält ihre Hauptnummer. Reine Dokumentations- und Werkzeugpflege braucht keinen Plugin-Release.</p>
+<pre data-lang="shell">powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bump-build.ps1 -Increment patch</pre>
+<p>Danach README, Handbuch und Changelog aktualisieren, vollständig bauen und den Commit nach <code>main</code> pushen. Wenn Build und Pages für diesen Commit erfolgreich sind, genau diesen Stand als <code>vMajor.Minor.Patch</code> taggen. GitHub Actions veröffentlicht die JARs und Prüfsummen. Abschließend die Downloads und ihre Metadaten prüfen. Veröffentlichte Versionen werden nicht nachträglich ersetzt.</p>
+<h2 data-anchor="gemeinsamen-standard-pflegen">Die gemeinsame Vorlage pflegen</h2>
+<p>Werkzeuge und Handbuchoberfläche zuerst in PunishSystem ändern. <code>python scripts/sync-standard.py --check</code> zeigt Abweichungen in der gemeinsamen Ablage; <code>--write</code> überträgt die Vorlage. Plugin-Inhalte und Versionsnummern werden dabei nicht übernommen.</p>
+<h2 data-anchor="grenzen-der-automatischen-pruefung">Was der Build prüft</h2>
+<p>Der Build prüft Quellen, Tests, Handbuchlinks und fertige Archive. Das ist kein Spielertest: Das Zusammenspiel mit deinen Plugins, vorhandenen Welten und Clients muss auf einem getrennten Server geprüft werden. Die Werkzeuge installieren nichts auf einem laufenden Server.</p>
 </section>
 
 <section class="page" id="changelogVersions" data-id="changelog" data-title="Changelog" data-group="Projekt">
 <h1>Changelog</h1><div class="command-tools" role="search" aria-label="Versionen filtern"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="changelogVersions" aria-describedby="changelogFilterHint"><button type="button" id="changelogReset">Zurücksetzen</button></div><p id="changelogFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="changelogCount" role="status"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
+<h2 data-anchor="v1-1-1">v1.1.1</h2>
+<p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
+<ul>
+<li>Änderungen an Mutes und Bans werden erst aktiv, nachdem sie gespeichert wurden. Bei einem Schreibfehler gilt der vorherige Stand weiter.</li>
+<li>Ungültige Straf- und Namenseinträge werden beim Laden abgelehnt und bleiben in ihren Dateien erhalten. Ablauf- und Statusprüfungen schreiben keine Dateien.</li>
+<li>Der Reload prüft Konfiguration, Mutes und Bans vor der Übernahme. Defektes YAML oder falsche Werttypen lassen die bisherigen Einstellungen und Strafen bestehen.</li>
+<li>Namen, Gruppen und Gründe werden als Text eingesetzt. Platzhalterwerte können keine MiniMessage-Formatierung oder weitere Platzhalter auslösen.</li>
+<li>Zu große Dauern werden vor der Zeitberechnung abgewiesen. Die Vorgabedauer darf die konfigurierte Ban-Grenze nicht umgehen.</li>
+<li>Dauerhafte Bans prüfen das zusätzliche Recht <code>vc-extension.ban.perm</code>. Es ist für OPs erlaubt und im Bündel <code>vc-extension.admin</code> enthalten.</li>
+</ul>
+<p><strong>Update:</strong> Die passende JAR bei gestopptem Server ersetzen und <code>config.yml</code>, <code>mutes.yml</code>, <code>bans.yml</code> und <code>names.yml</code> vorher sichern. Teams mit einzeln vergebenem <code>vc-extension.ban</code> brauchen für dauerhafte Bans zusätzlich <code>vc-extension.ban.perm</code>. Es gibt keine Datenmigration.</p>
 <h2 data-anchor="v1-1-0">v1.1.0</h2>
 <p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
-<ul><li>Projektstruktur, Agentenregeln, Build-, Versions-, Test- und Veröffentlichungsabläufe an PunishSystem angeglichen.</li><li>Handbuchoberfläche mit Navigation, Suche, Farbschema, Druckansicht und eingebetteten Offline-Schriften vereinheitlicht.</li><li>JAR-Prüfungen für Plugin-Identität, Version, Einstiegsklasse, Java-Bytecode und Plattform sowie SHA-256-Prüfsummen vereinheitlicht.</li><li>Stabile Version mit eigener Hauptnummer; getrennte Paper-JARs für Minecraft 1.21.8 und 26.1.</li><li>Gemeinsamer Kern und Plattformadapter werden zusammen mit identischer Plugin-Version gebaut.</li><li>Veralteten Nullable-Import korrigiert; Fehler bei UUID- und Voice-Gruppenprüfung werden sichtbar geloggt.</li><li>Dauerparser erhält Tests für zusammengesetzte Zeitangaben, permanente Strafen, ungültige Eingaben und Überläufe.</li><li>Neue Nachrichten verwenden Adventure/MiniMessage; vorhandene Legacy-Konfigurationen bleiben lesbar. Platzhalter werden als Klartext eingesetzt.</li><li>YAML-Dateien werden strikt gelesen und mit Vorgängersicherung ersetzt. Ablaufprüfungen im Voice-Paketpfad führen keine Datei-I/O mehr aus.</li></ul>
-<h3>Update-Hinweise</h3><p>Genau eine passende Paper-JAR installieren: paper-1.21 für Minecraft 1.21.8 mit Java 21, paper für Minecraft 26.1 mit Java 25. Alte Plugin-JAR entfernen, Datenordner und Welten sichern und regulär neu starten. Keine zweite Variante parallel installieren.</p>
-
+<ul><li>Getrennte JARs für Paper 1.21.8 und 26.1.</li><li>Adventure-Nachrichten mit Unterstützung vorhandener §-Texte.</li><li>YAML-Dateien werden über eine vorbereitete Datei ersetzt; der vorige Stand bleibt als .bak erhalten.</li><li>Ablaufprüfungen für Sprachpakete greifen nur auf den Arbeitsspeicher zu.</li></ul>
+<p><strong>Update:</strong> Bei gestopptem Server die bisherige JAR durch genau eine passende Variante ersetzen und neu starten. Vorhandene Daten und Konfiguration vorher sichern.</p>
 </section>
 
 <section class="page" data-id="lizenz" data-title="Lizenz" data-group="Projekt">
@@ -1089,12 +1099,22 @@ SOFTWARE.
     var moved = {
       'installation/updates-einspielen': 'betrieb/updates-einspielen',
       'ueberblick/voraussetzungen': 'installation/voraussetzungen',
-      'ueberblick/fuer-wen-ist-diese-dokumentation': 'ueberblick/empfohlene-lesereihenfolge'
+      'ueberblick/fuer-wen-ist-diese-dokumentation': 'ueberblick/empfohlene-lesereihenfolge',
+      'ueberblick/erste-schritte': 'schnellstart',
+      'ueberblick/offline': 'ueberblick/offline-lesen',
+      'betrieb/reload': 'betrieb',
+      'changelog/update-hinweise': 'changelog',
+      'changelog/v4-5-2': 'changelog/v4-5-1'
     };
-    if (moved[id + '/' + anchor]) {
+    var original = byId[id];
+    if (moved[id + '/' + anchor] && (!original || !findAnchor(original.el, anchor))) {
       var destination = moved[id + '/' + anchor];
-      history.replaceState(null, '', '#/' + destination);
-      parts = destination.split('/'); id = parts[0]; anchor = parts[1];
+      var nextParts = destination.split('/');
+      var nextPage = byId[nextParts[0]];
+      if (nextPage && (!nextParts[1] || findAnchor(nextPage.el, nextParts[1]))) {
+        history.replaceState(null, '', '#/' + destination);
+        id = nextParts[0]; anchor = nextParts[1] || '';
+      }
     }
     var p = byId[id];
     if (!p) { p = byId.ueberblick; anchor = ''; }
@@ -1168,6 +1188,7 @@ SOFTWARE.
   function plain(el) {
     var c = el.cloneNode(true);
     $$('.code-head, .chips, .hash, .shot, svg, .crumb, .pager, .page-toc, .command-tools, #commandEmpty, #changelogEmpty, .hero-art, .hero-actions, .cmd-card > header', c).forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+    $$('p, li, td, th, h1, h2, h3, summary, pre', c).forEach(function (n) { n.appendChild(document.createTextNode(' ')); });
     return c.textContent.replace(/\s+/g, ' ').trim();
   }
   function h2Title(ch) {

@@ -1,54 +1,41 @@
-# VcExtension v1.1.0
+# VcExtension v1.1.1
 
-Administration fuer Simple Voice Chat mit Gruppenbeitritt, Mute, Kick und Ban.
+VcExtension ergänzt Simple Voice Chat um Gruppenverwaltung, Mutes, Kicks und Bans. Voice-Strafen betreffen den Sprachchat; ein Voice-Kick entfernt den Spieler aus seiner Gruppe, ohne ihn vom Minecraft-Server zu trennen.
 
-## Handbuch
+## Einrichten
 
-Lies das [VcExtension Handbuch](https://thelightrixx.github.io/VcExtension/) oder öffne [docs/index.html](docs/index.html) direkt im Browser. Navigation, Suche, Farbschema, Schriften und Druckansicht funktionieren offline.
-
-| Aufgabe | Einstieg |
-|---|---|
-| Plugin einrichten | [Installation](docs/index.html#/installation) |
-| Erste Schritte | [Schnellstart](docs/index.html#/schnellstart) |
-| Syntax und Beispiele | [Befehle](docs/index.html#/befehle) |
-| Betrieb und Sicherungen | [Betrieb](docs/index.html#/betrieb) |
-| Änderungen nachlesen | [Changelog](docs/index.html#/changelog) |
-| Bauen oder veröffentlichen | [Projektstandard](docs/index.html#/projektstandard) |
-
-Mit Strg+K oder / durchsuchst du das Handbuch. Abschnittslinks führen direkt zur passenden Stelle. Die Druckansicht enthält das gesamte Handbuch mit geöffneten Details.
-
-## Voraussetzungen und JARs
-
-Das [Release v1.1.0](https://github.com/thelightrixx/VcExtension/releases/tag/v1.1.0) enthält alle passenden JARs und SHA256SUMS.txt.
-
-| Einsatzort | Voraussetzung | Variante |
+| Server | Java | JAR-Endung |
 |---|---|---|
-| Backend | Paper/Purpur 1.21.8, Java 21 | paper-1.21 |
-| Backend | Paper/Purpur 26.1, Java 25 | paper |
+| Paper/Purpur 1.21.8 | 21 | `paper-1.21.jar` |
+| Paper/Purpur 26.1 | 25 | `paper.jar` |
 
-Genau eine passende Paper-JAR installieren. Beide Varianten enthalten dieselben Funktionen; sie werden getrennt gegen ihre jeweilige API gebaut. Vor Updates Datenordner und Welten sichern, alte JAR ersetzen und regulär neu starten. Folia wird nicht unterstützt.
+Installiere genau eine JAR und die passende Serverversion von **Simple Voice Chat**. Die Teilnehmer brauchen weiterhin den Voicechat-Mod auf ihren Clients. Folia wird nicht unterstützt.
 
-Simple Voice Chat ist erforderlich. Die passende Server- und Client-Version separat installieren. Voice-Kicks trennen keinen Minecraft-Spieler vom Server.
+## Benutzen
 
-## Entwicklung und Veröffentlichungen
-
-Aufbau und Abläufe folgen PunishSystem: gemeinsamer Kern in common/, Plattformadapter in eigenen Modulen, deutsches Offline-Handbuch unter docs/ und Werkzeuge unter scripts/. Fachlich notwendige Zusatzmodule bleiben erhalten.
-
-```powershell
-build_all_jars.bat nobump ci
-# Alternativ mit vorhandenem Maven:
-mvn -B -ntp clean verify
-python scripts/check-version.py
-python scripts/check-docs.py
-python scripts/prepare-release.py
+```text
+/vc-list
+/vc-mute Alex everywhere 10m Test
+/vc-status Alex
+/vc-unmute Alex all
 ```
 
-Build: JDK 25 oder neuer, Maven 3.9.11 und Python 3.10 oder neuer. Java-Bytecode: Release 21. Geprüfte JARs, Release-Text und Prüfsummen liegen unter dist/. Gewöhnliche Builds ändern keine Version.
+Die Befehle brauchen die jeweiligen `vc-extension.*`-Rechte. OPs haben die Verwaltungsrechte standardmäßig. Ein Mute gilt für eine Gruppe oder mit `everywhere` für den ganzen Sprachchat. Pro Spieler wird ein Mute gespeichert; ein anderer Bereich ersetzt den bisherigen.
 
-Versionen heißen vMajor.Minor.Patch. Patch ist die Vorgabe für Korrekturen und kleine Erweiterungen, Minor für umfassende Änderungen. Mit scripts/bump-build.ps1 ausdrücklich erhöhen, danach README, Handbuch und Changelog aktualisieren. GitHub Actions prüft main unter Windows und Linux; nach erfolgreichem Build und Pages-Deployment erstellt ein passender Versions-Tag den stabilen Release.
+`/vc-ban` sperrt Sprache und Gruppenbeitritte. Ohne Dauer gilt die Vorgabe aus `config.yml`; dauerhafte Bans brauchen zusätzlich `vc-extension.ban.perm`. Dagegen ist ein Mute ohne Dauer dauerhaft. Die [Befehlsreferenz](docs/index.html#/befehle) beschreibt die Syntax im Einzelnen.
 
-Kompilierung und automatisierte Tests ersetzen keine Spielertests auf beiden Servervarianten. Bestehende Daten, Rechte, Plugin-Abhängigkeiten und Updatepfade vor dem Produktiveinsatz auf einer getrennten Testinstanz prüfen.
+Sichere `config.yml`, `mutes.yml`, `bans.yml` und `names.yml` im Ordner `plugins/VcExtension/`. `/vc-reload` prüft und lädt Konfiguration, Mutes und Bans. Neue JARs und Änderungen am Namenscache brauchen einen Neustart.
+
+## Nachlesen
+
+Im [Handbuch](https://thelightrixx.github.io/VcExtension/) stehen [erste Schritte](docs/index.html#/schnellstart), [Rechte](docs/index.html#/rechte), [Dauern](docs/index.html#/funktionsweise/dauern) und [Fehlerbehebung](docs/index.html#/fehlerbehebung). `docs/index.html` funktioniert auch offline.
+
+## Download und eigener Build
+
+Im [Release v1.1.1](https://github.com/thelightrixx/VcExtension/releases/tag/v1.1.1) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
+
+Zum Bauen brauchst du JDK 25 oder neuer und Python ab 3.10. Unter Windows führt `build_all_jars.bat nobump ci` alle Prüfungen aus und stellt die Ergebnisse in `dist/` bereit. Maven wird gefunden oder als Version 3.9.11 heruntergeladen. Die [Entwicklungsanleitung](docs/index.html#/projektstandard) beschreibt auch den Build unter Linux und macOS. Ein Build erhöht keine Versionsnummer.
 
 ## Lizenz
 
-Plugin und Quellcode stehen unter der [MIT-Lizenz](LICENSE). Die Handbuchgestaltung stammt aus PunishSystem; ihre MIT-Lizenz und die eingebetteten Schriftlizenzen bleiben erhalten.
+Plugin und Quellcode: [MIT](LICENSE). Die Lizenzhinweise der Handbuchschriften liegen unter [docs/licenses/](docs/licenses/).

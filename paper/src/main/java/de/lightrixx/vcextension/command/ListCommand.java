@@ -12,6 +12,7 @@ import org.bukkit.entity.Player;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 
 /** /vc-list – zeigt alle aktiven Voice-Gruppen mit Mitgliedern. */
 public final class ListCommand implements CommandExecutor, TabCompleter {
@@ -42,7 +43,7 @@ public final class ListCommand implements CommandExecutor, TabCompleter {
                 String current = plugin.voice().currentGroupName(p.getUniqueId());
                 if (current != null && current.equalsIgnoreCase(g.getName())) {
                     if (count > 0) {
-                        members.append("<gray>, <yellow>");
+                        members.append(", ");
                     }
                     members.append(p.getName());
                     count++;
@@ -55,9 +56,9 @@ public final class ListCommand implements CommandExecutor, TabCompleter {
             if (g.hasPassword()) {
                 flags += " <dark_gray>[<gold>🔒<dark_gray>]";
             }
-            sender.sendMessage(Nachrichten.text("<aqua>• <yellow>" + g.getName() + " <gray>(" + count + ")" + flags));
+            sender.sendMessage(Nachrichten.text("<aqua>• <yellow>{group} <gray>({count})" + flags, Map.of("group", g.getName(), "count", Integer.toString(count))));
             if (count > 0) {
-                sender.sendMessage(Nachrichten.text("<dark_gray>  └ <yellow>" + members));
+                sender.sendMessage(Nachrichten.text("<dark_gray>  └ <yellow>{members}", Map.of("members", members.toString())));
             }
         }
         return true;

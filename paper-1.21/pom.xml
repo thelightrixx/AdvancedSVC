@@ -4,7 +4,7 @@
   <parent>
     <groupId>de.lightrixx</groupId>
     <artifactId>vcextension-parent</artifactId>
-    <version>v1.1.0</version>
+    <version>v1.1.1</version>
   </parent>
   <artifactId>vcextension-paper-1.21</artifactId>
   <name>VcExtension (Paper 1.21)</name>

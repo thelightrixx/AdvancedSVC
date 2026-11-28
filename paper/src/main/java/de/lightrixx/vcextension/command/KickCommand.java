@@ -34,7 +34,7 @@ public final class KickCommand implements CommandExecutor, TabCompleter {
         }
         OfflinePlayer target = plugin.resolve(args[0]);
         if (target == null) {
-            sender.sendMessage(Nachrichten.text("<red>Spieler '" + args[0] + "' wurde noch nie gesehen."));
+            sender.sendMessage(Nachrichten.text("<red>Spieler '{name}' ist auf diesem Server nicht bekannt.", Map.of("name", args[0])));
             return true;
         }
         Player onlineTarget = Bukkit.getPlayer(target.getUniqueId());

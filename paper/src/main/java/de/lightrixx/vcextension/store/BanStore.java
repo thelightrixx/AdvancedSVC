@@ -6,10 +6,10 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.io.File;
 import java.io.IOException;
 import java.util.Map;
+import java.util.HashMap;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
-/** Speichert zeitweise Voice-Bans (Sprechen + Gruppenbeitritt blockiert). expiresAt=0 → permanent. */
+/** Voice-Bans sperren Sprache und Gruppenbeitritte. expiresAt=0 bedeutet dauerhaft. */
 public final class BanStore {
 
     public record BanEntry(long expiresAt, String reason, String by) {
@@ -23,7 +23,7 @@ public final class BanStore {
     }
 
     private final JavaPlugin plugin;
-    private final Map<UUID, BanEntry> bans = new ConcurrentHashMap<>();
+    private volatile Map<UUID, BanEntry> bans = Map.of();
     private File file;
 
     public BanStore(JavaPlugin plugin) {
@@ -31,32 +31,48 @@ public final class BanStore {
     }
 
     public synchronized void load() {
+        bans = readEntries();
+    }
+
+    public synchronized Map<UUID, BanEntry> readEntries() {
         file = new File(plugin.getDataFolder(), "bans.yml");
-        bans.clear();
         if (!file.exists()) {
-            return;
+            return Map.of();
         }
         YamlConfiguration cfg = YamlDateien.laden(file);
+        Map<UUID, BanEntry> loaded = new HashMap<>();
         for (String key : cfg.getKeys(false)) {
             try {
                 UUID id = UUID.fromString(key);
-                long expires = cfg.getLong(key + ".expiresAt", 0L);
-                String reason = cfg.getString(key + ".reason", "");
-                String by = cfg.getString(key + ".by", "");
-                bans.put(id, new BanEntry(expires, reason, by));
+                if (!id.toString().equalsIgnoreCase(key) || !cfg.isConfigurationSection(key)) {
+                    throw new IllegalArgumentException("Ungültiger Strafeneintrag: " + key);
+                }
+                long expires = YamlDateien.ablauf(cfg, key);
+                String reason = YamlDateien.text(cfg, key + ".reason", "");
+                String by = YamlDateien.text(cfg, key + ".by", "");
+                loaded.put(id, new BanEntry(expires, reason, by));
             } catch (IllegalArgumentException failure) {
-                plugin.getSLF4JLogger().warn("Ungültiger UUID-Eintrag wird übersprungen: {}", key, failure);
+                throw new IllegalStateException("bans.yml enthält einen ungültigen Eintrag: " + key + ". Datei und bisheriger Speicherstand bleiben erhalten.", failure);
             }
         }
-        purgeExpired();
+        return Map.copyOf(loaded);
+    }
+
+    public synchronized void useLoadedEntries(Map<UUID, BanEntry> loaded) {
+        bans = Map.copyOf(loaded);
     }
 
     public synchronized void save() {
+        persist(bans);
+    }
+
+    private void persist(Map<UUID, BanEntry> pending) {
+        Map<UUID, BanEntry> next = Map.copyOf(pending);
         if (file == null) {
             file = new File(plugin.getDataFolder(), "bans.yml");
         }
         YamlConfiguration cfg = new YamlConfiguration();
-        for (Map.Entry<UUID, BanEntry> e : bans.entrySet()) {
+        for (Map.Entry<UUID, BanEntry> e : next.entrySet()) {
             String key = e.getKey().toString();
             cfg.set(key + ".expiresAt", e.getValue().expiresAt());
             cfg.set(key + ".reason", e.getValue().reason());
@@ -65,20 +81,24 @@ public final class BanStore {
         try {
             YamlDateien.speichern(cfg, file);
         } catch (IOException e) {
-            plugin.getSLF4JLogger().warn("bans.yml konnte nicht gespeichert werden: " + e.getMessage());
+            plugin.getSLF4JLogger().warn("bans.yml konnte nicht gespeichert werden. Die Änderung wurde verworfen.", e);
             throw new IllegalStateException("Voice-Strafen konnten nicht dauerhaft gespeichert werden.", e);
         }
+        // Der Voice-Paketpfad sieht erst nach erfolgreicher Speicherung den neuen Stand.
+        bans = next;
     }
 
     public synchronized void ban(UUID player, long expiresAt, String reason, String by) {
-        bans.put(player, new BanEntry(expiresAt, reason == null ? "" : reason, by == null ? "" : by));
-        save();
+        Map<UUID, BanEntry> pending = new HashMap<>(bans);
+        pending.put(player, new BanEntry(expiresAt, reason == null ? "" : reason, by == null ? "" : by));
+        persist(pending);
     }
 
     public synchronized boolean unban(UUID player) {
-        boolean removed = bans.remove(player) != null;
+        Map<UUID, BanEntry> pending = new HashMap<>(bans);
+        boolean removed = pending.remove(player) != null;
         if (removed) {
-            save();
+            persist(pending);
         }
         return removed;
     }
@@ -93,15 +113,18 @@ public final class BanStore {
     }
 
     public Map<UUID, BanEntry> snapshot() {
-        purgeExpired();
-        return Map.copyOf(bans);
+        long now = System.currentTimeMillis();
+        Map<UUID, BanEntry> active = new HashMap<>(bans);
+        active.values().removeIf(entry -> entry.expired(now));
+        return Map.copyOf(active);
     }
 
     public synchronized void purgeExpired() {
         long now = System.currentTimeMillis();
-        boolean changed = bans.entrySet().removeIf(e -> e.getValue().expired(now));
+        Map<UUID, BanEntry> pending = new HashMap<>(bans);
+        boolean changed = pending.entrySet().removeIf(e -> e.getValue().expired(now));
         if (changed) {
-            save();
+            persist(pending);
         }
     }
 }

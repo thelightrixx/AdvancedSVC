@@ -21,4 +21,11 @@ class TimeParserTest {
         }
         assertInstanceOf(TimeParser.Result.Invalid.class, parser.parse(null));
     }
+
+    @Test
+    void laesstDieAblaufzeitNichtInEinePermanenteStrafeUeberlaufen() {
+        assertEquals(12_000, TimeParser.expiresAt(10_000, 2_000));
+        assertThrows(ArithmeticException.class, () -> TimeParser.expiresAt(10_000, Long.MAX_VALUE));
+        assertThrows(IllegalArgumentException.class, () -> TimeParser.expiresAt(10_000, 0));
+    }
 }

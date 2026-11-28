@@ -11,7 +11,7 @@ import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 
-/** Strikte Leseprüfung und Dateiersatz mit Vorgängersicherung statt Überschreiben. */
+/** Liest YAML ohne stillen Fallback und sichert beim Speichern die vorherige Datei. */
 public final class YamlDateien {
     private YamlDateien() {
     }
@@ -45,5 +45,23 @@ public final class YamlDateien {
         } finally {
             Files.deleteIfExists(temporary);
         }
+    }
+
+    static String text(YamlConfiguration yaml, String key, String fallback) {
+        if (!yaml.contains(key)) {
+            return fallback;
+        }
+        if (!yaml.isString(key)) {
+            throw new IllegalArgumentException("Hier wird Text erwartet: " + key);
+        }
+        return yaml.getString(key);
+    }
+
+    static long ablauf(YamlConfiguration yaml, String key) {
+        String path = key + ".expiresAt";
+        if (yaml.contains(path) && !yaml.isLong(path) && !yaml.isInt(path)) {
+            throw new IllegalArgumentException("Ungültiger Ablaufzeitpunkt: " + path);
+        }
+        return yaml.getLong(path, 0L);
     }
 }

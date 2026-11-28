@@ -21,7 +21,8 @@ ban-active: "<red>{target} ist bereits bis {until} gebannt. Grund: {reason}"
 mute-active: "<red>{target} ist in diesem Bereich bereits gemutet."
 bypass-block: "<red>{target} ist durch vc-extension.bypass geschützt."
 default-reason: "Kein Grund angegeben"
-# Soll /vc-ban ohne Dauer möglich sein? Falls true, wird default-ban-duration verwendet.
+# Diese Dauer gilt, wenn bei /vc-ban nur ein Spieler oder ein Grund angegeben wird.
 default-ban-duration: "1h"
-# Maximale Ban-Dauer (verhindert Tippfehler wie 999y). "perm" umgeht das Limit nur mit vc-extension.ban.perm.
+# Obergrenze für befristete Bans, auch bei Verwendung der Vorgabedauer.
+# "perm" hebt die Zeitgrenze auf. Dauerhafte Bans benötigen vc-extension.ban.perm.
 max-ban-duration: "30d"

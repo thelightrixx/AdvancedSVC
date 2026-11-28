@@ -28,13 +28,19 @@ public final class UnbanCommand implements CommandExecutor, TabCompleter {
         }
         OfflinePlayer target = plugin.resolve(args[0]);
         if (target == null) {
-            sender.sendMessage(Nachrichten.text("<red>Spieler '" + args[0] + "' wurde noch nie gesehen."));
+            sender.sendMessage(Nachrichten.text("<red>Spieler '{name}' ist auf diesem Server nicht bekannt.", Map.of("name", args[0])));
             return true;
         }
-        boolean ok = plugin.bans().unban(target.getUniqueId());
+        boolean ok;
+        try {
+            ok = plugin.bans().unban(target.getUniqueId());
+        } catch (IllegalStateException failure) {
+            sender.sendMessage(Nachrichten.text("<red>Der Voice-Ban konnte nicht gespeichert werden und bleibt aktiv. Details stehen im Serverlog."));
+            return true;
+        }
         String name = target.getName() != null ? target.getName() : plugin.cachedName(target.getUniqueId());
         if (!ok) {
-            sender.sendMessage(Nachrichten.text("<yellow>" + name + " ist nicht vom VoiceChat gebannt."));
+            sender.sendMessage(Nachrichten.text("<yellow>{name} hat keinen Voice-Ban.", Map.of("name", name)));
             return true;
         }
         sender.sendMessage(Nachrichten.text(plugin.msg("unban-ok", Map.of("target", name))));

@@ -3,7 +3,7 @@ version: '${project.version}'
 main: de.lightrixx.vcextension.VcExtensionPlugin
 api-version: '${api.version}'
 folia-supported: false
-description: Admin-Erweiterung fuer Simple Voice Chat (AdminJoin, Voice-Mute, Voice-Kick, Voice-Ban).
+description: Admin-Erweiterung für Simple Voice Chat (AdminJoin, Voice-Mute, Voice-Kick, Voice-Ban).
 authors: [lightrixx]
 load: POSTWORLD
 depend: [voicechat]
@@ -30,7 +30,7 @@ commands:
     permission-message: "§cDazu hast du keine Berechtigung."
   vc-ban:
     description: Sperrt einen Spieler zeitweise vom VoiceChat aus.
-    usage: /vc-ban <Spieler> <Dauer|perm> [Grund]
+    usage: /vc-ban <Spieler> [Dauer|perm] [Grund]
     permission: vc-extension.ban
     permission-message: "§cDazu hast du keine Berechtigung."
   vc-unban:
@@ -59,6 +59,7 @@ permissions:
   vc-extension.unmute: { description: Darf Voice-Mutes aufheben., default: op }
   vc-extension.kick: { description: Darf Spieler aus Voice-Gruppen kicken., default: op }
   vc-extension.ban: { description: Darf Spieler vom VoiceChat aussperren., default: op }
+  vc-extension.ban.perm: { description: Darf dauerhafte Voice-Bans setzen., default: op }
   vc-extension.unban: { description: Darf Voice-Bans aufheben., default: op }
   vc-extension.list: { description: Darf Voice-Gruppen auflisten., default: op }
   vc-extension.status: { description: Darf Voice-Status einsehen., default: op }
@@ -73,6 +74,7 @@ permissions:
       vc-extension.unmute: true
       vc-extension.kick: true
       vc-extension.ban: true
+      vc-extension.ban.perm: true
       vc-extension.unban: true
       vc-extension.list: true
       vc-extension.status: true

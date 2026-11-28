@@ -32,22 +32,27 @@ public final class UnmuteCommand implements CommandExecutor, TabCompleter {
         }
         OfflinePlayer target = plugin.resolve(args[0]);
         if (target == null) {
-            sender.sendMessage(Nachrichten.text("<red>Spieler '" + args[0] + "' wurde noch nie gesehen."));
+            sender.sendMessage(Nachrichten.text("<red>Spieler '{name}' ist auf diesem Server nicht bekannt.", Map.of("name", args[0])));
             return true;
         }
         String scope = args.length >= 2 ? args[1] : "all";
         boolean ok;
         String scopeDisplay;
-        if (scope.equalsIgnoreCase("all")) {
-            ok = plugin.mutes().unmuteAll(target.getUniqueId());
-            scopeDisplay = "überall/alle Gruppen";
-        } else {
-            ok = plugin.mutes().unmute(target.getUniqueId(), scope);
-            scopeDisplay = scope.equalsIgnoreCase("everywhere") ? "überall" : scope;
+        try {
+            if (scope.equalsIgnoreCase("all")) {
+                ok = plugin.mutes().unmuteAll(target.getUniqueId());
+                scopeDisplay = "überall/alle Gruppen";
+            } else {
+                ok = plugin.mutes().unmute(target.getUniqueId(), scope);
+                scopeDisplay = scope.equalsIgnoreCase("everywhere") ? "überall" : scope;
+            }
+        } catch (IllegalStateException failure) {
+            sender.sendMessage(Nachrichten.text("<red>Der Mute konnte nicht gespeichert werden und bleibt aktiv. Details stehen im Serverlog."));
+            return true;
         }
         if (!ok) {
             String name = target.getName() != null ? target.getName() : args[0];
-            sender.sendMessage(Nachrichten.text("<yellow>" + name + " ist in diesem Bereich nicht gemutet."));
+            sender.sendMessage(Nachrichten.text("<yellow>{name} ist hier nicht stummgeschaltet.", Map.of("name", name)));
             return true;
         }
         String name = target.getName() != null ? target.getName() : plugin.cachedName(target.getUniqueId());

@@ -40,7 +40,7 @@ public final class MuteCommand implements CommandExecutor, TabCompleter {
         }
         OfflinePlayer target = plugin.resolve(args[0]);
         if (target == null) {
-            sender.sendMessage(Nachrichten.text("<red>Spieler '" + args[0] + "' wurde noch nie gesehen."));
+            sender.sendMessage(Nachrichten.text("<red>Spieler '{name}' ist auf diesem Server nicht bekannt.", Map.of("name", args[0])));
             return true;
         }
         plugin.remember(target.getUniqueId(), target.getName() != null ? target.getName() : args[0]);
@@ -63,12 +63,21 @@ public final class MuteCommand implements CommandExecutor, TabCompleter {
         if (args.length >= 3) {
             TimeParser.Result parsed = plugin.timeParser().parse(args[2]);
             if (parsed instanceof TimeParser.Result.Duration d) {
-                expiresAt = System.currentTimeMillis() + d.millis();
+                try {
+                    expiresAt = TimeParser.expiresAt(System.currentTimeMillis(), d.millis());
+                } catch (ArithmeticException failure) {
+                    sender.sendMessage(Nachrichten.text("<red>Diese Dauer ist zu groß."));
+                    return true;
+                }
                 durationDisplay = DurationFormat.formatDuration(d.millis());
                 reason = join(args, 3);
             } else if (parsed instanceof TimeParser.Result.Permanent) {
                 reason = join(args, 3);
             } else {
+                if (args[2].matches("[+\\-]?[0-9].*")) {
+                    sender.sendMessage(Nachrichten.text("<red>Ungültige Dauer. Beispiel: 30m, 1h30m oder perm."));
+                    return true;
+                }
                 reason = join(args, 2);
             }
         } else {
@@ -106,7 +115,12 @@ public final class MuteCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        plugin.mutes().mute(target.getUniqueId(), rawScope, expiresAt, reason, sender.getName());
+        try {
+            plugin.mutes().mute(target.getUniqueId(), rawScope, expiresAt, reason, sender.getName());
+        } catch (IllegalStateException failure) {
+            sender.sendMessage(Nachrichten.text("<red>Die Änderung konnte nicht gespeichert werden. Der bisherige Stand gilt weiter; Details stehen im Serverlog."));
+            return true;
+        }
         sender.sendMessage(Nachrichten.text(plugin.msg("mute-ok", Map.of("target", displayName(target), "scope", scopeDisplay))));
         if (onlineTarget != null) {
             onlineTarget.sendMessage(Nachrichten.text(plugin.msg("mute-target", Map.of("scope", scopeDisplay, "reason", reason))));
