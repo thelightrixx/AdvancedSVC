@@ -29,7 +29,7 @@ SOFTWARE.
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AdvancedSVC Handbuch</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2028%2028%22%3E%3Crect%20width%3D%2228%22%20height%3D%2228%22%20rx%3D%227%22%20fill%3D%22%23b32a70%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%2211%22%20y%3D%224%22%20width%3D%226%22%20height%3D%2212%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M7%2012v2a7%207%200%200%200%2014%200v-2M14%2021v3M10%2024h8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-<meta name="description" content="Administration fuer Simple Voice Chat mit Gruppenbeitritt, Mute, Kick und Ban. Deutsches Offline-Handbuch.">
+<meta name="description" content="AdvancedSVC ergänzt Simple Voice Chat um Verwaltungsbefehle. Du kannst Gruppen betreten, Spieler aus Gruppen entfernen und Voice-Mutes oder Voice-Bans setzen. Deutsches Offline-Handbuch.">
 <script>
 (function(){try{var t=localStorage.getItem(document.documentElement.getAttribute('data-project') + '-theme')||'system';var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.setAttribute('data-pref',t);}catch(e){}})();
 </script>
@@ -324,6 +324,7 @@ details>div{padding:14px 18px 2px}
 .hero-art .bs-chat i{font-style:normal;color:#7a7a7a}
 .hero-art .bs-chat em{font-style:normal;color:#ff5555}
 .hero-art .bs-chat b{font-weight:400;color:#fff}
+.hero-art .project-emblem{display:block;width:112px;height:112px;margin:16px auto}
 @container (min-width:560px){
   .hero{grid-template-columns:minmax(0,1fr) 244px;gap:28px}
 }
@@ -581,22 +582,97 @@ details>div{padding:14px 18px 2px}
 
 <!-- =============================== START =============================== -->
 
-<section class="page" data-id="ueberblick" data-title="Überblick" data-group="Start">
-<h1>AdvancedSVC</h1><p class="lead">AdvancedSVC ergänzt Simple Voice Chat um Verwaltungsbefehle. Du kannst Gruppen betreten, Spieler aus Gruppen entfernen und Voice-Mutes oder Voice-Bans setzen.</p><p>Die Erweiterung läuft auf dem Server. Die Teilnehmer brauchen weiterhin den passenden Simple-Voice-Chat-Client. Ein Voice-Kick beendet nur die Gruppenmitgliedschaft, nicht die Minecraft-Verbindung.</p><p><a href="#/installation">Installation</a> · <a href="#/schnellstart">Erste Schritte</a> · <a href="#/befehle">Befehle</a></p><h2 data-anchor="offline-lesen">Das Handbuch benutzen</h2><p>Links wählst du ein Thema. Mit <kbd>Strg+K</kbd> oder <kbd>/</kbd> suchst du nach Befehlen und Einstellungen. Du kannst diese Datei auch ohne Internet öffnen und das ganze Handbuch über den Browser drucken.</p>
+<section class="page" data-id="ueberblick" data-anchor-aliases="offline-lesen:offline" data-group="Start" data-title="Überblick und Wegweiser">
+<h1>AdvancedSVC Handbuch</h1>
+<p class="lead">AdvancedSVC ergänzt Simple Voice Chat um Verwaltungsbefehle. Du kannst Gruppen betreten, Spieler aus Gruppen entfernen und Voice-Mutes oder Voice-Bans setzen.</p>
+<div class="hero"><div class="hero-copy"><p>Die Erweiterung läuft auf dem Server. Die Teilnehmer brauchen weiterhin den passenden Simple-Voice-Chat-Client. Ein Voice-Kick beendet nur die Gruppenmitgliedschaft, nicht die Minecraft-Verbindung.</p><div class="hero-actions"><a class="hero-action primary" href="#/installation">Installation starten</a><a class="hero-action" href="#/schnellstart">Erste Schritte</a></div></div><div class="hero-art" aria-hidden="true"><svg class="project-emblem" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#b32a70"/><g fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="4" width="6" height="12" rx="3"/><path d="M7 12v2a7 7 0 0 0 14 0v-2M14 21v3M10 24h8"/></g></svg></div></div>
+<p class="doc-meta">Handbuchstand: <time datetime="2026-11-28">28.11.2026</time> · v1.2.1 · Paper/Purpur</p>
+<!-- SHARED:overview-cards -->
+<h2 data-anchor="was-moechtest-du-tun">Was möchtest du tun?</h2>
+<div class="cards">
+  <a class="card" href="#/installation"><b>Zum ersten Mal einrichten</b><span>Voraussetzungen, passende JARs und den ersten Start prüfen.</span></a>
+  <a class="card" href="#/schnellstart"><b>Die ersten Schritte machen</b><span>Ein Beispiel durchspielen und das Ergebnis im Spiel prüfen.</span></a>
+  <a class="card" href="#/befehle"><b>Einen Befehl nachschlagen</b><span>Syntax, Rechte, Aliase und Beispiele finden.</span></a>
+  <a class="card" href="#/config-uebersicht"><b>Eine Einstellung ändern</b><span>Die zuständige Datei und die richtige Übernahme der Änderung finden.</span></a>
+  <a class="card" href="#/betrieb"><b>Aktualisieren oder sichern</b><span>Updates vorbereiten, Daten sichern und einen Stand wiederherstellen.</span></a>
+  <a class="card" href="#/fehlerbehebung"><b>Ein Problem lösen</b><span>Symptome eingrenzen und die passende Prüfung durchführen.</span></a>
+</div>
+<!-- /SHARED:overview-cards -->
+<!-- SHARED:navigation-help -->
+<h2 data-anchor="navigation-und-suche">Navigation und Suche</h2>
+<p>Links stehen die Themen nach Aufgaben. Öffne eine Gruppe, um ihre Kapitel zu sehen. Rechts findest du die Abschnitte der aktuellen Seite; auf schmalen Bildschirmen stehen sie unter der Einleitung. Die Menütaste öffnet dort die Navigation.</p>
+<p>Mit <kbd>Strg</kbd> + <kbd>K</kbd>, auf macOS <kbd>⌘</kbd> + <kbd>K</kbd>, oder <kbd>/</kbd> öffnest du die Suche. Sie findet auch Befehle, Berechtigungen und Konfigurationsschlüssel. <kbd>Esc</kbd> schließt sie. Das <code>#</code> an einer Überschrift verlinkt direkt auf den Abschnitt.</p>
+<p>Die <a href="#/befehle">Befehlsreferenz</a> und der <a href="#/changelog">Changelog</a> haben eigene Filter. Der Farbschalter in der Kopfzeile wechselt zwischen System, Hell und Dunkel.</p>
+<!-- /SHARED:navigation-help -->
+<h2 data-anchor="funktionen">Was AdvancedSVC kann</h2>
+<ul>
+  <li><strong>Voice-Strafen:</strong> <a href="#/funktionsweise">Mutes für eine Gruppe oder überall und Voice-Bans verwalten.</a></li>
+  <li><strong>Gruppen:</strong> <a href="#/befehle">Voice-Gruppen auflisten, betreten und Spieler aus Gruppen entfernen.</a></li>
+  <li><strong>Verlauf:</strong> <a href="#/speicher">Aktive Strafen und gespeicherte Änderungen nachschlagen.</a></li>
+</ul>
+<!-- SHARED:wayfinder -->
+<h2 data-anchor="wo-finde-ich-was">Wo finde ich was?</h2>
+<div class="tbl"><table>
+  <thead><tr><th scope="col">Aufgabe</th><th scope="col">Einstieg</th></tr></thead>
+  <tbody>
+    <tr><td>Einrichten</td><td><a href="#/installation">Installation</a> und <a href="#/schnellstart">Schnellstart</a>.</td></tr>
+    <tr><td>Nachschlagen</td><td><a href="#/befehle">Befehlsreferenz</a>, <a href="#/rechte">Berechtigungen</a> und <a href="#/config-uebersicht">Dateien und Zuständigkeiten</a>.</td></tr>
+    <tr><td>Betreiben</td><td><a href="#/speicher">Speicherung und Sicherungen</a>, <a href="#/betrieb">Betrieb und Updates</a> und <a href="#/changelog">Changelog</a>.</td></tr>
+    <tr><td>Hilfe finden</td><td><a href="#/fehlerbehebung">Fehlerbehebung</a> und <a href="#/faq">häufige Fragen</a>.</td></tr>
+    <tr><td>Am Projekt arbeiten</td><td><a href="#/projektstandard">Entwicklung</a> und <a href="#/lizenz">Lizenzen</a>.</td></tr>
+  </tbody>
+</table></div>
+<h2 data-anchor="einstieg-nach-aufgabe">Einstieg nach Aufgabe</h2>
+<ul>
+  <li><strong>Administration:</strong> <a href="#/installation">installieren und prüfen</a> → <a href="#/rechte">Rechte vergeben</a> → <a href="#/config-uebersicht">Einstellungen pflegen</a> → <a href="#/betrieb">Updates und Sicherungen vorbereiten</a>.</li>
+  <li><strong>Benutzung:</strong> <a href="#/schnellstart">ein Beispiel durchspielen</a> → <a href="#/befehle">Befehle nachschlagen</a> → <a href="#/faq">offene Fragen klären</a>.</li>
+</ul>
+<!-- /SHARED:wayfinder -->
+<!-- SHARED:offline-help -->
+<h2 data-anchor="offline">Offline lesen und drucken</h2>
+<p>Öffne <code>docs/index.html</code> direkt im Browser. Inhalte, Suche, Schriften und interaktive Beispiele sind in der Datei enthalten und funktionieren ohne Server oder Internet. Beispiele führen keine Befehle auf deinem Server aus. Downloads, GitHub und externe Referenzen benötigen eine Verbindung.</p>
+<p>Die Druckfunktion des Browsers gibt das ganze Handbuch aus, öffnet Detailabschnitte und hebt aktive Befehls- und Changelogfilter für den Druck auf. Über den Druckdialog kannst du das Handbuch als PDF speichern. Die Filtereinstellungen werden nach dem Druck wiederhergestellt.</p>
+<!-- /SHARED:offline-help -->
 </section>
 
-<section class="page" data-id="installation" data-title="Installation und Voraussetzungen" data-group="Start">
-<h1>Installation</h1><p>Im <a href="https://github.com/thelightrixx/AdvancedSVC/releases/tag/v1.2.1">Release v1.2.1</a> findest du beide Varianten. Wähle genau eine für deinen Server:</p><div class="tbl"><table><thead><tr><th>Server</th><th>Java</th><th>Datei</th></tr></thead><tbody><tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><code>AdvancedSVC-v1.2.1-paper-1.21.jar</code></td></tr><tr><td>Paper/Purpur 26.1</td><td>25</td><td><code>AdvancedSVC-v1.2.1-paper.jar</code></td></tr></tbody></table></div><p>Zusätzlich muss Simple Voice Chat auf dem Server und auf den Clients laufen. Folia wird nicht unterstützt.</p><h2 data-anchor="download-pruefen">Herunterladen und starten</h2><ol><li>JAR und <code>SHA256SUMS.txt</code> aus demselben Release laden. Den SHA-256-Wert der JAR mit ihrem Eintrag vergleichen.</li><li>Server stoppen und vorhandene Plugin-Daten sichern.</li><li>Die JAR in <code>plugins/</code> legen. Bei einem Update die alte JAR ersetzen.</li><li>Server starten und im Log prüfen, ob das Plugin aktiviert wurde.</li></ol><p>Mit <code>Get-FileHash -Algorithm SHA256 &lt;Dateiname&gt;</code> zeigt PowerShell den Hash an; unter Linux geht das mit <code>sha256sum &lt;Dateiname&gt;</code>, unter macOS mit <code>shasum -a 256 &lt;Dateiname&gt;</code>.</p><p>Danach geht es mit den <a href="#/schnellstart">ersten Schritten</a> weiter.</p>
+<section class="page" data-id="installation" data-group="Start" data-title="Installation">
+<h1>Installation</h1>
+<p class="lead">Wähle die passende Plattformvariante und prüfe den Download, bevor du sie installierst.</p>
+<h2 data-anchor="voraussetzungen">Voraussetzungen</h2>
+<div class="tbl"><table>
+  <thead><tr><th scope="col">Server</th><th scope="col">Java</th><th scope="col">JAR</th></tr></thead>
+  <tbody>
+    <tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><a href="https://github.com/thelightrixx/AdvancedSVC/releases/download/v1.2.1/AdvancedSVC-v1.2.1-paper-1.21.jar"><code>AdvancedSVC-v1.2.1-paper-1.21.jar</code></a></td></tr>
+    <tr><td>Paper/Purpur 26.1</td><td>25</td><td><a href="https://github.com/thelightrixx/AdvancedSVC/releases/download/v1.2.1/AdvancedSVC-v1.2.1-paper.jar"><code>AdvancedSVC-v1.2.1-paper.jar</code></a></td></tr>
+  </tbody>
+</table></div>
+<p>Simple Voice Chat muss auf dem Server und den Clients eingerichtet sein. Installiere je Server genau eine Variante. Folia wird nicht unterstützt.</p>
+<h2 data-anchor="download-pruefen">Downloads mit SHA-256 prüfen</h2>
+<p>Lade die gewählte JAR und <a href="https://github.com/thelightrixx/AdvancedSVC/releases/download/v1.2.1/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> aus demselben Release in einen eigenen Downloadordner. Die Liste enthält alle Plattform-JARs und das Quellarchiv. Prüfe den Eintrag des genauen Dateinamens, den du installieren willst.</p>
+<p>Führe im Downloadordner den Befehl für dein Betriebssystem aus. Die Beispiele verwenden <code>AdvancedSVC-v1.2.1-paper.jar</code>; ersetze den Dateinamen durch die gewählte Plattformvariante. Vergleiche den vollständigen ausgegebenen Hash mit dem zugehörigen Eintrag in <code>SHA256SUMS.txt</code>.</p>
+<h3 data-anchor="windows-powershell">Windows PowerShell</h3>
+<pre data-lang="powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\AdvancedSVC-v1.2.1-paper.jar
+Get-Content -LiteralPath .\SHA256SUMS.txt</pre>
+<h3 data-anchor="linux">Linux</h3>
+<pre data-lang="shell">sha256sum AdvancedSVC-v1.2.1-paper.jar
+cat SHA256SUMS.txt</pre>
+<h3 data-anchor="macos">macOS</h3>
+<pre data-lang="shell">shasum -a 256 AdvancedSVC-v1.2.1-paper.jar
+cat SHA256SUMS.txt</pre>
+<p>Installiere die Datei erst, wenn ihr Hash genau übereinstimmt. Prüfsummen erkennen abweichende Dateien; die Liste muss aus derselben vertrauenswürdigen Release-Quelle stammen.</p>
+<h2 data-anchor="installieren">Installieren</h2>
+<ol><li>Server vollständig stoppen. Bei einer bestehenden Installation Plugin-Daten, Welten und Spielerdaten gemeinsam sichern.</li><li>Die passende JAR in <code>plugins/</code> legen. Bei einem Update die bisherige JAR ersetzen und keine zweite Variante daneben installieren.</li><li>Server normal starten und im Log die erfolgreiche Aktivierung prüfen.</li><li>Mit den Schritten im <a href="#/schnellstart">Schnellstart</a> das Verhalten und die benötigten <a href="#/rechte">Berechtigungen</a> prüfen.</li></ol>
+<p>Für bestehende Installationen gelten zusätzlich die <a href="#/betrieb">Update-Hinweise</a>. Hilfe bei Startfehlern steht unter <a href="#/fehlerbehebung">Fehlerbehebung</a>.</p>
 </section>
 
 <section class="page" data-id="schnellstart" data-title="Schnellstart" data-group="Start">
-<h1>Eine Voice-Strafe ausprobieren</h1><p>Richte zuerst Simple Voice Chat auf Server und Clients ein. Verwende einen Testspieler, den du für den Test stummschalten darfst. Diese Befehle zeigen die Gruppen, schalten Alex für eine Minute überall stumm und heben den Mute wieder auf:</p><pre data-lang="cmd">/asvc-list
+<h1>Schnellstart</h1><p>Richte zuerst Simple Voice Chat auf Server und Clients ein. Verwende einen Testspieler, den du für den Test stummschalten darfst. Diese Befehle zeigen die Gruppen, schalten Alex für eine Minute überall stumm und heben den Mute wieder auf:</p><pre data-lang="cmd">/asvc-list
 /asvc-mute Alex everywhere 1m Test
 /asvc-status Alex
 /asvc-unmute Alex all</pre><p>Prüfe die Wirkung mit einem zweiten verbundenen Voice-Client. <code>advancedsvc.bypass</code> schützt online befindliche Ziele vor Verwaltungsaktionen, solange der ausführende Nutzer dieses Recht nicht ebenfalls hat.</p>
 </section>
 
-<section class="page" data-id="funktionsweise" data-title="Funktionsweise" data-group="Nutzung">
+<section class="page" data-id="funktionsweise" data-title="Funktionsweise" data-group="Bedienung">
 <h1>Mutes, Bans und Gruppen</h1><p>Ein <strong>Mute</strong> unterbindet das Sprechen in einer benannten Gruppe oder mit <code>everywhere</code> überall, einschließlich Umgebungschat. Pro Spieler gibt es genau einen Mute. Ein neuer Mute in einem anderen Bereich ersetzt den bisherigen. Gruppen-Mutes beziehen sich auf den Gruppennamen; eine Umbenennung der Gruppe ändert den gespeicherten Mute nicht.</p><p>Ein <strong>Voice-Ban</strong> blockiert Sprache und Gruppenbeitritte. Beim Setzen wird der Spieler außerdem aus seiner aktuellen Gruppe entfernt, sofern die Voice-Verbindung bereit ist. Ein <strong>Voice-Kick</strong> entfernt ihn einmalig aus der Gruppe.</p><h2 data-anchor="dauern">Dauern angeben</h2><p>Beispiele sind <code>30s</code>, <code>10m</code>, <code>1h30m</code> und <code>7d</code>. Ohne Einheit zählen Minuten. Unterstützt werden auch <code>w</code> für Wochen, <code>mo</code> für 30 Tage und <code>y</code> für 365 Tage. <code>perm</code>, <code>permanent</code> und <code>perma</code> bedeuten dauerhaft.</p><p>Bei <code>/asvc-mute</code> ist die Strafe ohne Dauer dauerhaft. Bei <code>/asvc-ban</code> gilt stattdessen <code>default-ban-duration</code>. Beginnt die Dauer mit einer Zahl, muss sie gültig sein. Reiner Text wird als Grund behandelt. Zu große Zeiten werden abgelehnt. Dauerhafte Bans brauchen zusätzlich <code>advancedsvc.ban.perm</code>.</p><h2 data-anchor="gruppen">Gruppennamen</h2><p><code>/asvc-adminjoin</code> umgeht das Gruppenpasswort. Verwende möglichst den vollständigen Namen aus <code>/asvc-list</code>. Bei Mute-Befehlen Gruppennamen mit Leerzeichen in gerade Anführungszeichen setzen, zum Beispiel <code>"Raid Team"</code>.</p>
 <h2 data-anchor="gruppen-mit-leerzeichen">Gruppen und Grundvorlagen</h2><pre>/asvc-mute Alex &quot;Raid Team&quot; 30m @spam
 /asvc-unmute Alex &quot;Raid Team&quot;
@@ -604,19 +680,25 @@ details>div{padding:14px 18px 2px}
 /asvc-history Alex</pre><p>Bei Mutes mit optionaler Dauer und Grund stehen mehrteilige Gruppennamen in geraden Anführungszeichen. <code>@spam</code> verwendet den Text aus <code>reasons.spam</code>; unbekannte Vorlagen werden abgewiesen. Ein freier Grund darf bis zu 1024 Zeichen enthalten. Die Gruppenliste zeigt höchstens zehn Gruppen pro Seite und bis zu 20 sichtbare Mitgliedsnamen je Gruppe.</p>
 </section>
 
-<section class="page" data-id="befehle" data-title="Befehle" data-group="Nutzung">
-<h1>Befehle</h1><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
-<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th>Befehl</th><th>Wirkung</th><th>Recht</th></tr></thead><tbody><tr><td><code>/asvc-adminjoin &lt;Gruppenname&gt;</code></td><td>Betritt die Gruppe ohne Passwort. Nur im Spiel.</td><td><code>advancedsvc.adminjoin</code></td></tr><tr><td><code>/asvc-mute &lt;Spieler&gt; &lt;Gruppe|everywhere&gt; [Dauer] [Grund]</code></td><td>Schaltet Sprache für den angegebenen Bereich aus.</td><td><code>advancedsvc.mute</code></td></tr><tr><td><code>/asvc-unmute &lt;Spieler&gt; [Gruppe|everywhere|all]</code></td><td>Hebt den passenden Mute auf. Ohne Bereich gilt all.</td><td><code>advancedsvc.unmute</code></td></tr><tr><td><code>/asvc-kick &lt;Spieler&gt; [Grund]</code></td><td>Entfernt einen Spieler aus seiner Voice-Gruppe.</td><td><code>advancedsvc.kick</code></td></tr><tr><td><code>/asvc-ban &lt;Spieler&gt; [Dauer|perm] [Grund]</code></td><td>Sperrt Sprache und Gruppenbeitritte. Ohne Dauer gilt die Vorgabe.</td><td><code>advancedsvc.ban</code></td></tr><tr><td><code>/asvc-unban &lt;Spieler&gt;</code></td><td>Hebt den Voice-Ban auf.</td><td><code>advancedsvc.unban</code></td></tr><tr><td><code>/asvc-list [Seite]</code></td><td>Zeigt Gruppen, Mitglieder, Passwort- und Persistenzkennzeichen.</td><td><code>advancedsvc.list</code></td></tr><tr><td><code>/asvc-status [Spieler]</code></td><td>Zeigt Verbindung, Gruppe, Mute und Ban. Ohne Spieler: eigener Status.</td><td><code>advancedsvc.status</code></td></tr><tr><td><code>/asvc-reload</code></td><td>Lädt Nachrichtentexte und Einstellungen neu.</td><td><code>advancedsvc.reload</code></td></tr><tr><td><code>/asvc-punishments [all|mute|ban] [Seite]</code></td><td>Aktive Strafen mit Grund, Verfasser und Endzeit; zehn pro Seite.</td><td><code>advancedsvc.punishments</code></td></tr><tr><td><code>/asvc-history &lt;Spieler|UUID&gt; [Seite]</code></td><td>Gesetzte, aufgehobene und abgelaufene Strafen; zehn Ereignisse pro Seite.</td><td><code>advancedsvc.history</code></td></tr><tr><td><code>/asvc help|version|diagnostics|reload</code></td><td>Gemeinsamer Einstieg; Alias für /advancedsvc.</td><td>help öffentlich; sonst status bzw. reload</td></tr><tr><td><code>/asvc update check|status|apply confirm|reload</code></td><td>Updates prüfen, ihren Stand anzeigen, bestätigt für den nächsten Start vorbereiten oder nur die Update-Einstellungen laden.</td><td><code>advancedsvc.update</code></td></tr></tbody></table></div>
+<section class="page" data-id="befehle" data-title="Befehlsreferenz" data-group="Befehlsreferenz">
+<h1>Befehlsreferenz</h1>
+<!-- SHARED:command-syntax -->
+<h2 data-anchor="lesehilfe-zur-syntax">Lesehilfe zur Syntax</h2>
+<div class="tbl"><table>
+  <thead><tr><th scope="col">Schreibweise</th><th scope="col">Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>&lt;Wert&gt;</code></td><td>Pflichtangabe. Ersetze den Platzhalter durch den passenden Wert.</td></tr>
+    <tr><td><code>[Wert]</code></td><td>Optionale Angabe. Ohne sie gilt die beim Befehl beschriebene Vorgabe.</td></tr>
+    <tr><td><code>a|b</code></td><td>Wähle eine der angegebenen Alternativen.</td></tr>
+  </tbody>
+</table></div>
+<p>Klammern und senkrechte Striche werden nicht mitgetippt. Im Spiel beginnt ein Befehl mit <code>/</code>; in der Serverkonsole lässt du den Schrägstrich weg. Ob die Konsole einen Befehl ausführen kann, steht bei seiner Beschreibung. Verwende für Spielerargumente den echten Minecraft-Namen, sofern der Befehl nichts anderes beschreibt.</p>
+<!-- /SHARED:command-syntax --><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
+<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th scope="col">Befehl</th><th scope="col">Wirkung</th><th scope="col">Recht</th></tr></thead><tbody><tr><td><code>/asvc-adminjoin &lt;Gruppenname&gt;</code></td><td>Betritt die Gruppe ohne Passwort. Nur im Spiel.</td><td><code>advancedsvc.adminjoin</code></td></tr><tr><td><code>/asvc-mute &lt;Spieler&gt; &lt;Gruppe|everywhere&gt; [Dauer] [Grund]</code></td><td>Schaltet Sprache für den angegebenen Bereich aus.</td><td><code>advancedsvc.mute</code></td></tr><tr><td><code>/asvc-unmute &lt;Spieler&gt; [Gruppe|everywhere|all]</code></td><td>Hebt den passenden Mute auf. Ohne Bereich gilt all.</td><td><code>advancedsvc.unmute</code></td></tr><tr><td><code>/asvc-kick &lt;Spieler&gt; [Grund]</code></td><td>Entfernt einen Spieler aus seiner Voice-Gruppe.</td><td><code>advancedsvc.kick</code></td></tr><tr><td><code>/asvc-ban &lt;Spieler&gt; [Dauer|perm] [Grund]</code></td><td>Sperrt Sprache und Gruppenbeitritte. Ohne Dauer gilt die Vorgabe.</td><td><code>advancedsvc.ban</code></td></tr><tr><td><code>/asvc-unban &lt;Spieler&gt;</code></td><td>Hebt den Voice-Ban auf.</td><td><code>advancedsvc.unban</code></td></tr><tr><td><code>/asvc-list [Seite]</code></td><td>Zeigt Gruppen, Mitglieder, Passwort- und Persistenzkennzeichen.</td><td><code>advancedsvc.list</code></td></tr><tr><td><code>/asvc-status [Spieler]</code></td><td>Zeigt Verbindung, Gruppe, Mute und Ban. Ohne Spieler: eigener Status.</td><td><code>advancedsvc.status</code></td></tr><tr><td><code>/asvc-reload</code></td><td>Lädt Nachrichtentexte und Einstellungen neu.</td><td><code>advancedsvc.reload</code></td></tr><tr><td><code>/asvc-punishments [all|mute|ban] [Seite]</code></td><td>Aktive Strafen mit Grund, Verfasser und Endzeit; zehn pro Seite.</td><td><code>advancedsvc.punishments</code></td></tr><tr><td><code>/asvc-history &lt;Spieler|UUID&gt; [Seite]</code></td><td>Gesetzte, aufgehobene und abgelaufene Strafen; zehn Ereignisse pro Seite.</td><td><code>advancedsvc.history</code></td></tr><tr><td><code>/asvc help|version|diagnostics|reload</code></td><td>Gemeinsamer Einstieg; Alias für /advancedsvc.</td><td>help öffentlich; sonst status bzw. reload</td></tr><tr><td><code>/asvc update check|status|apply confirm|reload</code></td><td>Updates prüfen, ihren Stand anzeigen, bestätigt für den nächsten Start vorbereiten oder nur die Update-Einstellungen laden.</td><td><code>advancedsvc.update</code></td></tr></tbody></table></div>
 </section>
 
-<section class="page" data-id="rechte" data-title="Permissions" data-group="Referenz">
-<h1>Permissions</h1>
-<p>Vergib die Rechte auf dem Paper-Server. <code>op</code> gilt für Operatoren, <code>true</code> für alle Spieler. Bei <code>false</code> musst du das Recht selbst vergeben.</p><div class="tbl"><table><thead><tr><th>Recht</th><th>Standard</th><th>Aufgabe</th></tr></thead><tbody><tr><td><code>advancedsvc.adminjoin</code></td><td>op</td><td>Darf jeder Voice-Gruppe per AdminJoin beitreten.</td></tr><tr><td><code>advancedsvc.mute</code></td><td>op</td><td>Darf Spieler im VoiceChat muten.</td></tr><tr><td><code>advancedsvc.unmute</code></td><td>op</td><td>Darf Voice-Mutes aufheben.</td></tr><tr><td><code>advancedsvc.kick</code></td><td>op</td><td>Darf Spieler aus Voice-Gruppen kicken.</td></tr><tr><td><code>advancedsvc.ban</code></td><td>op</td><td>Darf Spieler vom VoiceChat aussperren.</td></tr><tr><td><code>advancedsvc.ban.perm</code></td><td>op</td><td>Dauerhafte Voice-Bans setzen; zusätzlich zu advancedsvc.ban.</td></tr><tr><td><code>advancedsvc.unban</code></td><td>op</td><td>Darf Voice-Bans aufheben.</td></tr><tr><td><code>advancedsvc.list</code></td><td>op</td><td>Darf Voice-Gruppen auflisten.</td></tr><tr><td><code>advancedsvc.status</code></td><td>op</td><td>Darf Voice-Status einsehen.</td></tr><tr><td><code>advancedsvc.reload</code></td><td>op</td><td>Darf die Config neu laden.</td></tr><tr><td><code>advancedsvc.bypass</code></td><td>op</td><td>Schutz vor Voice-Mute/Kick/Ban.</td></tr><tr><td><code>advancedsvc.admin</code></td><td>op</td><td>Alle Voice-Adminrechte (ohne Bypass-Immunität).</td></tr><tr><td><code>advancedsvc.*</code></td><td>op</td><td>Alle Rechte inkl. Bypass-Immunität (vorsichtig vergeben).</td></tr><tr><td><code>advancedsvc.punishments</code></td><td>op</td><td>Alle aktiven Strafen lesen.</td></tr><tr><td><code>advancedsvc.history</code></td><td>op</td><td>Gespeicherte Strafänderungen lesen.</td></tr></tbody></table></div>
-<p><code>advancedsvc.update</code> erlaubt die Updateprüfung, den Status, den bestätigten Download und den Reload der Update-Einstellungen. Standard: OP.</p>
-</section>
-
-<section class="page" data-id="config-uebersicht" data-title="Konfiguration" data-group="Referenz">
-<h1>Konfiguration</h1><p>Nachrichten, Vorgabedauer und Zeitgrenze stehen in <code>plugins/AdvancedSVC/config.yml</code>. <code>/asvc-reload</code> liest diese Datei sowie <code>mutes.yml</code> und <code>bans.yml</code> neu. Erst wenn alle drei Dateien gültig sind, werden ihre Werte übernommen. Der Namenscache wird nur beim Start geladen.</p><p>Die Vorgabe für Bans ist eine Stunde, die Grenze 30 Tage. Die Grenze gilt auch für die Vorgabedauer. Bei <code>max-ban-duration: "perm"</code> entfällt die Grenze für befristete Bans. Dauerhafte Bans setzen trotzdem <code>advancedsvc.ban.perm</code> voraus.</p><p>Nachrichten unterstützen MiniMessage und vorhandene §-Farbcodes. Werte wie <code>{target}</code>, <code>{group}</code> und <code>{reason}</code> werden als Text eingesetzt. Sie können deshalb keine Formatierung oder Klickaktionen einschleusen.</p><pre data-lang="yaml" data-source="paper/src/main/resources/config.yml"># AdvancedSVC Konfiguration
+<section class="page" data-id="config-uebersicht" data-title="Dateien und Zuständigkeiten" data-group="Konfiguration und Rechte">
+<h1>Dateien und Zuständigkeiten</h1><p>Nachrichten, Vorgabedauer und Zeitgrenze stehen in <code>plugins/AdvancedSVC/config.yml</code>. <code>/asvc-reload</code> liest diese Datei sowie <code>mutes.yml</code> und <code>bans.yml</code> neu. Erst wenn alle drei Dateien gültig sind, werden ihre Werte übernommen. Der Namenscache wird nur beim Start geladen.</p><p>Die Vorgabe für Bans ist eine Stunde, die Grenze 30 Tage. Die Grenze gilt auch für die Vorgabedauer. Bei <code>max-ban-duration: "perm"</code> entfällt die Grenze für befristete Bans. Dauerhafte Bans setzen trotzdem <code>advancedsvc.ban.perm</code> voraus.</p><p>Nachrichten unterstützen MiniMessage und vorhandene §-Farbcodes. Werte wie <code>{target}</code>, <code>{group}</code> und <code>{reason}</code> werden als Text eingesetzt. Sie können deshalb keine Formatierung oder Klickaktionen einschleusen.</p><pre data-lang="yaml" data-source="paper/src/main/resources/config.yml"># AdvancedSVC Konfiguration
 # Nachrichten verwenden MiniMessage; vorhandene Legacy-Farben bleiben lesbar.
 
 prefix: &quot;&lt;dark_gray&gt;[&lt;#f68dbd&gt;AdvancedSVC&lt;dark_gray&gt;] &lt;reset&gt;&quot;
@@ -696,6 +778,12 @@ nachrichten:
   fehler: &#x27;&lt;red&gt;Das Update konnte nicht vorbereitet werden. Laufende JAR und vorhandene Update-Datei bleiben erhalten; Einzelheiten stehen im Serverlog.&lt;/red&gt;&#x27;</pre>
 </section>
 
+<section class="page" data-id="rechte" data-title="Berechtigungen" data-group="Konfiguration und Rechte">
+<h1>Berechtigungen</h1>
+<p>Vergib die Rechte auf dem Paper-Server. <code>op</code> gilt für Operatoren, <code>true</code> für alle Spieler. Bei <code>false</code> musst du das Recht selbst vergeben.</p><div class="tbl"><table><thead><tr><th scope="col">Recht</th><th scope="col">Standard</th><th scope="col">Aufgabe</th></tr></thead><tbody><tr><td><code>advancedsvc.adminjoin</code></td><td>op</td><td>Darf jeder Voice-Gruppe per AdminJoin beitreten.</td></tr><tr><td><code>advancedsvc.mute</code></td><td>op</td><td>Darf Spieler im VoiceChat muten.</td></tr><tr><td><code>advancedsvc.unmute</code></td><td>op</td><td>Darf Voice-Mutes aufheben.</td></tr><tr><td><code>advancedsvc.kick</code></td><td>op</td><td>Darf Spieler aus Voice-Gruppen kicken.</td></tr><tr><td><code>advancedsvc.ban</code></td><td>op</td><td>Darf Spieler vom VoiceChat aussperren.</td></tr><tr><td><code>advancedsvc.ban.perm</code></td><td>op</td><td>Dauerhafte Voice-Bans setzen; zusätzlich zu advancedsvc.ban.</td></tr><tr><td><code>advancedsvc.unban</code></td><td>op</td><td>Darf Voice-Bans aufheben.</td></tr><tr><td><code>advancedsvc.list</code></td><td>op</td><td>Darf Voice-Gruppen auflisten.</td></tr><tr><td><code>advancedsvc.status</code></td><td>op</td><td>Darf Voice-Status einsehen.</td></tr><tr><td><code>advancedsvc.reload</code></td><td>op</td><td>Darf die Config neu laden.</td></tr><tr><td><code>advancedsvc.bypass</code></td><td>op</td><td>Schutz vor Voice-Mute/Kick/Ban.</td></tr><tr><td><code>advancedsvc.admin</code></td><td>op</td><td>Alle Voice-Adminrechte (ohne Bypass-Immunität).</td></tr><tr><td><code>advancedsvc.*</code></td><td>op</td><td>Alle Rechte inkl. Bypass-Immunität (vorsichtig vergeben).</td></tr><tr><td><code>advancedsvc.punishments</code></td><td>op</td><td>Alle aktiven Strafen lesen.</td></tr><tr><td><code>advancedsvc.history</code></td><td>op</td><td>Gespeicherte Strafänderungen lesen.</td></tr></tbody></table></div>
+<p><code>advancedsvc.update</code> erlaubt die Updateprüfung, den Status, den bestätigten Download und den Reload der Update-Einstellungen. Standard: OP.</p>
+</section>
+
 <section class="page" data-id="speicher" data-title="Speicherung und Sicherungen" data-group="Betrieb">
 <h1>Speicherung und Sicherungen</h1><p><code>mutes.yml</code> und <code>bans.yml</code> im Ordner <code>plugins/AdvancedSVC/</code> speichern die Strafen. <code>names.yml</code> ist der lokale Namenscache. Sichere diese Dateien zusammen mit <code>config.yml</code>.</p><p><code>expiresAt</code> ist ein Unix-Zeitpunkt in Millisekunden; <code>0</code> bedeutet dauerhaft. Bearbeite die Dateien nur bei gestopptem Server. Beim Speichern bleibt der vorige Dateistand als <code>.bak</code> erhalten.</p><p>Defekte Einträge verhindern das Laden der Datei. Sie werden nicht übersprungen und später überschrieben. Scheitert das Speichern einer Strafe, bleibt der vorherige aktive Stand gültig. Ablaufprüfungen für Sprachpakete lesen nur den Arbeitsspeicher.</p>
 <h2 data-anchor="strafverlauf">Strafverlauf</h2><p>Die Dateien <code>mutes.yml</code> und <code>bans.yml</code> erhalten jeweils den Abschnitt <code>_history</code>. Er enthält die letzten 1000 Änderungen dieser Art mit UUID, Aktion, Zeitpunkt, Bereich, Endzeit, Grund und Verfasser. Setzen oder Ersetzen, Aufheben und die gespeicherte Ablaufbereinigung erzeugen Einträge. Der Verlauf beginnt mit diesem Update; frühere Vorgänge werden nicht nachträglich erfunden.</p><p>Strafe und Verlauf werden gemeinsam auf einer Schreibwarteschlange mit einem laufenden und bis zu 64 wartenden Aufträgen gespeichert. Rückmeldungen und Gruppenaktionen erfolgen danach auf dem Serverthread. Eine inzwischen ersetzte Strafe lässt sich nicht über einen veralteten Auftrag entfernen. Paketprüfungen lesen weiterhin nur den Speicher.</p><p>Ältere Plugin-Versionen kennen <code>_history</code> nicht. Für einen Rückwechsel eine geprüfte Sicherung der ganzen Strafdateien verwenden, statt Abschnitte von Hand zu löschen.</p>
@@ -714,37 +802,7 @@ nachrichten:
 <p>Ist <code>settings.update-folder</code> in <code>bukkit.yml</code> leer, ist die Vorbereitung deaktiviert. Verwende einen eigenen Update-Ordner, üblicherweise <code>update</code>, und keinen Pfad zum laufenden Pluginordner. Eine fehlgeschlagene Prüfung oder ein fehlgeschlagener Download ersetzt weder die laufende JAR noch ein bereits vorhandenes Update.</p>
 </section>
 
-<section class="page" data-id="fehlerbehebung" data-title="Fehlerbehebung" data-group="Betrieb">
-<h1>Fehlerbehebung</h1><div class="tbl"><table><thead><tr><th>Problem</th><th>Nächster Schritt</th></tr></thead><tbody><tr><td>Simple Voice Chat ist nicht bereit.</td><td>Das Voicechat-Plugin muss auf dem Server laufen und seinen Dienst registriert haben. Die Startmeldungen beider Plugins lesen.</td></tr><tr><td>Ein Spieler ist nicht verbunden.</td><td>Der Minecraft-Login allein reicht nicht. Client-Mod, Voice-Verbindung und die Netzwerkeinstellungen von Simple Voice Chat prüfen.</td></tr><tr><td>Eine Verwaltungsaktion wird blockiert.</td><td>Recht des Absenders und advancedsvc.bypass am online befindlichen Ziel prüfen. Für perm-Bans ist außerdem advancedsvc.ban.perm nötig.</td></tr><tr><td>Ein Mute wirkt nur in manchen Situationen.</td><td>Mit /asvc-status den Bereich prüfen. Ein Gruppen-Mute sperrt den Umgebungschat nicht und gilt nach Gruppennamen.</td></tr><tr><td>Speichern schlägt fehl.</td><td>Der alte Strafstand gilt weiter. Schreibrechte, freien Speicher und den genauen Fehler im Serverlog prüfen.</td></tr></tbody></table></div><p>Für einen Fehlerbericht helfen Plugin- und Serverversion, die ausgeführten Schritte und der zugehörige Fehler aus dem Log. Entferne Zugangsdaten aus dem Bericht.</p>
-</section>
-
-<section class="page" data-id="projektstandard" data-title="Entwicklung" data-group="Projekt">
-<h1>Entwicklung</h1>
-<p><code>common/</code> enthält die Logik ohne Server-API. Die Module <code>paper, paper-1.21</code> bauen die jeweiligen Server-JARs. Die Befehle zum Bauen und Veröffentlichen sind in allen Projekten gleich und stammen aus PunishSystem.</p>
-<h2 data-anchor="verbindliche-ablage">Die wichtigsten Dateien</h2>
-<p>Das Offline-Handbuch liegt in <code>docs/index.html</code>. Unter <code>scripts/</code> stehen die Werkzeuge; <code>scripts/project.json</code> nennt Projekt, Repository und Release-Module. <code>target/</code>, <code>dist/</code> und <code>.tools/</code> sind lokale Ausgaben. Auch <code>AGENTS.md</code> bleibt lokal.</p>
-<h2 data-anchor="build-und-pruefung">Bauen</h2>
-<p>Du brauchst JDK 25 oder neuer und Python ab 3.10. Unter Windows startet dieser Befehl alle Prüfungen und baut sämtliche Module:</p>
-<pre data-lang="shell">build_all_jars.bat nobump ci</pre>
-<p>Das Skript findet Maven oder lädt Maven 3.9.11 mit Prüfsummenkontrolle nach <code>.tools/</code>. Unter Linux und macOS kannst du mit installiertem Maven dieselben Schritte ausführen:</p>
-<pre data-lang="shell">python scripts/check-standard.py
-python scripts/check-version.py
-python scripts/check-docs.py
-python -m unittest discover -s scripts -p test_project_tools.py
-mvn -B -ntp clean verify
-python scripts/prepare-release.py</pre>
-<p>Die fertigen JARs, das Quellarchiv und <code>SHA256SUMS.txt</code> liegen danach in <code>dist/</code>. Der Bytecode zielt auf Java 21. Die moderne Paper-Variante braucht trotzdem Java 25, weil der Server das voraussetzt.</p>
-<h2 data-anchor="versionen-und-releases">Eine Version veröffentlichen</h2>
-<p>Ein Build ändert keine Versionsnummer. Für Fehlerkorrekturen und kleine Erweiterungen erhöhen wir Patch, für größere Funktionspakete Minor. Jede Plugin-Reihe behält ihre Hauptnummer. Reine Dokumentations- und Werkzeugpflege braucht keinen Plugin-Release.</p>
-<pre data-lang="shell">powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bump-build.ps1 -Increment patch</pre>
-<p>Danach README, Handbuch und Changelog aktualisieren, vollständig bauen und den Commit nach <code>main</code> pushen. Wenn Build und Pages für diesen Commit erfolgreich sind, genau diesen Stand als <code>vMajor.Minor.Patch</code> taggen. GitHub Actions veröffentlicht die JARs und Prüfsummen. Abschließend die Downloads und ihre Metadaten prüfen. Veröffentlichte Versionen werden nicht nachträglich ersetzt.</p>
-<h2 data-anchor="gemeinsamen-standard-pflegen">Die gemeinsame Vorlage pflegen</h2>
-<p>Werkzeuge und Handbuchoberfläche zuerst in PunishSystem ändern. <code>python scripts/sync-standard.py --check</code> zeigt Abweichungen in der gemeinsamen Ablage; <code>--write</code> überträgt die Vorlage. Plugin-Inhalte und Versionsnummern werden dabei nicht übernommen.</p>
-<h2 data-anchor="grenzen-der-automatischen-pruefung">Was der Build prüft</h2>
-<p>Der Build prüft Quellen, Tests, Handbuchlinks und fertige Archive. Das ist kein Spielertest: Das Zusammenspiel mit deinen Plugins, vorhandenen Welten und Clients muss auf einem getrennten Server geprüft werden. Die Werkzeuge installieren nichts auf einem laufenden Server.</p>
-</section>
-
-<section class="page" id="changelogVersions" data-id="changelog" data-title="Changelog" data-group="Projekt">
+<section class="page" id="changelogVersions" data-id="changelog" data-title="Changelog" data-group="Betrieb">
 <h1>Changelog</h1><div class="command-tools" role="search" aria-label="Versionen filtern"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="changelogVersions" aria-describedby="changelogFilterHint"><button type="button" id="changelogReset">Zurücksetzen</button></div><p id="changelogFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="changelogCount" role="status"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
 <h2 data-anchor="v1-2-1">v1.2.1</h2>
 <p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
@@ -771,14 +829,57 @@ python scripts/prepare-release.py</pre>
 <p><strong>Update:</strong> Bei gestopptem Server die bisherige JAR durch genau eine passende Variante ersetzen und neu starten. Vorhandene Daten und Konfiguration vorher sichern.</p>
 </section>
 
-<section class="page" data-id="lizenz" data-title="Lizenz" data-group="Projekt">
-<h1>Lizenz</h1>
-<p>Plugin und Quellcode stehen unter der MIT-Lizenz. Die Gestaltung und Handbuchoberfläche stammen aus PunishSystem. Eingebettete Poppins- und JetBrains-Mono-Schriften behalten ihre SIL-OFL-Lizenzhinweise.</p><pre>MIT License
+<section class="page" data-id="fehlerbehebung" data-title="Fehlerbehebung" data-group="Hilfe">
+<h1>Fehlerbehebung</h1><div class="tbl"><table><thead><tr><th scope="col">Problem</th><th scope="col">Nächster Schritt</th></tr></thead><tbody><tr><td>Simple Voice Chat ist nicht bereit.</td><td>Das Voicechat-Plugin muss auf dem Server laufen und seinen Dienst registriert haben. Die Startmeldungen beider Plugins lesen.</td></tr><tr><td>Ein Spieler ist nicht verbunden.</td><td>Der Minecraft-Login allein reicht nicht. Client-Mod, Voice-Verbindung und die Netzwerkeinstellungen von Simple Voice Chat prüfen.</td></tr><tr><td>Eine Verwaltungsaktion wird blockiert.</td><td>Recht des Absenders und advancedsvc.bypass am online befindlichen Ziel prüfen. Für perm-Bans ist außerdem advancedsvc.ban.perm nötig.</td></tr><tr><td>Ein Mute wirkt nur in manchen Situationen.</td><td>Mit /asvc-status den Bereich prüfen. Ein Gruppen-Mute sperrt den Umgebungschat nicht und gilt nach Gruppennamen.</td></tr><tr><td>Speichern schlägt fehl.</td><td>Der alte Strafstand gilt weiter. Schreibrechte, freien Speicher und den genauen Fehler im Serverlog prüfen.</td></tr></tbody></table></div><p>Für einen Fehlerbericht helfen Plugin- und Serverversion, die ausgeführten Schritte und der zugehörige Fehler aus dem Log. Entferne Zugangsdaten aus dem Bericht.</p>
+</section>
+
+<section class="page" data-id="faq" data-group="Hilfe" data-title="Häufige Fragen">
+<h1>Häufige Fragen</h1>
+<p class="lead">Antworten zu Benutzung und Betrieb. Für konkrete Fehlermeldungen nutze die <a href="#/fehlerbehebung">Fehlerbehebung</a>.</p>
+<details><summary>Trennt ein Voice-Kick die Minecraft-Verbindung?</summary><div><p>Nein. Der Spieler verlässt seine Voice-Gruppe; seine Minecraft-Verbindung bleibt bestehen.</p></div></details>
+<details><summary>Gelten mehrere Mutes gleichzeitig?</summary><div><p>Es wird ein Mute je Spieler gespeichert. Ein neuer Bereich ersetzt den bisherigen. <code>everywhere</code> gilt für den gesamten Sprachchat.</p></div></details>
+<details><summary>Wird ein vorbereitetes Update sofort aktiv?</summary><div><p>Nein. Die geprüfte JAR wird für den nächsten normalen Serverstart vorbereitet. Sichere vorher die Daten und folge <a href="#/betrieb">Betrieb und Updates</a>.</p></div></details>
+</section>
+
+<!-- SHARED:development-guide -->
+<section class="page" data-id="projektstandard" data-title="Entwicklung" data-group="Projekt">
+<h1>Entwicklung</h1>
+<p><code>common/</code> enthält die Logik ohne Server-API. Die Plattformmodule binden sie an den jeweiligen Server an. Alle Module stehen in <code>pom.xml</code>; <code>scripts/project.json</code> nennt die Module, deren JARs veröffentlicht werden. Fachlich benötigte Zusatzmodule bleiben Teil des jeweiligen Projekts.</p>
+<h2 data-anchor="verbindliche-ablage">Die wichtigsten Dateien</h2>
+<p>Das Offline-Handbuch liegt in <code>docs/index.html</code>. Unter <code>scripts/</code> stehen die Werkzeuge; <code>scripts/project.json</code> nennt Projekt, Repository und Release-Module. <code>target/</code>, <code>dist/</code> und <code>.tools/</code> sind lokale Ausgaben. Auch <code>AGENTS.md</code> bleibt lokal.</p>
+<h2 data-anchor="build-und-pruefung">Bauen</h2>
+<p>Du brauchst JDK 25 oder neuer und Python ab 3.10. Unter Windows startet dieser Befehl alle Prüfungen und baut sämtliche Module:</p>
+<pre data-lang="shell">build_all_jars.bat nobump ci</pre>
+<p>Das Skript findet Maven oder lädt Maven 3.9.11 mit Prüfsummenkontrolle nach <code>.tools/</code>. Unter Linux und macOS kannst du mit installiertem Maven dieselben Schritte ausführen:</p>
+<pre data-lang="shell">python scripts/check-standard.py
+python scripts/check-version.py
+python scripts/check-docs.py
+python -m unittest discover -s scripts -p test_project_tools.py
+mvn -B -ntp clean verify
+python scripts/prepare-release.py</pre>
+<p>Die fertigen JARs, das Quellarchiv und <code>SHA256SUMS.txt</code> liegen danach in <code>dist/</code>. Der Bytecode zielt auf Java 21. Die moderne Paper-Variante braucht trotzdem Java 25, weil der Server das voraussetzt.</p>
+<h2 data-anchor="versionen-und-releases">Eine Version veröffentlichen</h2>
+<p>Ein Build ändert keine Versionsnummer. Für Fehlerkorrekturen und kleine Erweiterungen erhöhen wir Patch, für größere Funktionspakete Minor. Jede Plugin-Reihe behält ihre Hauptnummer. Reine Dokumentations- und Werkzeugpflege braucht keinen Plugin-Release.</p>
+<pre data-lang="shell">powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bump-build.ps1 -Increment patch</pre>
+<p>Danach README, Handbuch und Changelog aktualisieren, vollständig bauen und den Commit nach <code>main</code> pushen. Wenn Build auf Windows und Linux sowie Pages für diesen Commit erfolgreich sind, genau diesen Stand als <code>vMajor.Minor.Patch</code> taggen. GitHub Actions veröffentlicht die JARs und Prüfsummen. Abschließend die Downloads und ihre Metadaten prüfen. Veröffentlichte Versionen werden nicht nachträglich ersetzt.</p>
+<h2 data-anchor="gemeinsamen-standard-pflegen">Die gemeinsame Vorlage pflegen</h2>
+<p>Werkzeuge und Handbuchoberfläche zuerst in PunishSystem ändern. <code>python scripts/sync-standard.py --check</code> zeigt Abweichungen in der gemeinsamen Ablage; <code>--write</code> überträgt die Vorlage. Die gemeinsame Oberfläche und markierte Textbausteine werden identisch übertragen. Plugin-Inhalte, Plattformmodule, Lizenzbedingungen und Versionsnummern bleiben projektspezifisch.</p>
+<h2 data-anchor="grenzen-der-automatischen-pruefung">Was der Build prüft</h2>
+<p>Der Build prüft Quellen, Tests, Handbuchlinks und fertige Archive. Das ist kein Spielertest: Das Zusammenspiel mit deinen Plugins, vorhandenen Welten und Clients muss auf einem getrennten Server geprüft werden. Die Werkzeuge installieren nichts auf einem laufenden Server.</p>
+</section>
+<!-- /SHARED:development-guide -->
+
+<section class="page" data-id="lizenz" data-group="Projekt" data-title="Lizenzen">
+<h1>Lizenzen</h1>
+<p class="lead">Plugin, Handbuchoberfläche und Schriften haben die folgenden Lizenzbedingungen. Die vollständigen Texte sind auch offline enthalten.</p>
+<h2 data-anchor="plugin">Plugin und Quellcode</h2>
+<p>Plugin und Quellcode stehen unter der <a href="licenses/PROJECT.txt">MIT-Lizenz</a>. Maßgeblich ist die Datei <code>LICENSE</code> im Repository.</p>
+<details data-anchor="vollstaendige-pluginlizenz"><summary>Vollständige MIT-Lizenz</summary><div><pre class="license-text" data-source="LICENSE">MIT License
 
 Copyright (c) 2026 lightrixx (de.lightrixx)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the &quot;Software&quot;), to deal
+of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
 to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
@@ -787,14 +888,236 @@ furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
 
-THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+</pre></div></details>
+<!-- SHARED:interface-license -->
+<h2 data-anchor="handbuchoberflaeche">Handbuchoberfläche</h2>
+<p>Die gemeinsame Handbuchoberfläche stammt aus PunishSystem und steht unter der MIT-Lizenz. Der Lizenztext liegt zusätzlich unter <code>docs/licenses/PunishSystem-MIT.txt</code>.</p>
+<details data-anchor="vollstaendige-vorlagenlizenz"><summary>Vollständige Lizenz der Handbuchvorlage</summary><div><pre class="license-text" data-source="docs/licenses/PunishSystem-MIT.txt">MIT License
+
+Copyright (c) 2026 lightrixx (de.lightrixx)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></div></details>
+<!-- /SHARED:interface-license -->
+<!-- SHARED:font-licenses -->
+<h2 data-anchor="schriften">Schriften</h2>
+<p>Poppins und JetBrains Mono sind in die HTML-Datei eingebettet. Beide stehen unter der SIL Open Font License 1.1. Ihre Lizenzhinweise sind auch unter <code>docs/licenses/</code> enthalten.</p>
+<details data-anchor="vollstaendige-schriftlizenzen"><summary>Vollständige Schriftlizenzen</summary><div>
+<h3 data-anchor="poppins">Poppins</h3>
+<pre class="license-text" data-source="docs/licenses/Poppins-OFL.txt">Copyright 2014-2019 Indian Type Foundry (info@indiantypefoundry.com)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
 </pre>
+<h3 data-anchor="jetbrains-mono">JetBrains Mono</h3>
+<pre class="license-text" data-source="docs/licenses/JetBrainsMono-OFL.txt">Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre>
+</div></details>
+<!-- /SHARED:font-licenses -->
 </section>
 
   </main>
@@ -918,7 +1241,7 @@ SOFTWARE.
     }
     return out + esc(line.slice(last));
   }
-  var LABEL = { cmd: 'Befehl', yaml: 'YAML', text: 'Text', shell: 'Terminal' };
+  var LABEL = { cmd: 'Befehl', yaml: 'YAML', text: 'Text', shell: 'Terminal', powershell: 'PowerShell' };
 
   function copyText(text, btn) {
     function done() {
@@ -966,6 +1289,11 @@ SOFTWARE.
   });
   var byId = {};
   pages.forEach(function (p) { byId[p.id] = p; });
+  pages.forEach(function (p) {
+    (p.el.getAttribute('data-aliases') || '').split(/\s+/).forEach(function (alias) {
+      if (alias) byId[alias] = p;
+    });
+  });
 
   pages.forEach(function (p) {
     var used = {};
@@ -1191,6 +1519,17 @@ SOFTWARE.
     }
     var p = byId[id];
     if (!p) { p = byId.ueberblick; anchor = ''; }
+    if (anchor && !findAnchor(p.el, anchor)) {
+      (p.el.getAttribute('data-anchor-aliases') || '').split(/\s+/).some(function (entry) {
+        var pair = entry.split(':');
+        if (pair[0] !== anchor || pair.length !== 2) return false;
+        anchor = pair[1];
+        return true;
+      });
+    }
+    if (p.id !== id || anchor !== (parts[1] ? dec(parts[1]) : '')) {
+      history.replaceState(null, '', '#/' + p.id + (anchor ? '/' + anchor : ''));
+    }
     if (p !== current) {
       current = p;
       document.title = (p.id === 'ueberblick' ? projectName + ' Handbuch' : p.title + ' | ' + projectName + ' Handbuch');
