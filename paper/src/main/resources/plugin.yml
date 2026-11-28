@@ -1,0 +1,86 @@
+name: VcExtension
+version: '${project.version}'
+main: de.lightrixx.vcextension.VcExtensionPlugin
+api-version: '${api.version}'
+folia-supported: false
+description: Admin-Erweiterung fuer Simple Voice Chat (AdminJoin, Voice-Mute, Voice-Kick, Voice-Ban).
+authors: [lightrixx]
+load: POSTWORLD
+depend: [voicechat]
+commands:
+  vc-adminjoin:
+    description: Tritt als Admin einer Voice-Gruppe bei (Passwort wird umgangen).
+    usage: /vc-adminjoin <Gruppenname>
+    permission: vc-extension.adminjoin
+    permission-message: "§cDazu hast du keine Berechtigung."
+  vc-mute:
+    description: Mutet einen Spieler im VoiceChat (Gruppe oder überall).
+    usage: /vc-mute <Spieler> <Gruppenname|everywhere> [Dauer] [Grund]
+    permission: vc-extension.mute
+    permission-message: "§cDazu hast du keine Berechtigung."
+  vc-unmute:
+    description: Hebt einen Voice-Mute auf.
+    usage: /vc-unmute <Spieler> [Gruppenname|everywhere|all]
+    permission: vc-extension.unmute
+    permission-message: "§cDazu hast du keine Berechtigung."
+  vc-kick:
+    description: Wirft einen Spieler aus seiner aktuellen Voice-Gruppe.
+    usage: /vc-kick <Spieler> [Grund]
+    permission: vc-extension.kick
+    permission-message: "§cDazu hast du keine Berechtigung."
+  vc-ban:
+    description: Sperrt einen Spieler zeitweise vom VoiceChat aus.
+    usage: /vc-ban <Spieler> <Dauer|perm> [Grund]
+    permission: vc-extension.ban
+    permission-message: "§cDazu hast du keine Berechtigung."
+  vc-unban:
+    description: Hebt einen Voice-Ban auf.
+    usage: /vc-unban <Spieler>
+    permission: vc-extension.unban
+    permission-message: "§cDazu hast du keine Berechtigung."
+  vc-list:
+    description: Listet alle aktiven Voice-Gruppen auf.
+    usage: /vc-list
+    permission: vc-extension.list
+    permission-message: "§cDazu hast du keine Berechtigung."
+  vc-status:
+    description: Zeigt Voice-Status eines Spielers (Gruppe, Mute, Ban).
+    usage: /vc-status [Spieler]
+    permission: vc-extension.status
+    permission-message: "§cDazu hast du keine Berechtigung."
+  vc-reload:
+    description: Lädt die VcExtension-Konfiguration neu.
+    usage: /vc-reload
+    permission: vc-extension.reload
+    permission-message: "§cDazu hast du keine Berechtigung."
+permissions:
+  vc-extension.adminjoin: { description: Darf jeder Voice-Gruppe per AdminJoin beitreten., default: op }
+  vc-extension.mute: { description: Darf Spieler im VoiceChat muten., default: op }
+  vc-extension.unmute: { description: Darf Voice-Mutes aufheben., default: op }
+  vc-extension.kick: { description: Darf Spieler aus Voice-Gruppen kicken., default: op }
+  vc-extension.ban: { description: Darf Spieler vom VoiceChat aussperren., default: op }
+  vc-extension.unban: { description: Darf Voice-Bans aufheben., default: op }
+  vc-extension.list: { description: Darf Voice-Gruppen auflisten., default: op }
+  vc-extension.status: { description: Darf Voice-Status einsehen., default: op }
+  vc-extension.reload: { description: Darf die Config neu laden., default: op }
+  vc-extension.bypass: { description: Schutz vor Voice-Mute/Kick/Ban., default: op }
+  vc-extension.admin:
+    description: Alle Voice-Adminrechte (ohne Bypass-Immunität).
+    default: op
+    children:
+      vc-extension.adminjoin: true
+      vc-extension.mute: true
+      vc-extension.unmute: true
+      vc-extension.kick: true
+      vc-extension.ban: true
+      vc-extension.unban: true
+      vc-extension.list: true
+      vc-extension.status: true
+      vc-extension.reload: true
+  vc-extension.*:
+    description: Alle Rechte inkl. Bypass-Immunität (vorsichtig vergeben).
+    default: op
+    children:
+      vc-extension.admin: true
+      vc-extension.bypass: true
+website: https://thelightrixx.github.io/VcExtension/
