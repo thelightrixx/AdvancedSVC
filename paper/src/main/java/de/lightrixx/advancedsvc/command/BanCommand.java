@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * /asvc-ban &lt;Spieler&gt; &lt;Dauer|perm&gt; [Grund].
+ * /advancedsvc ban &lt;Spieler&gt; &lt;Dauer|perm&gt; [Grund].
  * Ohne Dauer gilt default-ban-duration. Ein Grund darf direkt nach dem Namen folgen.
  * Blockiert Sprechen (Proximity + Gruppe) und Gruppenbeitritt bis zum Ablauf.
  */
@@ -32,7 +32,7 @@ public final class BanCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length < 1) {
-            sender.sendMessage(Nachrichten.text("<red>Benutzung: /asvc-ban <Spieler> <Dauer|perm> [Grund]"));
+            sender.sendMessage(Nachrichten.text("<red>Verwendung: /advancedsvc ban <Spieler> <Dauer|perm> [Grund]"));
             return true;
         }
         OfflinePlayer target = plugin.resolve(args[0]);

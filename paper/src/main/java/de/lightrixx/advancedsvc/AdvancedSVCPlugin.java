@@ -110,6 +110,8 @@ public final class AdvancedSVCPlugin extends JavaPlugin implements Listener {
         register("asvc-history", verwaltung);
 
         updater = de.lightrixx.advancedsvc.update.PluginUpdater.starten(this, getFile().toPath(), "advancedsvc", "advancedsvc.update");
+        de.lightrixx.advancedsvc.command.FamilienBefehle.registrieren(this,
+                (sender, key, werte) -> sender.sendMessage(msg(key, werte)));
         getServer().getPluginManager().registerEvents(this, this);
 
         // Dateiänderungen nicht auf dem Voice-Paketpfad ausführen.
@@ -173,7 +175,8 @@ public final class AdvancedSVCPlugin extends JavaPlugin implements Listener {
     }
 
     public void reloadAll() {
-        // Erst alle drei Dateien lesen. Ein Fehler in bans.yml darf keine halbe Übernahme auslösen.
+        // Erst alle Dateien lesen. Ein Fehler darf keine halbe Übernahme auslösen.
+        var nextUpdates = updater == null ? null : updater.vorbereiten();
         var nextSettings = AdvancedSVCEinstellungen.laden(new File(getDataFolder(), "config.yml"), getResource("config.yml"));
         synchronized (muteStore) {
             synchronized (banStore) {
@@ -182,6 +185,7 @@ public final class AdvancedSVCPlugin extends JavaPlugin implements Listener {
                 muteStore.useLoadedBestand(nextMutes);
                 banStore.useLoadedBestand(nextBans);
                 settings = nextSettings;
+                if (nextUpdates != null) updater.uebernehmen(nextUpdates);
             }
         }
     }

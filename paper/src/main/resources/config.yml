@@ -4,7 +4,7 @@
 prefix: "<dark_gray>[<#f68dbd>AdvancedSVC<dark_gray>] <reset>"
 no-voicechat: "<red>Simple Voice Chat ist nicht bereit (Plugin fehlt oder Server noch nicht gestartet)."
 not-connected: "<red>Dieser Spieler ist aktuell nicht im VoiceChat verbunden."
-no-group: "<red>Diese Voice-Gruppe existiert nicht. Nutze /asvc-list."
+no-group: "<red>Diese Voice-Gruppe existiert nicht. Nutze /advancedsvc list."
 already-in-group: "<yellow>Du bist bereits in dieser Gruppe."
 adminjoin-ok: "<green>Du bist der Gruppe <yellow>{group} <green>beigetreten."
 adminjoin-ok-target: "<green>{admin} <gray>ist deiner Gruppe <yellow>{group} <gray>beigetreten (AdminJoin)."
@@ -21,7 +21,7 @@ ban-active: "<red>{target} ist bereits bis {until} gebannt. Grund: {reason}"
 mute-active: "<red>{target} ist in diesem Bereich bereits gemutet."
 bypass-block: "<red>{target} ist durch advancedsvc.bypass geschützt."
 default-reason: "Kein Grund angegeben"
-# Diese Dauer gilt, wenn bei /asvc-ban nur ein Spieler oder ein Grund angegeben wird.
+# Diese Dauer gilt, wenn bei /advancedsvc ban nur ein Spieler oder ein Grund angegeben wird.
 default-ban-duration: "1h"
 # Obergrenze für befristete Bans, auch bei Verwendung der Vorgabedauer.
 # "perm" hebt die Zeitgrenze auf. Dauerhafte Bans benötigen advancedsvc.ban.perm.
@@ -32,22 +32,47 @@ reasons:
   spam: "Wiederholtes Stören des Voice-Chats"
   beleidigung: "Beleidigungen im Voice-Chat"
 no-permission: "<red>Dazu hast du keine Berechtigung."
-help: '<#f68dbd>AdvancedSVC</#f68dbd> · /asvc version|diagnostics|reload · /asvc-punishments all|mute|ban [Seite] · /asvc-history Spieler [Seite] · Gruppennamen mit Leerzeichen: /asvc-mute Spieler "Raid Team" 30m @spam'
+help: '<#f68dbd>AdvancedSVC</#f68dbd> · /advancedsvc version|diagnostics|reload · /advancedsvc punishments all|mute|ban [Seite] · /advancedsvc history Spieler [Seite] · Gruppennamen mit Leerzeichen: /advancedsvc mute Spieler "Raid Team" 30m @spam'
 version: "<gray>AdvancedSVC {version}"
 diagnostics: "<gray>Voice Chat: {voice} · Mutes: {mutes} · Bans: {bans} · Verlaufseinträge: {history}"
-list-syntax: "<yellow>/asvc-punishments [all|mute|ban] [Seite] oder /asvc-history <Spieler|UUID> [Seite]. Seiten beginnen bei 1."
+list-syntax: "<yellow>/advancedsvc punishments [all|mute|ban] [Seite] oder /advancedsvc history <Spieler|UUID> [Seite]. Seiten beginnen bei 1."
 unknown-player: "<red>Der Spieler {player} ist hier nicht bekannt. Alternativ seine UUID verwenden."
 punishments-title: "<aqua>Aktive Voice-Strafen: {count} · Seite {page}/{pages}"
 punishment-row: "<gray>{player} ({uuid}) · {kind} {scope} · bis {until} · von {by} · {reason}"
 history-title: "<aqua>Voice-Verlauf für {player}: {count} Einträge · Seite {page}/{pages}"
 history-row: "<gray>{time} · {kind} {action} · {scope} · bis {until} · von {by} · {reason}"
-group-syntax: '<yellow>Gruppennamen mit Leerzeichen in Anführungszeichen setzen: /asvc-mute Spieler "Raid Team" 30m Grund'
+group-syntax: '<yellow>Gruppennamen mit Leerzeichen in Anführungszeichen setzen: /advancedsvc mute Spieler "Raid Team" 30m Grund'
 reason-invalid: "<red>Unbekannte Grundvorlage oder ungültiger Grund. Höchstens 1024 Zeichen, keine Steuerzeichen. Vorlagen stehen in config.yml unter reasons."
 save-failed: "<red>Die Änderung wurde nicht übernommen. Die Dateien konnten nicht gespeichert/gelesen werden oder der Stand wurde inzwischen geändert. Details stehen im Serverlog."
 queue-full: "<yellow>Die Speicherwarteschlange ist voll. Bitte kurz warten und erneut versuchen."
 reload-ok: "<green>Einstellungen, Mutes, Bans und ihre Verläufe neu geladen."
 not-muted: "<yellow>{player} hat in diesem Bereich keinen aktiven Mute."
 not-banned: "<yellow>{player} hat keinen aktiven Voice-Ban."
-groups-syntax: "<yellow>/asvc-list [Seite]. Seiten beginnen bei 1; je Seite erscheinen höchstens zehn Gruppen."
+groups-syntax: "<yellow>/advancedsvc list [Seite]. Seiten beginnen bei 1; je Seite erscheinen höchstens zehn Gruppen."
 groups-title: "<aqua>Voice-Gruppen: {count} · Seite {page}/{pages}"
 groups-row: "<yellow>{group}</yellow> ({id}) · {count} Mitglieder · dauerhaft: {persistent} · Passwort: {password} · {members}"
+
+# Gemeinsame Befehlsoberfläche
+standard-kopf: '<white>{befehl}</white> <gray>· Befehle · Seite {seite}/{seiten}</gray>'
+standard-fuss: '<gray>Weitere Seiten: <white>{befehl} [Seite]</white> · {seiten} Seite(n). Details und Argumente per TAB.</gray>'
+standard-leer: '<gray>Für deine Rechte sind keine Befehle verfügbar.</gray>'
+standard-syntax: '<yellow>Verwendung: {befehl}</yellow>'
+standard-seite: '<yellow>Gültige Seiten: 1–{seiten}. Verwendung: {befehl}</yellow>'
+standard-unbekannt: '<red>Unbekannter Unterbefehl: {eingabe}.</red> <gray>Hilfe: {befehl}</gray>'
+standard-kein-recht: '<red>Dafür fehlt dir die Berechtigung.</red>'
+standard-nur-spieler: '<red>Diesen Befehl kannst du nur im Spiel ausführen.</red>'
+standard-help: '<gray>• <green>{befehl}</green> <dark_gray>–</dark_gray> Erlaubte Befehle und ihre Verwendung anzeigen.</gray>'
+standard-version: '<gray>• <green>{befehl}</green> <dark_gray>–</dark_gray> Installierte Plugin-Version anzeigen.</gray>'
+standard-adminjoin: '<gray>• <green>{befehl}</green> <dark_gray>–</dark_gray> Einer Voice-Gruppe als Administrator beitreten.</gray>'
+standard-mute: '<gray>• <green>{befehl}</green> <dark_gray>–</dark_gray> Sprache in einer Gruppe oder überall sperren.</gray>'
+standard-unmute: '<gray>• <green>{befehl}</green> <dark_gray>–</dark_gray> Einen Voice-Mute aufheben.</gray>'
+standard-kick: '<gray>• <green>{befehl}</green> <dark_gray>–</dark_gray> Einen Spieler aus seiner Voice-Gruppe entfernen.</gray>'
+standard-ban: '<gray>• <green>{befehl}</green> <dark_gray>–</dark_gray> Voice-Nutzung und Gruppenbeitritte sperren.</gray>'
+standard-unban: '<gray>• <green>{befehl}</green> <dark_gray>–</dark_gray> Einen Voice-Ban aufheben.</gray>'
+standard-list: '<gray>• <green>{befehl}</green> <dark_gray>–</dark_gray> Aktive Voice-Gruppen auflisten.</gray>'
+standard-status: '<gray>• <green>{befehl}</green> <dark_gray>–</dark_gray> Voice-Gruppe, Mute und Ban eines Spielers anzeigen.</gray>'
+standard-punishments: '<gray>• <green>{befehl}</green> <dark_gray>–</dark_gray> Aktive Voice-Strafen mit ihren Gründen anzeigen.</gray>'
+standard-history: '<gray>• <green>{befehl}</green> <dark_gray>–</dark_gray> Gespeicherte Änderungen der Voice-Strafen anzeigen.</gray>'
+standard-reload: '<gray>• <green>{befehl}</green> <dark_gray>–</dark_gray> Konfiguration nach vollständiger Prüfung neu laden.</gray>'
+standard-diagnostics: '<gray>• <green>{befehl}</green> <dark_gray>–</dark_gray> Betriebszustand und Anbindungen prüfen.</gray>'
+standard-update: '<gray>• <green>{befehl}</green> <dark_gray>–</dark_gray> Updates prüfen und für den nächsten Start vorbereiten.</gray>'

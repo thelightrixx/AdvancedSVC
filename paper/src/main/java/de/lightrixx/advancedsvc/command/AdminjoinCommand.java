@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/** /asvc-adminjoin <Gruppenname> – tritt jeder Gruppe bei, Passwort wird serverseitig umgangen. */
+/** /advancedsvc adminjoin <Gruppenname> – tritt jeder Gruppe bei, Passwort wird serverseitig umgangen. */
 public final class AdminjoinCommand implements CommandExecutor, TabCompleter {
 
     private final AdvancedSVCPlugin plugin;
@@ -31,7 +31,7 @@ public final class AdminjoinCommand implements CommandExecutor, TabCompleter {
             return true;
         }
         if (args.length == 0) {
-            player.sendMessage(Nachrichten.text("<red>Benutzung: /asvc-adminjoin <Gruppenname>"));
+            player.sendMessage(Nachrichten.text("<red>Verwendung: /advancedsvc adminjoin <Gruppenname>"));
             return true;
         }
         VoicechatServerApi api = plugin.voice().api();

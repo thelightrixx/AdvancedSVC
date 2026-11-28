@@ -10,47 +10,47 @@ depend: [voicechat]
 commands:
   asvc-adminjoin:
     description: Tritt als Admin einer Voice-Gruppe bei (Passwort wird umgangen).
-    usage: /asvc-adminjoin <Gruppenname>
+    usage: /advancedsvc adminjoin <Gruppenname>
     permission: advancedsvc.adminjoin
     permission-message: "§cDazu hast du keine Berechtigung."
   asvc-mute:
     description: Mutet einen Spieler im VoiceChat (Gruppe oder überall).
-    usage: /asvc-mute <Spieler> <Gruppenname|everywhere> [Dauer] [Grund]
+    usage: /advancedsvc mute <Spieler> <Gruppenname|everywhere> [Dauer] [Grund]
     permission: advancedsvc.mute
     permission-message: "§cDazu hast du keine Berechtigung."
   asvc-unmute:
     description: Hebt einen Voice-Mute auf.
-    usage: /asvc-unmute <Spieler> [Gruppenname|everywhere|all]
+    usage: /advancedsvc unmute <Spieler> [Gruppenname|everywhere|all]
     permission: advancedsvc.unmute
     permission-message: "§cDazu hast du keine Berechtigung."
   asvc-kick:
     description: Wirft einen Spieler aus seiner aktuellen Voice-Gruppe.
-    usage: /asvc-kick <Spieler> [Grund]
+    usage: /advancedsvc kick <Spieler> [Grund]
     permission: advancedsvc.kick
     permission-message: "§cDazu hast du keine Berechtigung."
   asvc-ban:
     description: Sperrt einen Spieler zeitweise vom VoiceChat aus.
-    usage: /asvc-ban <Spieler> [Dauer|perm] [Grund]
+    usage: /advancedsvc ban <Spieler> [Dauer|perm] [Grund]
     permission: advancedsvc.ban
     permission-message: "§cDazu hast du keine Berechtigung."
   asvc-unban:
     description: Hebt einen Voice-Ban auf.
-    usage: /asvc-unban <Spieler>
+    usage: /advancedsvc unban <Spieler>
     permission: advancedsvc.unban
     permission-message: "§cDazu hast du keine Berechtigung."
   asvc-list:
     description: Listet alle aktiven Voice-Gruppen auf.
-    usage: /asvc-list [Seite]
+    usage: /advancedsvc list [Seite]
     permission: advancedsvc.list
     permission-message: "§cDazu hast du keine Berechtigung."
   asvc-status:
     description: Zeigt Voice-Status eines Spielers (Gruppe, Mute, Ban).
-    usage: /asvc-status [Spieler]
+    usage: /advancedsvc status [Spieler]
     permission: advancedsvc.status
     permission-message: "§cDazu hast du keine Berechtigung."
   asvc-reload:
     description: Lädt die AdvancedSVC-Konfiguration neu.
-    usage: /asvc-reload
+    usage: /advancedsvc reload
     permission: advancedsvc.reload
     permission-message: "§cDazu hast du keine Berechtigung."
   advancedsvc:
@@ -59,13 +59,16 @@ commands:
     aliases: [asvc]
   asvc-punishments:
     description: Aktive Voice-Mutes und Bans mit Grund anzeigen.
-    usage: /asvc-punishments [all|mute|ban] [Seite]
+    usage: /advancedsvc punishments [all|mute|ban] [Seite]
     permission: advancedsvc.punishments
   asvc-history:
     description: Gespeicherte Änderungen und Abläufe der Voice-Strafen anzeigen.
-    usage: /asvc-history <Spieler|UUID> [Seite]
+    usage: /advancedsvc history <Spieler|UUID> [Seite]
     permission: advancedsvc.history
 permissions:
+  advancedsvc.help: { description: Erlaubte Befehle und ihre Verwendung anzeigen., default: true }
+  advancedsvc.version: { description: Installierte Plugin-Version anzeigen., default: true }
+  advancedsvc.diagnostics: { description: Betriebszustand prüfen., default: op }
   advancedsvc.update: { description: Updates prüfen und bestätigt für den nächsten Start vorbereiten., default: op }
   advancedsvc.history: { description: Darf den Voice-Strafverlauf lesen., default: op }
   advancedsvc.punishments: { description: Darf alle aktiven Voice-Strafen lesen., default: op }
@@ -77,13 +80,20 @@ permissions:
   advancedsvc.ban.perm: { description: Darf dauerhafte Voice-Bans setzen., default: op }
   advancedsvc.unban: { description: Darf Voice-Bans aufheben., default: op }
   advancedsvc.list: { description: Darf Voice-Gruppen auflisten., default: op }
-  advancedsvc.status: { description: Darf Voice-Status einsehen., default: op }
+  advancedsvc.status:
+    description: Darf Voice-Status einsehen.
+    default: op
+    children:
+      advancedsvc.diagnostics: true
   advancedsvc.reload: { description: Darf die Config neu laden., default: op }
-  advancedsvc.bypass: { description: Schutz vor Voice-Mute/Kick/Ban., default: op }
+  advancedsvc.bypass: { description: Schutz vor Voice-Mute/Kick/Ban., default: false }
   advancedsvc.admin:
     description: Alle Voice-Adminrechte (ohne Bypass-Immunität).
     default: op
     children:
+      advancedsvc.diagnostics: true
+      advancedsvc.version: true
+      advancedsvc.help: true
       advancedsvc.update: true
       advancedsvc.adminjoin: true
       advancedsvc.mute: true
@@ -99,7 +109,7 @@ permissions:
       advancedsvc.reload: true
   advancedsvc.*:
     description: Alle Rechte inkl. Bypass-Immunität (vorsichtig vergeben).
-    default: op
+    default: false
     children:
       advancedsvc.admin: true
       advancedsvc.bypass: true

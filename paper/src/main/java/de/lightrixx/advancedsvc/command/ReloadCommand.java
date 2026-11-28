@@ -9,7 +9,7 @@ import org.bukkit.command.TabCompleter;
 
 import java.util.List;
 
-/** /asvc-reload lädt Einstellungen, Mutes und Bans nach vollständiger Leseprüfung. */
+/** /advancedsvc reload lädt Einstellungen, Mutes und Bans nach vollständiger Leseprüfung. */
 public final class ReloadCommand implements CommandExecutor, TabCompleter {
 
     private final AdvancedSVCPlugin plugin;

@@ -14,7 +14,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 
-/** /asvc-list – zeigt alle aktiven Voice-Gruppen mit Mitgliedern. */
+/** /advancedsvc list – zeigt alle aktiven Voice-Gruppen mit Mitgliedern. */
 public final class ListCommand implements CommandExecutor, TabCompleter {
 
     private final AdvancedSVCPlugin plugin;

@@ -8,7 +8,14 @@ import java.util.*;
 
 public final class VerwaltungCommand implements CommandExecutor, TabCompleter {
     private final AdvancedSVCPlugin plugin;
-    public VerwaltungCommand(AdvancedSVCPlugin plugin) { this.plugin = plugin; }
+    private final Map<String, CommandExecutor> fachlich;
+    public VerwaltungCommand(AdvancedSVCPlugin plugin) {
+        this.plugin = plugin;
+        fachlich = Map.of("adminjoin", new AdminjoinCommand(plugin), "mute", new MuteCommand(plugin),
+                "unmute", new UnmuteCommand(plugin), "kick", new KickCommand(plugin),
+                "ban", new BanCommand(plugin), "unban", new UnbanCommand(plugin),
+                "list", new ListCommand(plugin), "status", new StatusCommand(plugin));
+    }
     private record Zeile(UUID spieler, String art, String bereich, long ende, String grund, String von) {}
     private record Ereignis(String art, StrafVerlauf wert) {}
 
@@ -17,8 +24,16 @@ public final class VerwaltungCommand implements CommandExecutor, TabCompleter {
         if (name.equals("advancedsvc")) {
             String action = args.length == 0 ? "help" : args[0].toLowerCase(Locale.ROOT);
             if (action.equals("help")) { sender.sendMessage(plugin.msg("help")); return true; }
-            String right = action.equals("reload") ? "advancedsvc.reload" : "advancedsvc.status";
+            String right = "advancedsvc." + action;
             if (!sender.hasPermission(right)) { sender.sendMessage(plugin.msg("no-permission")); return true; }
+            String[] rest = Arrays.copyOfRange(args, 1, args.length);
+            if (fachlich.containsKey(action)) return fachlich.get(action).onCommand(sender, command, label, rest);
+            if (action.equals("punishments") || action.equals("history")) {
+                try {
+                    if (action.equals("history")) history(sender, rest); else active(sender, rest);
+                } catch (IllegalArgumentException failure) { sender.sendMessage(plugin.msg("list-syntax")); }
+                return true;
+            }
             if (args.length != 1) { sender.sendMessage(plugin.msg("help")); return true; }
             switch (action) {
                 case "version" -> sender.sendMessage(plugin.msg("version", Map.of("version", plugin.getPluginMeta().getVersion())));
@@ -76,7 +91,20 @@ public final class VerwaltungCommand implements CommandExecutor, TabCompleter {
         return rows.subList((page - 1) * 10, Math.min(page * 10, rows.size()));
     }
     @Override public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
-        if (command.getName().equals("advancedsvc") && args.length == 1) return List.of("help", "version", "diagnostics", "reload").stream().filter(s -> s.startsWith(args[0].toLowerCase(Locale.ROOT))).toList();
+        if (command.getName().equals("advancedsvc")) {
+            if (args.length == 1) return BefehlsKatalog.EINTRAEGE.stream()
+                    .filter(e -> e.sichtbar(sender, CommandSender::hasPermission)).map(FamilienBefehle.Eintrag::name)
+                    .filter(s -> s.startsWith(args[0].toLowerCase(Locale.ROOT))).toList();
+            if (args.length < 2) return List.of();
+            String action = args[0].toLowerCase(Locale.ROOT);
+            if (!sender.hasPermission("advancedsvc." + action)) return List.of();
+            if (fachlich.get(action) instanceof TabCompleter completer)
+                return completer.onTabComplete(sender, command, alias, Arrays.copyOfRange(args, 1, args.length));
+            if (action.equals("punishments") && args.length == 2) return List.of("all", "mute", "ban").stream()
+                    .filter(s -> s.startsWith(args[1].toLowerCase(Locale.ROOT))).toList();
+            if (action.equals("history") && args.length == 2) return AdvancedSVCPlugin.completePlayers(args[1]);
+            return List.of();
+        }
         if (command.getName().equals("asvc-punishments") && sender.hasPermission("advancedsvc.punishments") && args.length == 1) return List.of("all", "mute", "ban").stream().filter(s -> s.startsWith(args[0].toLowerCase(Locale.ROOT))).toList();
         if (command.getName().equals("asvc-history") && sender.hasPermission("advancedsvc.history") && args.length == 1) return AdvancedSVCPlugin.completePlayers(args[0]);
         return List.of();

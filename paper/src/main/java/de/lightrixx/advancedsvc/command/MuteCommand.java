@@ -21,8 +21,8 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * /asvc-mute &lt;Spieler&gt; &lt;Gruppenname|everywhere&gt; [Dauer] [Grund]
- * Ohne Dauer = permanent bis /asvc-unmute. Dauer-Formate: 30s, 10m, 2h, 7d, 1w, 1mo, 1y, perm.
+ * /advancedsvc mute &lt;Spieler&gt; &lt;Gruppenname|everywhere&gt; [Dauer] [Grund]
+ * Ohne Dauer = permanent bis /advancedsvc unmute. Dauer-Formate: 30s, 10m, 2h, 7d, 1w, 1mo, 1y, perm.
  */
 public final class MuteCommand implements CommandExecutor, TabCompleter {
 
@@ -35,7 +35,7 @@ public final class MuteCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length < 2) {
-            sender.sendMessage(Nachrichten.text("<red>Benutzung: /asvc-mute <Spieler> <Gruppenname|everywhere> [Dauer] [Grund]"));
+            sender.sendMessage(Nachrichten.text("<red>Verwendung: /advancedsvc mute <Spieler> <Gruppenname|everywhere> [Dauer] [Grund]"));
             return true;
         }
         OfflinePlayer target = plugin.resolve(args[0]);

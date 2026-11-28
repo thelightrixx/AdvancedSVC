@@ -11,7 +11,7 @@ import org.bukkit.command.TabCompleter;
 import java.util.List;
 import java.util.Map;
 
-/** /asvc-unban &lt;Spieler&gt; */
+/** /advancedsvc unban &lt;Spieler&gt; */
 public final class UnbanCommand implements CommandExecutor, TabCompleter {
 
     private final AdvancedSVCPlugin plugin;
@@ -23,7 +23,7 @@ public final class UnbanCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length != 1) {
-            sender.sendMessage(Nachrichten.text("<red>Benutzung: /asvc-unban <Spieler>"));
+            sender.sendMessage(Nachrichten.text("<red>Verwendung: /advancedsvc unban <Spieler>"));
             return true;
         }
         OfflinePlayer target = plugin.resolve(args[0]);

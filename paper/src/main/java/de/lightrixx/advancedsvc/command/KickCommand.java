@@ -13,7 +13,7 @@ import org.bukkit.entity.Player;
 import java.util.List;
 import java.util.Map;
 
-/** /asvc-kick &lt;Spieler&gt; [Grund] – entfernt den Spieler aus seiner aktuellen Voice-Gruppe. */
+/** /advancedsvc kick &lt;Spieler&gt; [Grund] – entfernt den Spieler aus seiner aktuellen Voice-Gruppe. */
 public final class KickCommand implements CommandExecutor, TabCompleter {
 
     private final AdvancedSVCPlugin plugin;
@@ -25,7 +25,7 @@ public final class KickCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length < 1) {
-            sender.sendMessage(Nachrichten.text("<red>Benutzung: /asvc-kick <Spieler> [Grund]"));
+            sender.sendMessage(Nachrichten.text("<red>Verwendung: /advancedsvc kick <Spieler> [Grund]"));
             return true;
         }
         if (plugin.voice().api() == null) {

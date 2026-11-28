@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/** /asvc-unmute &lt;Spieler&gt; [Gruppenname|everywhere|all] – Standard: all. */
+/** /advancedsvc unmute &lt;Spieler&gt; [Gruppenname|everywhere|all] – Standard: all. */
 public final class UnmuteCommand implements CommandExecutor, TabCompleter {
 
     private final AdvancedSVCPlugin plugin;
@@ -27,7 +27,7 @@ public final class UnmuteCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length < 1) {
-            sender.sendMessage(Nachrichten.text("<red>Benutzung: /asvc-unmute <Spieler> [Gruppenname|everywhere|all]"));
+            sender.sendMessage(Nachrichten.text("<red>Verwendung: /advancedsvc unmute <Spieler> [Gruppenname|everywhere|all]"));
             return true;
         }
         OfflinePlayer target = plugin.resolve(args[0]);

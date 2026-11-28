@@ -15,7 +15,7 @@ import org.bukkit.entity.Player;
 import java.util.List;
 import java.util.Map;
 
-/** /asvc-status [Spieler] – Gruppe, Verbindung, Mute und Ban anzeigen. */
+/** /advancedsvc status [Spieler] – Gruppe, Verbindung, Mute und Ban anzeigen. */
 public final class StatusCommand implements CommandExecutor, TabCompleter {
 
     private final AdvancedSVCPlugin plugin;
@@ -29,7 +29,7 @@ public final class StatusCommand implements CommandExecutor, TabCompleter {
         OfflinePlayer target;
         if (args.length == 0) {
             if (!(sender instanceof Player p)) {
-                sender.sendMessage(Nachrichten.text("<red>Benutzung: /asvc-status <Spieler>"));
+                sender.sendMessage(Nachrichten.text("<red>Verwendung: /advancedsvc status <Spieler>"));
                 return true;
             }
             target = p;
