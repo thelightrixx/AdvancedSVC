@@ -20,14 +20,8 @@ public final class ReloadCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        try {
-            plugin.reloadAll();
-        } catch (IllegalStateException failure) {
-            plugin.getSLF4JLogger().warn("VcExtension konnte die Dateien nicht neu laden.", failure);
-            sender.sendMessage(Nachrichten.text("<red>Die Dateien konnten nicht geladen werden. Der bisherige Stand gilt weiter; Details stehen im Serverlog."));
-            return true;
-        }
-        sender.sendMessage(Nachrichten.text("<green>VcExtension neu geladen."));
+        if (args.length != 0) { sender.sendMessage(plugin.msg("help")); return true; }
+        plugin.speichern(sender, () -> { plugin.reloadAll(); return true; }, ok -> sender.sendMessage(plugin.msg("reload-ok")));
         return true;
     }
 

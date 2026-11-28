@@ -561,7 +561,7 @@ details>div{padding:14px 18px 2px}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
   </button>
   <button class="brand" id="brand" aria-label="Zur Startseite des Handbuchs"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#b32a70"/><g fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="4" width="6" height="12" rx="3"/><path d="M7 12v2a7 7 0 0 0 14 0v-2M14 21v3M10 24h8"/></g></svg>VcExtension <small>Handbuch</small></button>
-  <span class="ver">v1.1.1</span>
+  <span class="ver">v1.2.0</span>
   <div class="grow"></div>
   <button class="search-btn" id="searchBtn" aria-label="Handbuch durchsuchen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -586,7 +586,7 @@ details>div{padding:14px 18px 2px}
 </section>
 
 <section class="page" data-id="installation" data-title="Installation und Voraussetzungen" data-group="Start">
-<h1>Installation</h1><p>Im <a href="https://github.com/thelightrixx/VcExtension/releases/tag/v1.1.1">Release v1.1.1</a> findest du beide Varianten. Wähle genau eine für deinen Server:</p><div class="tbl"><table><thead><tr><th>Server</th><th>Java</th><th>Datei</th></tr></thead><tbody><tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><code>VcExtension-v1.1.1-paper-1.21.jar</code></td></tr><tr><td>Paper/Purpur 26.1</td><td>25</td><td><code>VcExtension-v1.1.1-paper.jar</code></td></tr></tbody></table></div><p>Zusätzlich muss Simple Voice Chat auf dem Server und auf den Clients laufen. Folia wird nicht unterstützt.</p><h2 data-anchor="download-pruefen">Herunterladen und starten</h2><ol><li>JAR und <code>SHA256SUMS.txt</code> aus demselben Release laden. Den SHA-256-Wert der JAR mit ihrem Eintrag vergleichen.</li><li>Server stoppen und vorhandene Plugin-Daten sichern.</li><li>Die JAR in <code>plugins/</code> legen. Bei einem Update die alte JAR ersetzen.</li><li>Server starten und im Log prüfen, ob das Plugin aktiviert wurde.</li></ol><p>Mit <code>Get-FileHash -Algorithm SHA256 &lt;Dateiname&gt;</code> zeigt PowerShell den Hash an; unter Linux geht das mit <code>sha256sum &lt;Dateiname&gt;</code>, unter macOS mit <code>shasum -a 256 &lt;Dateiname&gt;</code>.</p><p>Danach geht es mit den <a href="#/schnellstart">ersten Schritten</a> weiter.</p>
+<h1>Installation</h1><p>Im <a href="https://github.com/thelightrixx/VcExtension/releases/tag/v1.2.0">Release v1.2.0</a> findest du beide Varianten. Wähle genau eine für deinen Server:</p><div class="tbl"><table><thead><tr><th>Server</th><th>Java</th><th>Datei</th></tr></thead><tbody><tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><code>VcExtension-v1.2.0-paper-1.21.jar</code></td></tr><tr><td>Paper/Purpur 26.1</td><td>25</td><td><code>VcExtension-v1.2.0-paper.jar</code></td></tr></tbody></table></div><p>Zusätzlich muss Simple Voice Chat auf dem Server und auf den Clients laufen. Folia wird nicht unterstützt.</p><h2 data-anchor="download-pruefen">Herunterladen und starten</h2><ol><li>JAR und <code>SHA256SUMS.txt</code> aus demselben Release laden. Den SHA-256-Wert der JAR mit ihrem Eintrag vergleichen.</li><li>Server stoppen und vorhandene Plugin-Daten sichern.</li><li>Die JAR in <code>plugins/</code> legen. Bei einem Update die alte JAR ersetzen.</li><li>Server starten und im Log prüfen, ob das Plugin aktiviert wurde.</li></ol><p>Mit <code>Get-FileHash -Algorithm SHA256 &lt;Dateiname&gt;</code> zeigt PowerShell den Hash an; unter Linux geht das mit <code>sha256sum &lt;Dateiname&gt;</code>, unter macOS mit <code>shasum -a 256 &lt;Dateiname&gt;</code>.</p><p>Danach geht es mit den <a href="#/schnellstart">ersten Schritten</a> weiter.</p>
 </section>
 
 <section class="page" data-id="schnellstart" data-title="Schnellstart" data-group="Start">
@@ -598,51 +598,82 @@ details>div{padding:14px 18px 2px}
 
 <section class="page" data-id="funktionsweise" data-title="Funktionsweise" data-group="Nutzung">
 <h1>Mutes, Bans und Gruppen</h1><p>Ein <strong>Mute</strong> unterbindet das Sprechen in einer benannten Gruppe oder mit <code>everywhere</code> überall, einschließlich Umgebungschat. Pro Spieler gibt es genau einen Mute. Ein neuer Mute in einem anderen Bereich ersetzt den bisherigen. Gruppen-Mutes beziehen sich auf den Gruppennamen; eine Umbenennung der Gruppe ändert den gespeicherten Mute nicht.</p><p>Ein <strong>Voice-Ban</strong> blockiert Sprache und Gruppenbeitritte. Beim Setzen wird der Spieler außerdem aus seiner aktuellen Gruppe entfernt, sofern die Voice-Verbindung bereit ist. Ein <strong>Voice-Kick</strong> entfernt ihn einmalig aus der Gruppe.</p><h2 data-anchor="dauern">Dauern angeben</h2><p>Beispiele sind <code>30s</code>, <code>10m</code>, <code>1h30m</code> und <code>7d</code>. Ohne Einheit zählen Minuten. Unterstützt werden auch <code>w</code> für Wochen, <code>mo</code> für 30 Tage und <code>y</code> für 365 Tage. <code>perm</code>, <code>permanent</code> und <code>perma</code> bedeuten dauerhaft.</p><p>Bei <code>/vc-mute</code> ist die Strafe ohne Dauer dauerhaft. Bei <code>/vc-ban</code> gilt stattdessen <code>default-ban-duration</code>. Beginnt die Dauer mit einer Zahl, muss sie gültig sein. Reiner Text wird als Grund behandelt. Zu große Zeiten werden abgelehnt. Dauerhafte Bans brauchen zusätzlich <code>vc-extension.ban.perm</code>.</p><h2 data-anchor="gruppen">Gruppennamen</h2><p><code>/vc-adminjoin</code> umgeht das Gruppenpasswort. Verwende möglichst den vollständigen Namen aus <code>/vc-list</code>. Mute-Befehle erwarten den Gruppennamen als einzelnes Argument; für Namen mit Leerzeichen ist <code>everywhere</code> die eindeutige Alternative.</p>
+<h2 data-anchor="gruppen-mit-leerzeichen">Gruppen und Grundvorlagen</h2><pre>/vc-mute Alex &quot;Raid Team&quot; 30m @spam
+/vc-unmute Alex &quot;Raid Team&quot;
+/vc-punishments mute
+/vc-history Alex</pre><p>Bei Mutes mit optionaler Dauer und Grund stehen mehrteilige Gruppennamen in geraden Anführungszeichen. <code>@spam</code> verwendet den Text aus <code>reasons.spam</code>; unbekannte Vorlagen werden abgewiesen. Ein freier Grund darf bis zu 1024 Zeichen enthalten. Die Gruppenliste zeigt höchstens zehn Gruppen pro Seite und bis zu 20 sichtbare Mitgliedsnamen je Gruppe.</p>
 </section>
 
 <section class="page" data-id="befehle" data-title="Befehle" data-group="Nutzung">
 <h1>Befehle</h1><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
-<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th>Befehl</th><th>Wirkung</th><th>Recht</th></tr></thead><tbody><tr><td><code>/vc-adminjoin &lt;Gruppenname&gt;</code></td><td>Betritt die Gruppe ohne Passwort. Nur im Spiel.</td><td><code>vc-extension.adminjoin</code></td></tr><tr><td><code>/vc-mute &lt;Spieler&gt; &lt;Gruppe|everywhere&gt; [Dauer] [Grund]</code></td><td>Schaltet Sprache für den angegebenen Bereich aus.</td><td><code>vc-extension.mute</code></td></tr><tr><td><code>/vc-unmute &lt;Spieler&gt; [Gruppe|everywhere|all]</code></td><td>Hebt den passenden Mute auf. Ohne Bereich gilt all.</td><td><code>vc-extension.unmute</code></td></tr><tr><td><code>/vc-kick &lt;Spieler&gt; [Grund]</code></td><td>Entfernt einen Spieler aus seiner Voice-Gruppe.</td><td><code>vc-extension.kick</code></td></tr><tr><td><code>/vc-ban &lt;Spieler&gt; [Dauer|perm] [Grund]</code></td><td>Sperrt Sprache und Gruppenbeitritte. Ohne Dauer gilt die Vorgabe.</td><td><code>vc-extension.ban</code></td></tr><tr><td><code>/vc-unban &lt;Spieler&gt;</code></td><td>Hebt den Voice-Ban auf.</td><td><code>vc-extension.unban</code></td></tr><tr><td><code>/vc-list</code></td><td>Zeigt Gruppen, Mitglieder, Passwort- und Persistenzkennzeichen.</td><td><code>vc-extension.list</code></td></tr><tr><td><code>/vc-status [Spieler]</code></td><td>Zeigt Verbindung, Gruppe, Mute und Ban. Ohne Spieler: eigener Status.</td><td><code>vc-extension.status</code></td></tr><tr><td><code>/vc-reload</code></td><td>Lädt Nachrichtentexte und Einstellungen neu.</td><td><code>vc-extension.reload</code></td></tr></tbody></table></div>
+<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th>Befehl</th><th>Wirkung</th><th>Recht</th></tr></thead><tbody><tr><td><code>/vc-adminjoin &lt;Gruppenname&gt;</code></td><td>Betritt die Gruppe ohne Passwort. Nur im Spiel.</td><td><code>vc-extension.adminjoin</code></td></tr><tr><td><code>/vc-mute &lt;Spieler&gt; &lt;Gruppe|everywhere&gt; [Dauer] [Grund]</code></td><td>Schaltet Sprache für den angegebenen Bereich aus.</td><td><code>vc-extension.mute</code></td></tr><tr><td><code>/vc-unmute &lt;Spieler&gt; [Gruppe|everywhere|all]</code></td><td>Hebt den passenden Mute auf. Ohne Bereich gilt all.</td><td><code>vc-extension.unmute</code></td></tr><tr><td><code>/vc-kick &lt;Spieler&gt; [Grund]</code></td><td>Entfernt einen Spieler aus seiner Voice-Gruppe.</td><td><code>vc-extension.kick</code></td></tr><tr><td><code>/vc-ban &lt;Spieler&gt; [Dauer|perm] [Grund]</code></td><td>Sperrt Sprache und Gruppenbeitritte. Ohne Dauer gilt die Vorgabe.</td><td><code>vc-extension.ban</code></td></tr><tr><td><code>/vc-unban &lt;Spieler&gt;</code></td><td>Hebt den Voice-Ban auf.</td><td><code>vc-extension.unban</code></td></tr><tr><td><code>/vc-list [Seite]</code></td><td>Zeigt Gruppen, Mitglieder, Passwort- und Persistenzkennzeichen.</td><td><code>vc-extension.list</code></td></tr><tr><td><code>/vc-status [Spieler]</code></td><td>Zeigt Verbindung, Gruppe, Mute und Ban. Ohne Spieler: eigener Status.</td><td><code>vc-extension.status</code></td></tr><tr><td><code>/vc-reload</code></td><td>Lädt Nachrichtentexte und Einstellungen neu.</td><td><code>vc-extension.reload</code></td></tr><tr><td><code>/vc-punishments [all|mute|ban] [Seite]</code></td><td>Aktive Strafen mit Grund, Verfasser und Endzeit; zehn pro Seite.</td><td><code>vc-extension.punishments</code></td></tr><tr><td><code>/vc-history &lt;Spieler|UUID&gt; [Seite]</code></td><td>Gesetzte, aufgehobene und abgelaufene Strafen; zehn Ereignisse pro Seite.</td><td><code>vc-extension.history</code></td></tr><tr><td><code>/vce help|version|diagnostics|reload</code></td><td>Gemeinsamer Einstieg; Alias für /vcextension.</td><td>help öffentlich; sonst status bzw. reload</td></tr></tbody></table></div>
 </section>
 
 <section class="page" data-id="rechte" data-title="Permissions" data-group="Referenz">
 <h1>Permissions</h1>
-<p>Vergib die Rechte auf dem Paper-Server. <code>op</code> gilt für Operatoren, <code>true</code> für alle Spieler. Bei <code>false</code> musst du das Recht selbst vergeben.</p><div class="tbl"><table><thead><tr><th>Recht</th><th>Standard</th><th>Aufgabe</th></tr></thead><tbody><tr><td><code>vc-extension.adminjoin</code></td><td>op</td><td>Darf jeder Voice-Gruppe per AdminJoin beitreten.</td></tr><tr><td><code>vc-extension.mute</code></td><td>op</td><td>Darf Spieler im VoiceChat muten.</td></tr><tr><td><code>vc-extension.unmute</code></td><td>op</td><td>Darf Voice-Mutes aufheben.</td></tr><tr><td><code>vc-extension.kick</code></td><td>op</td><td>Darf Spieler aus Voice-Gruppen kicken.</td></tr><tr><td><code>vc-extension.ban</code></td><td>op</td><td>Darf Spieler vom VoiceChat aussperren.</td></tr><tr><td><code>vc-extension.ban.perm</code></td><td>op</td><td>Dauerhafte Voice-Bans setzen; zusätzlich zu vc-extension.ban.</td></tr><tr><td><code>vc-extension.unban</code></td><td>op</td><td>Darf Voice-Bans aufheben.</td></tr><tr><td><code>vc-extension.list</code></td><td>op</td><td>Darf Voice-Gruppen auflisten.</td></tr><tr><td><code>vc-extension.status</code></td><td>op</td><td>Darf Voice-Status einsehen.</td></tr><tr><td><code>vc-extension.reload</code></td><td>op</td><td>Darf die Config neu laden.</td></tr><tr><td><code>vc-extension.bypass</code></td><td>op</td><td>Schutz vor Voice-Mute/Kick/Ban.</td></tr><tr><td><code>vc-extension.admin</code></td><td>op</td><td>Alle Voice-Adminrechte (ohne Bypass-Immunität).</td></tr><tr><td><code>vc-extension.*</code></td><td>op</td><td>Alle Rechte inkl. Bypass-Immunität (vorsichtig vergeben).</td></tr></tbody></table></div>
+<p>Vergib die Rechte auf dem Paper-Server. <code>op</code> gilt für Operatoren, <code>true</code> für alle Spieler. Bei <code>false</code> musst du das Recht selbst vergeben.</p><div class="tbl"><table><thead><tr><th>Recht</th><th>Standard</th><th>Aufgabe</th></tr></thead><tbody><tr><td><code>vc-extension.adminjoin</code></td><td>op</td><td>Darf jeder Voice-Gruppe per AdminJoin beitreten.</td></tr><tr><td><code>vc-extension.mute</code></td><td>op</td><td>Darf Spieler im VoiceChat muten.</td></tr><tr><td><code>vc-extension.unmute</code></td><td>op</td><td>Darf Voice-Mutes aufheben.</td></tr><tr><td><code>vc-extension.kick</code></td><td>op</td><td>Darf Spieler aus Voice-Gruppen kicken.</td></tr><tr><td><code>vc-extension.ban</code></td><td>op</td><td>Darf Spieler vom VoiceChat aussperren.</td></tr><tr><td><code>vc-extension.ban.perm</code></td><td>op</td><td>Dauerhafte Voice-Bans setzen; zusätzlich zu vc-extension.ban.</td></tr><tr><td><code>vc-extension.unban</code></td><td>op</td><td>Darf Voice-Bans aufheben.</td></tr><tr><td><code>vc-extension.list</code></td><td>op</td><td>Darf Voice-Gruppen auflisten.</td></tr><tr><td><code>vc-extension.status</code></td><td>op</td><td>Darf Voice-Status einsehen.</td></tr><tr><td><code>vc-extension.reload</code></td><td>op</td><td>Darf die Config neu laden.</td></tr><tr><td><code>vc-extension.bypass</code></td><td>op</td><td>Schutz vor Voice-Mute/Kick/Ban.</td></tr><tr><td><code>vc-extension.admin</code></td><td>op</td><td>Alle Voice-Adminrechte (ohne Bypass-Immunität).</td></tr><tr><td><code>vc-extension.*</code></td><td>op</td><td>Alle Rechte inkl. Bypass-Immunität (vorsichtig vergeben).</td></tr><tr><td><code>vc-extension.punishments</code></td><td>op</td><td>Alle aktiven Strafen lesen.</td></tr><tr><td><code>vc-extension.history</code></td><td>op</td><td>Gespeicherte Strafänderungen lesen.</td></tr></tbody></table></div>
 </section>
 
 <section class="page" data-id="config-uebersicht" data-title="Konfiguration" data-group="Referenz">
 <h1>Konfiguration</h1><p>Nachrichten, Vorgabedauer und Zeitgrenze stehen in <code>plugins/VcExtension/config.yml</code>. <code>/vc-reload</code> liest diese Datei sowie <code>mutes.yml</code> und <code>bans.yml</code> neu. Erst wenn alle drei Dateien gültig sind, werden ihre Werte übernommen. Der Namenscache wird nur beim Start geladen.</p><p>Die Vorgabe für Bans ist eine Stunde, die Grenze 30 Tage. Die Grenze gilt auch für die Vorgabedauer. Bei <code>max-ban-duration: "perm"</code> entfällt die Grenze für befristete Bans. Dauerhafte Bans setzen trotzdem <code>vc-extension.ban.perm</code> voraus.</p><p>Nachrichten unterstützen MiniMessage und vorhandene §-Farbcodes. Werte wie <code>{target}</code>, <code>{group}</code> und <code>{reason}</code> werden als Text eingesetzt. Sie können deshalb keine Formatierung oder Klickaktionen einschleusen.</p><pre data-lang="yaml" data-source="paper/src/main/resources/config.yml"># VcExtension Konfiguration
 # Nachrichten verwenden MiniMessage; vorhandene Legacy-Farben bleiben lesbar.
 
-prefix: "&lt;dark_gray&gt;[&lt;aqua&gt;Voice&lt;dark_gray&gt;] &lt;reset&gt;"
-no-voicechat: "&lt;red&gt;Simple Voice Chat ist nicht bereit (Plugin fehlt oder Server noch nicht gestartet)."
-not-connected: "&lt;red&gt;Dieser Spieler ist aktuell nicht im VoiceChat verbunden."
-no-group: "&lt;red&gt;Diese Voice-Gruppe existiert nicht. Nutze /vc-list."
-already-in-group: "&lt;yellow&gt;Du bist bereits in dieser Gruppe."
-adminjoin-ok: "&lt;green&gt;Du bist der Gruppe &lt;yellow&gt;{group} &lt;green&gt;beigetreten."
-adminjoin-ok-target: "&lt;green&gt;{admin} &lt;gray&gt;ist deiner Gruppe &lt;yellow&gt;{group} &lt;gray&gt;beigetreten (AdminJoin)."
-kick-ok: "&lt;green&gt;{target} &lt;gray&gt;wurde aus der Gruppe &lt;yellow&gt;{group} &lt;gray&gt;geworfen."
-kick-target: "&lt;red&gt;Du wurdest aus der Voice-Gruppe &lt;yellow&gt;{group} &lt;red&gt;geworfen. Grund: {reason}"
-kick-no-group: "&lt;red&gt;{target} ist in keiner Voice-Gruppe."
-mute-ok: "&lt;green&gt;{target} &lt;gray&gt;wurde im VoiceChat gemutet ({scope})."
-mute-target: "&lt;red&gt;Du wurdest im VoiceChat gemutet ({scope}). Grund: {reason}"
-unmute-ok: "&lt;green&gt;Mute für {target} aufgehoben ({scope})."
-ban-ok: "&lt;green&gt;{target} &lt;gray&gt;wurde für &lt;yellow&gt;{duration} &lt;gray&gt;vom VoiceChat gesperrt."
-ban-target: "&lt;red&gt;Du wurdest für &lt;yellow&gt;{duration} &lt;red&gt;vom VoiceChat gesperrt. Grund: {reason}"
-unban-ok: "&lt;green&gt;Voice-Ban für {target} aufgehoben."
-ban-active: "&lt;red&gt;{target} ist bereits bis {until} gebannt. Grund: {reason}"
-mute-active: "&lt;red&gt;{target} ist in diesem Bereich bereits gemutet."
-bypass-block: "&lt;red&gt;{target} ist durch vc-extension.bypass geschützt."
-default-reason: "Kein Grund angegeben"
+prefix: &quot;&lt;dark_gray&gt;[&lt;aqua&gt;Voice&lt;dark_gray&gt;] &lt;reset&gt;&quot;
+no-voicechat: &quot;&lt;red&gt;Simple Voice Chat ist nicht bereit (Plugin fehlt oder Server noch nicht gestartet).&quot;
+not-connected: &quot;&lt;red&gt;Dieser Spieler ist aktuell nicht im VoiceChat verbunden.&quot;
+no-group: &quot;&lt;red&gt;Diese Voice-Gruppe existiert nicht. Nutze /vc-list.&quot;
+already-in-group: &quot;&lt;yellow&gt;Du bist bereits in dieser Gruppe.&quot;
+adminjoin-ok: &quot;&lt;green&gt;Du bist der Gruppe &lt;yellow&gt;{group} &lt;green&gt;beigetreten.&quot;
+adminjoin-ok-target: &quot;&lt;green&gt;{admin} &lt;gray&gt;ist deiner Gruppe &lt;yellow&gt;{group} &lt;gray&gt;beigetreten (AdminJoin).&quot;
+kick-ok: &quot;&lt;green&gt;{target} &lt;gray&gt;wurde aus der Gruppe &lt;yellow&gt;{group} &lt;gray&gt;geworfen.&quot;
+kick-target: &quot;&lt;red&gt;Du wurdest aus der Voice-Gruppe &lt;yellow&gt;{group} &lt;red&gt;geworfen. Grund: {reason}&quot;
+kick-no-group: &quot;&lt;red&gt;{target} ist in keiner Voice-Gruppe.&quot;
+mute-ok: &quot;&lt;green&gt;{target} &lt;gray&gt;wurde im VoiceChat gemutet ({scope}).&quot;
+mute-target: &quot;&lt;red&gt;Du wurdest im VoiceChat gemutet ({scope}). Grund: {reason}&quot;
+unmute-ok: &quot;&lt;green&gt;Mute für {target} aufgehoben ({scope}).&quot;
+ban-ok: &quot;&lt;green&gt;{target} &lt;gray&gt;wurde für &lt;yellow&gt;{duration} &lt;gray&gt;vom VoiceChat gesperrt.&quot;
+ban-target: &quot;&lt;red&gt;Du wurdest für &lt;yellow&gt;{duration} &lt;red&gt;vom VoiceChat gesperrt. Grund: {reason}&quot;
+unban-ok: &quot;&lt;green&gt;Voice-Ban für {target} aufgehoben.&quot;
+ban-active: &quot;&lt;red&gt;{target} ist bereits bis {until} gebannt. Grund: {reason}&quot;
+mute-active: &quot;&lt;red&gt;{target} ist in diesem Bereich bereits gemutet.&quot;
+bypass-block: &quot;&lt;red&gt;{target} ist durch vc-extension.bypass geschützt.&quot;
+default-reason: &quot;Kein Grund angegeben&quot;
 # Diese Dauer gilt, wenn bei /vc-ban nur ein Spieler oder ein Grund angegeben wird.
-default-ban-duration: "1h"
+default-ban-duration: &quot;1h&quot;
 # Obergrenze für befristete Bans, auch bei Verwendung der Vorgabedauer.
-# "perm" hebt die Zeitgrenze auf. Dauerhafte Bans benötigen vc-extension.ban.perm.
-max-ban-duration: "30d"</pre>
+# &quot;perm&quot; hebt die Zeitgrenze auf. Dauerhafte Bans benötigen vc-extension.ban.perm.
+max-ban-duration: &quot;30d&quot;
+
+# Mit @spam oder @beleidigung statt eines ausgeschriebenen Grunds verwenden.
+reasons:
+  spam: &quot;Wiederholtes Stören des Voice-Chats&quot;
+  beleidigung: &quot;Beleidigungen im Voice-Chat&quot;
+no-permission: &quot;&lt;red&gt;Dazu hast du keine Berechtigung.&quot;
+help: &#x27;&lt;aqua&gt;VcExtension&lt;/aqua&gt; · /vce version|diagnostics|reload · /vc-punishments all|mute|ban [Seite] · /vc-history Spieler [Seite] · Gruppennamen mit Leerzeichen: /vc-mute Spieler &quot;Raid Team&quot; 30m @spam&#x27;
+version: &quot;&lt;gray&gt;VcExtension {version}&quot;
+diagnostics: &quot;&lt;gray&gt;Voice Chat: {voice} · Mutes: {mutes} · Bans: {bans} · Verlaufseinträge: {history}&quot;
+list-syntax: &quot;&lt;yellow&gt;/vc-punishments [all|mute|ban] [Seite] oder /vc-history &lt;Spieler|UUID&gt; [Seite]. Seiten beginnen bei 1.&quot;
+unknown-player: &quot;&lt;red&gt;Der Spieler {player} ist hier nicht bekannt. Alternativ seine UUID verwenden.&quot;
+punishments-title: &quot;&lt;aqua&gt;Aktive Voice-Strafen: {count} · Seite {page}/{pages}&quot;
+punishment-row: &quot;&lt;gray&gt;{player} ({uuid}) · {kind} {scope} · bis {until} · von {by} · {reason}&quot;
+history-title: &quot;&lt;aqua&gt;Voice-Verlauf für {player}: {count} Einträge · Seite {page}/{pages}&quot;
+history-row: &quot;&lt;gray&gt;{time} · {kind} {action} · {scope} · bis {until} · von {by} · {reason}&quot;
+group-syntax: &#x27;&lt;yellow&gt;Gruppennamen mit Leerzeichen in Anführungszeichen setzen: /vc-mute Spieler &quot;Raid Team&quot; 30m Grund&#x27;
+reason-invalid: &quot;&lt;red&gt;Unbekannte Grundvorlage oder ungültiger Grund. Höchstens 1024 Zeichen, keine Steuerzeichen. Vorlagen stehen in config.yml unter reasons.&quot;
+save-failed: &quot;&lt;red&gt;Die Änderung wurde nicht übernommen. Die Dateien konnten nicht gespeichert/gelesen werden oder der Stand wurde inzwischen geändert. Details stehen im Serverlog.&quot;
+queue-full: &quot;&lt;yellow&gt;Die Speicherwarteschlange ist voll. Bitte kurz warten und erneut versuchen.&quot;
+reload-ok: &quot;&lt;green&gt;Einstellungen, Mutes, Bans und ihre Verläufe neu geladen.&quot;
+not-muted: &quot;&lt;yellow&gt;{player} hat in diesem Bereich keinen aktiven Mute.&quot;
+not-banned: &quot;&lt;yellow&gt;{player} hat keinen aktiven Voice-Ban.&quot;
+groups-syntax: &quot;&lt;yellow&gt;/vc-list [Seite]. Seiten beginnen bei 1; je Seite erscheinen höchstens zehn Gruppen.&quot;
+groups-title: &quot;&lt;aqua&gt;Voice-Gruppen: {count} · Seite {page}/{pages}&quot;
+groups-row: &quot;&lt;yellow&gt;{group}&lt;/yellow&gt; ({id}) · {count} Mitglieder · dauerhaft: {persistent} · Passwort: {password} · {members}&quot;</pre>
+<p>Unter <code>reasons</code> kannst du bis zu 32 kurze Grundvorlagen anlegen. Die Namen bestehen aus kleinen Buchstaben, Ziffern, _ und -. Ein Aufruf mit <code>@Name</code> wird als Text eingesetzt. Bestehende Nachrichten bleiben erhalten; fehlende neue Texte kommen als Vorgabe aus der JAR.</p>
 </section>
 
 <section class="page" data-id="speicher" data-title="Speicherung und Sicherungen" data-group="Betrieb">
 <h1>Speicherung und Sicherungen</h1><p><code>mutes.yml</code> und <code>bans.yml</code> im Ordner <code>plugins/VcExtension/</code> speichern die Strafen. <code>names.yml</code> ist der lokale Namenscache. Sichere diese Dateien zusammen mit <code>config.yml</code>.</p><p><code>expiresAt</code> ist ein Unix-Zeitpunkt in Millisekunden; <code>0</code> bedeutet dauerhaft. Bearbeite die Dateien nur bei gestopptem Server. Beim Speichern bleibt der vorige Dateistand als <code>.bak</code> erhalten.</p><p>Defekte Einträge verhindern das Laden der Datei. Sie werden nicht übersprungen und später überschrieben. Scheitert das Speichern einer Strafe, bleibt der vorherige aktive Stand gültig. Ablaufprüfungen für Sprachpakete lesen nur den Arbeitsspeicher.</p>
+<h2 data-anchor="strafverlauf">Strafverlauf</h2><p>Die Dateien <code>mutes.yml</code> und <code>bans.yml</code> erhalten jeweils den Abschnitt <code>_history</code>. Er enthält die letzten 1000 Änderungen dieser Art mit UUID, Aktion, Zeitpunkt, Bereich, Endzeit, Grund und Verfasser. Setzen oder Ersetzen, Aufheben und die gespeicherte Ablaufbereinigung erzeugen Einträge. Der Verlauf beginnt mit diesem Update; frühere Vorgänge werden nicht nachträglich erfunden.</p><p>Strafe und Verlauf werden gemeinsam auf einer Schreibwarteschlange mit einem laufenden und bis zu 64 wartenden Aufträgen gespeichert. Rückmeldungen und Gruppenaktionen erfolgen danach auf dem Serverthread. Eine inzwischen ersetzte Strafe lässt sich nicht über einen veralteten Auftrag entfernen. Paketprüfungen lesen weiterhin nur den Speicher.</p><p>Ältere Plugin-Versionen kennen <code>_history</code> nicht. Für einen Rückwechsel eine geprüfte Sicherung der ganzen Strafdateien verwenden, statt Abschnitte von Hand zu löschen.</p>
 </section>
 
 <section class="page" data-id="betrieb" data-title="Betrieb und Updates" data-group="Betrieb">
@@ -681,6 +712,10 @@ python scripts/prepare-release.py</pre>
 
 <section class="page" id="changelogVersions" data-id="changelog" data-title="Changelog" data-group="Projekt">
 <h1>Changelog</h1><div class="command-tools" role="search" aria-label="Versionen filtern"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="changelogVersions" aria-describedby="changelogFilterHint"><button type="button" id="changelogReset">Zurücksetzen</button></div><p id="changelogFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="changelogCount" role="status"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
+<h2 data-anchor="v1-2-0">v1.2.0</h2>
+<p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
+<ul><li>Aktive Strafen und Änderungen lassen sich paginiert mit Grund, Verfasser und Ablauf nachlesen. Je Strafdatei bleiben die letzten 1000 Änderungen erhalten.</li><li>Strafe und Verlauf werden gemeinsam gespeichert. Eine begrenzte Schreibwarteschlange hält diese Dateioperationen vom Serverthread fern; veraltete Änderungen werden abgewiesen.</li><li>Grundvorlagen mit @Name, zitierte Gruppennamen mit Leerzeichen, paginierte Gruppenliste sowie gemeinsame Hilfe, Version und Diagnose.</li></ul>
+<p><strong>Update:</strong> Bestehende Strafen bleiben lesbar. Beim nächsten Speichern kommt _history in mutes.yml beziehungsweise bans.yml hinzu. Vor einem Rückwechsel auf eine ältere Plugin-Version eine geprüfte Sicherung dieser Dateien verwenden, da ältere Versionen den neuen Abschnitt nicht lesen. Ganze Dateien statt einzelner Verlaufsteile sichern.</p>
 <h2 data-anchor="v1-1-1">v1.1.1</h2>
 <p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
 <ul>

@@ -40,7 +40,7 @@ commands:
     permission-message: "§cDazu hast du keine Berechtigung."
   vc-list:
     description: Listet alle aktiven Voice-Gruppen auf.
-    usage: /vc-list
+    usage: /vc-list [Seite]
     permission: vc-extension.list
     permission-message: "§cDazu hast du keine Berechtigung."
   vc-status:
@@ -53,7 +53,21 @@ commands:
     usage: /vc-reload
     permission: vc-extension.reload
     permission-message: "§cDazu hast du keine Berechtigung."
+  vcextension:
+    description: Hilfe, Version, Diagnose und Neuladen.
+    usage: /vcextension help
+    aliases: [vce]
+  vc-punishments:
+    description: Aktive Voice-Mutes und Bans mit Grund anzeigen.
+    usage: /vc-punishments [all|mute|ban] [Seite]
+    permission: vc-extension.punishments
+  vc-history:
+    description: Gespeicherte Änderungen und Abläufe der Voice-Strafen anzeigen.
+    usage: /vc-history <Spieler|UUID> [Seite]
+    permission: vc-extension.history
 permissions:
+  vc-extension.history: { description: Darf den Voice-Strafverlauf lesen., default: op }
+  vc-extension.punishments: { description: Darf alle aktiven Voice-Strafen lesen., default: op }
   vc-extension.adminjoin: { description: Darf jeder Voice-Gruppe per AdminJoin beitreten., default: op }
   vc-extension.mute: { description: Darf Spieler im VoiceChat muten., default: op }
   vc-extension.unmute: { description: Darf Voice-Mutes aufheben., default: op }
@@ -78,6 +92,8 @@ permissions:
       vc-extension.unban: true
       vc-extension.list: true
       vc-extension.status: true
+      vc-extension.history: true
+      vc-extension.punishments: true
       vc-extension.reload: true
   vc-extension.*:
     description: Alle Rechte inkl. Bypass-Immunität (vorsichtig vergeben).

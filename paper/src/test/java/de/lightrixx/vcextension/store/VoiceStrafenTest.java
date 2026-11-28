@@ -120,4 +120,39 @@ class VoiceStrafenTest {
         mutes.load();
         assertEquals(players.size() - 1, mutes.snapshot().size());
     }
+
+    @Test void verlaufWirdGemeinsamMitDerStrafeGespeichertUndUeberlebtAufhebungUndNeustart() throws Exception {
+        mutes.mute(player, "Raid Team", 0, "Spam", "Team");
+        mutes.mute(player, "everywhere", 0, "Wiederholt", "Admin");
+        assertTrue(mutes.unmuteAll(player, "Moderator"));
+        mutes.load();
+        assertNull(mutes.get(player)); assertEquals(3, mutes.history().size());
+        assertEquals("REMOVE", mutes.history().getLast().aktion());
+        assertEquals("Moderator", mutes.history().getLast().von());
+        bans.ban(player, 1, "Alt", "Team"); bans.purgeExpired(); bans.load();
+        assertEquals("EXPIRE", bans.history().getLast().aktion());
+        blockBackup("mutes.yml");
+        assertThrows(IllegalStateException.class, () -> mutes.mute(player, "everywhere", 0, "Neu", "Team"));
+        assertEquals(3, mutes.history().size());
+        assertThrows(UnsupportedOperationException.class, () -> mutes.history().clear());
+    }
+
+    @Test void ungueltigerVerlaufUndDoppelteSchluesselVerwerfenDenGesamtenLadevorgang() throws Exception {
+        bans.ban(player, 0, "Bestehend", "Team");
+        String old = Files.readString(directory.resolve("bans.yml"));
+        Files.writeString(directory.resolve("bans.yml"), old.replace("_history:", "_history: ungueltig\nsonstiges:"));
+        assertThrows(IllegalStateException.class, bans::load);
+        assertEquals("Bestehend", bans.get(player).reason()); assertEquals(1, bans.history().size());
+        Files.writeString(directory.resolve("bans.yml"), player + ": {}\n" + player + ": {}\n");
+        assertThrows(IllegalStateException.class, bans::load);
+    }
+
+    @Test void verlaufIstBegrenztUndVeralteteAufhebungenTreffenKeineNeuereStrafe() throws Exception {
+        var entry = StrafVerlauf.neu(player, "SET", "*", 0, "Test", "Team");
+        assertEquals(1000, StrafVerlauf.ergaenzen(java.util.Collections.nCopies(1000, entry), java.util.List.of(entry)).size());
+        mutes.mute(player, "a", 0, "Alt", "Team"); var old = mutes.get(player);
+        mutes.mute(player, "b", 0, "Neu", "Team");
+        assertThrows(IllegalStateException.class, () -> mutes.unmute(player, "all", "Team", old));
+        assertEquals("b", mutes.get(player).scope());
+    }
 }

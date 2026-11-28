@@ -53,15 +53,19 @@ public final class MuteCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        String rawScope = args[1];
+        de.lightrixx.vcextension.util.GruppenArgument gruppe;
+        try { gruppe = de.lightrixx.vcextension.util.GruppenArgument.lesen(args, 1); }
+        catch (IllegalArgumentException failure) { sender.sendMessage(plugin.msg("group-syntax")); return true; }
+        String rawScope = gruppe.name();
         String scopeDisplay = MuteStore.normalizeScope(rawScope).equals("*") ? "überall" : rawScope;
 
         // Optional: Dauer ab args[2] erkennen
         long expiresAt = 0L;
         String durationDisplay = "permanent";
         String reason;
-        if (args.length >= 3) {
-            TimeParser.Result parsed = plugin.timeParser().parse(args[2]);
+        int optional = gruppe.danach();
+        if (args.length > optional) {
+            TimeParser.Result parsed = plugin.timeParser().parse(args[optional]);
             if (parsed instanceof TimeParser.Result.Duration d) {
                 try {
                     expiresAt = TimeParser.expiresAt(System.currentTimeMillis(), d.millis());
@@ -70,22 +74,21 @@ public final class MuteCommand implements CommandExecutor, TabCompleter {
                     return true;
                 }
                 durationDisplay = DurationFormat.formatDuration(d.millis());
-                reason = join(args, 3);
+                reason = join(args, optional + 1);
             } else if (parsed instanceof TimeParser.Result.Permanent) {
-                reason = join(args, 3);
+                reason = join(args, optional + 1);
             } else {
-                if (args[2].matches("[+\\-]?[0-9].*")) {
+                if (args[optional].matches("[+\\-]?[0-9].*")) {
                     sender.sendMessage(Nachrichten.text("<red>Ungültige Dauer. Beispiel: 30m, 1h30m oder perm."));
                     return true;
                 }
-                reason = join(args, 2);
+                reason = join(args, optional);
             }
         } else {
             reason = "";
         }
-        if (reason.isBlank()) {
-            reason = plugin.defaultReason();
-        }
+        try { reason = plugin.grund(reason); }
+        catch (IllegalArgumentException failure) { sender.sendMessage(plugin.msg("reason-invalid")); return true; }
 
         // Gruppenname validieren (außer everywhere)
         if (!MuteStore.isEverywhere(MuteStore.normalizeScope(rawScope))) {
@@ -115,16 +118,11 @@ public final class MuteCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        try {
-            plugin.mutes().mute(target.getUniqueId(), rawScope, expiresAt, reason, sender.getName());
-        } catch (IllegalStateException failure) {
-            sender.sendMessage(Nachrichten.text("<red>Die Änderung konnte nicht gespeichert werden. Der bisherige Stand gilt weiter; Details stehen im Serverlog."));
-            return true;
-        }
-        sender.sendMessage(Nachrichten.text(plugin.msg("mute-ok", Map.of("target", displayName(target), "scope", scopeDisplay))));
-        if (onlineTarget != null) {
-            onlineTarget.sendMessage(Nachrichten.text(plugin.msg("mute-target", Map.of("scope", scopeDisplay, "reason", reason))));
-        }
+        String scope = rawScope, display = scopeDisplay, grund = reason, actor = sender.getName(); long end = expiresAt;
+        plugin.speichern(sender, () -> { plugin.mutes().mute(target.getUniqueId(), scope, end, grund, actor, existing); return true; }, ok -> {
+            sender.sendMessage(plugin.msg("mute-ok", Map.of("target", displayName(target), "scope", display)));
+            if (onlineTarget != null && onlineTarget.isOnline()) onlineTarget.sendMessage(plugin.msg("mute-target", Map.of("scope", display, "reason", grund)));
+        });
         return true;
     }
 
@@ -161,7 +159,7 @@ public final class MuteCommand implements CommandExecutor, TabCompleter {
             if (api != null) {
                 for (Group g : api.getGroups()) {
                     if (g.getName().toLowerCase(Locale.ROOT).startsWith(low)) {
-                        out.add(g.getName());
+                        out.add(de.lightrixx.vcextension.util.GruppenArgument.vervollstaendigen(g.getName()));
                     }
                 }
             }

@@ -26,3 +26,28 @@ default-ban-duration: "1h"
 # Obergrenze für befristete Bans, auch bei Verwendung der Vorgabedauer.
 # "perm" hebt die Zeitgrenze auf. Dauerhafte Bans benötigen vc-extension.ban.perm.
 max-ban-duration: "30d"
+
+# Mit @spam oder @beleidigung statt eines ausgeschriebenen Grunds verwenden.
+reasons:
+  spam: "Wiederholtes Stören des Voice-Chats"
+  beleidigung: "Beleidigungen im Voice-Chat"
+no-permission: "<red>Dazu hast du keine Berechtigung."
+help: '<aqua>VcExtension</aqua> · /vce version|diagnostics|reload · /vc-punishments all|mute|ban [Seite] · /vc-history Spieler [Seite] · Gruppennamen mit Leerzeichen: /vc-mute Spieler "Raid Team" 30m @spam'
+version: "<gray>VcExtension {version}"
+diagnostics: "<gray>Voice Chat: {voice} · Mutes: {mutes} · Bans: {bans} · Verlaufseinträge: {history}"
+list-syntax: "<yellow>/vc-punishments [all|mute|ban] [Seite] oder /vc-history <Spieler|UUID> [Seite]. Seiten beginnen bei 1."
+unknown-player: "<red>Der Spieler {player} ist hier nicht bekannt. Alternativ seine UUID verwenden."
+punishments-title: "<aqua>Aktive Voice-Strafen: {count} · Seite {page}/{pages}"
+punishment-row: "<gray>{player} ({uuid}) · {kind} {scope} · bis {until} · von {by} · {reason}"
+history-title: "<aqua>Voice-Verlauf für {player}: {count} Einträge · Seite {page}/{pages}"
+history-row: "<gray>{time} · {kind} {action} · {scope} · bis {until} · von {by} · {reason}"
+group-syntax: '<yellow>Gruppennamen mit Leerzeichen in Anführungszeichen setzen: /vc-mute Spieler "Raid Team" 30m Grund'
+reason-invalid: "<red>Unbekannte Grundvorlage oder ungültiger Grund. Höchstens 1024 Zeichen, keine Steuerzeichen. Vorlagen stehen in config.yml unter reasons."
+save-failed: "<red>Die Änderung wurde nicht übernommen. Die Dateien konnten nicht gespeichert/gelesen werden oder der Stand wurde inzwischen geändert. Details stehen im Serverlog."
+queue-full: "<yellow>Die Speicherwarteschlange ist voll. Bitte kurz warten und erneut versuchen."
+reload-ok: "<green>Einstellungen, Mutes, Bans und ihre Verläufe neu geladen."
+not-muted: "<yellow>{player} hat in diesem Bereich keinen aktiven Mute."
+not-banned: "<yellow>{player} hat keinen aktiven Voice-Ban."
+groups-syntax: "<yellow>/vc-list [Seite]. Seiten beginnen bei 1; je Seite erscheinen höchstens zehn Gruppen."
+groups-title: "<aqua>Voice-Gruppen: {count} · Seite {page}/{pages}"
+groups-row: "<yellow>{group}</yellow> ({id}) · {count} Mitglieder · dauerhaft: {persistent} · Passwort: {password} · {members}"

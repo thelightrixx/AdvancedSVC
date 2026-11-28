@@ -45,6 +45,13 @@ class StrafBefehleTest {
         config.set("default-ban-duration", "1h");
         config.set("max-ban-duration", "30d");
         when(plugin.settings()).thenReturn(config);
+        when(plugin.defaultReason()).thenReturn("Kein Grund angegeben");
+        when(plugin.grund(anyString())).thenCallRealMethod();
+        doAnswer(call -> {
+            var work = (java.util.concurrent.Callable<?>) call.getArgument(1);
+            var success = (java.util.function.Consumer<Object>) call.getArgument(2);
+            success.accept(work.call()); return null;
+        }).when(plugin).speichern(any(), any(), any());
     }
 
     private void ban(String... args) {
@@ -56,30 +63,30 @@ class StrafBefehleTest {
     @Test
     void dauerhafteBansBrauchenDasZusaetzlicheRecht() {
         ban("Alex", "perm");
-        verify(bans, never()).ban(any(), anyLong(), anyString(), anyString());
+        verify(bans, never()).banIfAbsent(any(), anyLong(), anyString(), anyString());
         when(sender.hasPermission("vc-extension.ban.perm")).thenReturn(true);
         ban("Alex", "perm", "Spamming");
-        verify(bans).ban(id, 0, "Spamming", "Team");
+        verify(bans).banIfAbsent(id, 0, "Spamming", "Team");
     }
 
     @Test
     void dieVorgabedauerDarfDasMaximumNichtUmgehen() {
         config.set("default-ban-duration", "90d");
         ban("Alex");
-        verify(bans, never()).ban(any(), anyLong(), anyString(), anyString());
+        verify(bans, never()).banIfAbsent(any(), anyLong(), anyString(), anyString());
     }
 
     @Test
     void grundOhneDauerVerwendetDieVorgabe() {
         long before = System.currentTimeMillis();
         ban("Alex", "Spamming");
-        verify(bans).ban(eq(id), longThat(value -> value >= before + 3_600_000 && value <= System.currentTimeMillis() + 3_600_000), eq("Spamming"), eq("Team"));
+        verify(bans).banIfAbsent(eq(id), longThat(value -> value >= before + 3_600_000 && value <= System.currentTimeMillis() + 3_600_000), eq("Spamming"), eq("Team"));
     }
 
     @Test
     void ungueltigeNumerischeDauerWirdNichtZuEinemGrund() {
         ban("Alex", "0h");
-        verify(bans, never()).ban(any(), anyLong(), anyString(), anyString());
+        verify(bans, never()).banIfAbsent(any(), anyLong(), anyString(), anyString());
     }
 
     @Test
@@ -89,5 +96,18 @@ class StrafBefehleTest {
                     new String[]{"Alex", "everywhere", "9223372036854775s"});
         }
         verify(mutes, never()).mute(any(), anyString(), anyLong(), anyString(), anyString());
+    }
+
+    @Test void grundvorlagenUndGruppenMitLeerzeichenWerdenRichtigAufgeloest() {
+        config.set("reasons.spam", "Voice-Spam");
+        var voice = plugin.voice();
+        var api = mock(de.maxhenkel.voicechat.api.VoicechatServerApi.class);
+        var group = mock(de.maxhenkel.voicechat.api.Group.class);
+        when(group.getName()).thenReturn("Raid Team");
+        when(voice.api()).thenReturn(api); when(voice.findGroup("Raid Team")).thenReturn(group);
+        try (var bukkit = mockStatic(Bukkit.class)) {
+            new MuteCommand(plugin).onCommand(sender, mock(Command.class), "vc-mute", new String[]{"Alex", "\"Raid", "Team\"", "30m", "@spam"});
+        }
+        verify(mutes).mute(eq(id), eq("Raid Team"), longThat(t -> t > System.currentTimeMillis()), eq("Voice-Spam"), eq("Team"), isNull());
     }
 }

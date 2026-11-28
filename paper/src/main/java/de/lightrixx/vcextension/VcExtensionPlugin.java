@@ -46,6 +46,8 @@ public final class VcExtensionPlugin extends JavaPlugin implements Listener {
     private volatile Map<UUID, String> nameCache = Map.of();
     private File namesFile;
     private volatile YamlConfiguration settings;
+    private de.lightrixx.vcextension.store.VcAuftraege auftraege;
+    private final java.util.concurrent.atomic.AtomicBoolean bereinigung = new java.util.concurrent.atomic.AtomicBoolean();
 
     @Override
     public void onEnable() {
@@ -58,15 +60,13 @@ public final class VcExtensionPlugin extends JavaPlugin implements Listener {
         banStore = new BanStore(this);
         banStore.load();
         loadNameCache();
+        auftraege = new de.lightrixx.vcextension.store.VcAuftraege();
 
         voiceManager = new VoiceManager(this, muteStore, banStore);
         voiceManager.setLogger(s -> getSLF4JLogger().info(s));
 
         // Nach Voicechat-Serverstart abgelaufene Einträge sofort säubern.
-        voiceManager.setOnReady(() -> {
-            muteStore.purgeExpired();
-            banStore.purgeExpired();
-        });
+        voiceManager.setOnReady(this::saeubern);
 
         // Beim Bukkit-Service registrieren (depend: [voicechat] sorgt für Ladereihenfolge).
         try {
@@ -100,24 +100,26 @@ public final class VcExtensionPlugin extends JavaPlugin implements Listener {
         register("vc-list", list);
         register("vc-status", status);
         register("vc-reload", reload);
+        var verwaltung = new de.lightrixx.vcextension.command.VerwaltungCommand(this);
+        register("vcextension", verwaltung);
+        register("vc-punishments", verwaltung);
+        register("vc-history", verwaltung);
 
         getServer().getPluginManager().registerEvents(this, this);
 
         // Dateiänderungen nicht auf dem Voice-Paketpfad ausführen.
-        getServer().getScheduler().runTaskTimerAsynchronously(this, () -> {
-            try {
-                muteStore.purgeExpired();
-                banStore.purgeExpired();
-            } catch (Exception e) {
-                getSLF4JLogger().warn("Abgelaufene Voice-Strafen konnten nicht aus den Dateien entfernt werden.", e);
-            }
-        }, 1200L, 1200L);
+        getServer().getScheduler().runTaskTimer(this, this::saeubern, 1200L, 1200L);
 
         getSLF4JLogger().info("VcExtension aktiviert.");
     }
 
     @Override
     public void onDisable() {
+        if (auftraege != null) {
+            try { auftraege.close(); }
+            catch (InterruptedException failure) { Thread.currentThread().interrupt(); getSLF4JLogger().error("Warten auf Voice-Speicheraufträge unterbrochen.", failure); }
+            catch (IllegalStateException failure) { getSLF4JLogger().error("Voice-Speicheraufträge noch nicht beendet.", failure); }
+        }
         if (voiceManager != null) {
             voiceManager.clear();
         }
@@ -169,10 +171,10 @@ public final class VcExtensionPlugin extends JavaPlugin implements Listener {
         var nextSettings = VcEinstellungen.laden(new File(getDataFolder(), "config.yml"), getResource("config.yml"));
         synchronized (muteStore) {
             synchronized (banStore) {
-                var nextMutes = muteStore.readEntries();
-                var nextBans = banStore.readEntries();
-                muteStore.useLoadedEntries(nextMutes);
-                banStore.useLoadedEntries(nextBans);
+                var nextMutes = muteStore.readBestand();
+                var nextBans = banStore.readBestand();
+                muteStore.useLoadedBestand(nextMutes);
+                banStore.useLoadedBestand(nextBans);
                 settings = nextSettings;
             }
         }
@@ -192,6 +194,36 @@ public final class VcExtensionPlugin extends JavaPlugin implements Listener {
 
     public String defaultReason() {
         return settings().getString("default-reason", "Kein Grund angegeben");
+    }
+
+    public String grund(String input) {
+        String value = input.isBlank() ? defaultReason() : input;
+        if (value.startsWith("@")) {
+            value = settings().getString("reasons." + value.substring(1));
+            if (value == null) throw new IllegalArgumentException("Diese Grundvorlage gibt es nicht.");
+        }
+        if (value.length() > 1024 || value.codePoints().anyMatch(Character::isISOControl)) throw new IllegalArgumentException("Ein Grund darf höchstens 1024 Zeichen und keine Steuerzeichen enthalten.");
+        return value;
+    }
+
+    public <T> void speichern(org.bukkit.command.CommandSender sender, java.util.concurrent.Callable<T> operation, java.util.function.Consumer<T> danach) {
+        auftraege.ausfuehren(operation).whenComplete((result, failure) -> {
+            if (!isEnabled()) return;
+            try { getServer().getScheduler().runTask(this, () -> {
+                if (failure != null) {
+                    var cause = failure instanceof java.util.concurrent.CompletionException && failure.getCause() != null ? failure.getCause() : failure;
+                    getSLF4JLogger().warn("Voice-Änderung für {} nicht übernommen.", sender.getName(), cause);
+                    sender.sendMessage(msg(cause instanceof java.util.concurrent.RejectedExecutionException ? "queue-full" : "save-failed"));
+                } else danach.accept(result);
+            }); } catch (org.bukkit.plugin.IllegalPluginAccessException stopping) { getSLF4JLogger().debug("Antwort während des Stopps verworfen.", stopping); }
+        });
+    }
+    private void saeubern() {
+        if (auftraege == null || !bereinigung.compareAndSet(false, true)) return;
+        auftraege.ausfuehren(() -> { muteStore.purgeExpired(); banStore.purgeExpired(); return null; }).whenComplete((result, failure) -> {
+            bereinigung.set(false);
+            if (failure != null) getSLF4JLogger().warn("Abgelaufene Voice-Strafen konnten nicht bereinigt werden.", failure);
+        });
     }
 
     // ---------- Spieler-Auflösung (online + offline) ----------

@@ -35,28 +35,23 @@ public final class UnmuteCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage(Nachrichten.text("<red>Spieler '{name}' ist auf diesem Server nicht bekannt.", Map.of("name", args[0])));
             return true;
         }
-        String scope = args.length >= 2 ? args[1] : "all";
-        boolean ok;
-        String scopeDisplay;
+        String scope;
         try {
-            if (scope.equalsIgnoreCase("all")) {
-                ok = plugin.mutes().unmuteAll(target.getUniqueId());
-                scopeDisplay = "überall/alle Gruppen";
-            } else {
-                ok = plugin.mutes().unmute(target.getUniqueId(), scope);
-                scopeDisplay = scope.equalsIgnoreCase("everywhere") ? "überall" : scope;
-            }
-        } catch (IllegalStateException failure) {
-            sender.sendMessage(Nachrichten.text("<red>Der Mute konnte nicht gespeichert werden und bleibt aktiv. Details stehen im Serverlog."));
-            return true;
-        }
-        if (!ok) {
-            String name = target.getName() != null ? target.getName() : args[0];
-            sender.sendMessage(Nachrichten.text("<yellow>{name} ist hier nicht stummgeschaltet.", Map.of("name", name)));
-            return true;
-        }
+            if (args.length == 1) scope = "all";
+            else if (args[1].startsWith("\"")) {
+                var group = de.lightrixx.vcextension.util.GruppenArgument.lesen(args, 1);
+                if (group.danach() != args.length) throw new IllegalArgumentException("Zusätzliche Argumente");
+                scope = group.name();
+            } else scope = String.join(" ", java.util.Arrays.copyOfRange(args, 1, args.length));
+        } catch (IllegalArgumentException failure) { sender.sendMessage(plugin.msg("group-syntax")); return true; }
         String name = target.getName() != null ? target.getName() : plugin.cachedName(target.getUniqueId());
-        sender.sendMessage(Nachrichten.text(plugin.msg("unmute-ok", Map.of("target", name, "scope", scopeDisplay))));
+        String display = scope.equalsIgnoreCase("all") ? "überall/alle Gruppen" : scope;
+        String actor = sender.getName();
+        var expected = plugin.mutes().get(target.getUniqueId());
+        plugin.speichern(sender, () -> plugin.mutes().unmute(target.getUniqueId(), scope, actor, expected), ok -> {
+            if (ok) sender.sendMessage(plugin.msg("unmute-ok", Map.of("target", name, "scope", display)));
+            else sender.sendMessage(plugin.msg("not-muted", Map.of("player", name)));
+        });
         return true;
     }
 
@@ -77,7 +72,7 @@ public final class UnmuteCommand implements CommandExecutor, TabCompleter {
             if (api != null) {
                 for (Group g : api.getGroups()) {
                     if (g.getName().toLowerCase(Locale.ROOT).startsWith(low)) {
-                        out.add(g.getName());
+                        out.add(de.lightrixx.vcextension.util.GruppenArgument.vervollstaendigen(g.getName()));
                     }
                 }
             }

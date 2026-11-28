@@ -22,7 +22,7 @@ public final class UnbanCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        if (args.length < 1) {
+        if (args.length != 1) {
             sender.sendMessage(Nachrichten.text("<red>Benutzung: /vc-unban <Spieler>"));
             return true;
         }
@@ -31,19 +31,13 @@ public final class UnbanCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage(Nachrichten.text("<red>Spieler '{name}' ist auf diesem Server nicht bekannt.", Map.of("name", args[0])));
             return true;
         }
-        boolean ok;
-        try {
-            ok = plugin.bans().unban(target.getUniqueId());
-        } catch (IllegalStateException failure) {
-            sender.sendMessage(Nachrichten.text("<red>Der Voice-Ban konnte nicht gespeichert werden und bleibt aktiv. Details stehen im Serverlog."));
-            return true;
-        }
         String name = target.getName() != null ? target.getName() : plugin.cachedName(target.getUniqueId());
-        if (!ok) {
-            sender.sendMessage(Nachrichten.text("<yellow>{name} hat keinen Voice-Ban.", Map.of("name", name)));
-            return true;
-        }
-        sender.sendMessage(Nachrichten.text(plugin.msg("unban-ok", Map.of("target", name))));
+        var expected = plugin.bans().get(target.getUniqueId());
+        String actor = sender.getName();
+        plugin.speichern(sender, () -> plugin.bans().unban(target.getUniqueId(), actor, expected), ok -> {
+            if (ok) sender.sendMessage(plugin.msg("unban-ok", Map.of("target", name)));
+            else sender.sendMessage(plugin.msg("not-banned", Map.of("player", name)));
+        });
         return true;
     }
 

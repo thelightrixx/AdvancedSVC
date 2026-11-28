@@ -30,36 +30,30 @@ public final class ListCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage(Nachrichten.text(plugin.msg("no-voicechat")));
             return true;
         }
-        Collection<Group> groups = api.getGroups();
-        if (groups.isEmpty()) {
-            sender.sendMessage(Nachrichten.text("<gray>Aktuell gibt es keine aktiven Voice-Gruppen."));
-            return true;
+        int page;
+        try { page = args.length == 0 ? 1 : Integer.parseInt(args[0]); }
+        catch (NumberFormatException failure) { sender.sendMessage(plugin.msg("groups-syntax")); return true; }
+        var groups = api.getGroups().stream().sorted(java.util.Comparator.comparing(Group::getName, String.CASE_INSENSITIVE_ORDER).thenComparing(Group::getId)).toList();
+        int pages = Math.max(1, (groups.size() + 9) / 10);
+        if (args.length > 1 || page < 1 || page > pages) { sender.sendMessage(plugin.msg("groups-syntax")); return true; }
+        var selected = groups.subList((page - 1) * 10, Math.min(page * 10, groups.size()));
+        var members = new java.util.HashMap<java.util.UUID, java.util.List<String>>();
+        var counts = new java.util.HashMap<java.util.UUID, Integer>();
+        selected.forEach(g -> members.put(g.getId(), new java.util.ArrayList<>()));
+        for (Player player : plugin.getServer().getOnlinePlayers()) {
+            var connection = api.getConnectionOf(player.getUniqueId());
+            var group = connection == null ? null : connection.getGroup();
+            if (group == null || !members.containsKey(group.getId())) continue;
+            counts.merge(group.getId(), 1, Integer::sum);
+            var names = members.get(group.getId()); if (names.size() < 20) names.add(player.getName());
         }
-        sender.sendMessage(Nachrichten.text("<dark_gray><strikethrough>-----<reset> <aqua>Voice-Gruppen (" + groups.size() + ") <dark_gray><strikethrough>-----"));
-        for (Group g : groups) {
-            StringBuilder members = new StringBuilder();
-            int count = 0;
-            for (Player p : plugin.getServer().getOnlinePlayers()) {
-                String current = plugin.voice().currentGroupName(p.getUniqueId());
-                if (current != null && current.equalsIgnoreCase(g.getName())) {
-                    if (count > 0) {
-                        members.append(", ");
-                    }
-                    members.append(p.getName());
-                    count++;
-                }
-            }
-            String flags = "";
-            if (g.isPersistent()) {
-                flags += " <dark_gray>[<gray>P<dark_gray>]";
-            }
-            if (g.hasPassword()) {
-                flags += " <dark_gray>[<gold>🔒<dark_gray>]";
-            }
-            sender.sendMessage(Nachrichten.text("<aqua>• <yellow>{group} <gray>({count})" + flags, Map.of("group", g.getName(), "count", Integer.toString(count))));
-            if (count > 0) {
-                sender.sendMessage(Nachrichten.text("<dark_gray>  └ <yellow>{members}", Map.of("members", members.toString())));
-            }
+        sender.sendMessage(plugin.msg("groups-title", Map.of("count", String.valueOf(groups.size()), "page", String.valueOf(page), "pages", String.valueOf(pages))));
+        for (var group : selected) {
+            var names = members.get(group.getId()); names.sort(String.CASE_INSENSITIVE_ORDER);
+            int count = counts.getOrDefault(group.getId(), 0);
+            sender.sendMessage(plugin.msg("groups-row", Map.of("group", group.getName(), "id", group.getId().toString(), "count", String.valueOf(count),
+                    "persistent", group.isPersistent() ? "ja" : "nein", "password", group.hasPassword() ? "ja" : "nein",
+                    "members", names.isEmpty() ? "keine" : String.join(", ", names) + (count > 20 ? " …" : ""))));
         }
         return true;
     }

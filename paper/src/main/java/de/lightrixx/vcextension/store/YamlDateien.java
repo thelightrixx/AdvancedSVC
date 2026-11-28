@@ -19,7 +19,12 @@ public final class YamlDateien {
     public static YamlConfiguration laden(File file) {
         var yaml = new YamlConfiguration();
         try {
-            yaml.load(file);
+            if (Files.size(file.toPath()) > 4 * 1024 * 1024) throw new IOException("YAML-Datei größer als 4 MiB.");
+            String text = Files.readString(file.toPath(), StandardCharsets.UTF_8);
+            var options = new org.yaml.snakeyaml.LoaderOptions();
+            options.setAllowDuplicateKeys(false); options.setMaxAliasesForCollections(0); options.setCodePointLimit(4 * 1024 * 1024);
+            new org.yaml.snakeyaml.Yaml(new org.yaml.snakeyaml.constructor.SafeConstructor(options)).load(text);
+            yaml.loadFromString(text);
             return yaml;
         } catch (Exception failure) {
             throw new IllegalStateException("Ungültige YAML-Datei bleibt unverändert: " + file, failure);

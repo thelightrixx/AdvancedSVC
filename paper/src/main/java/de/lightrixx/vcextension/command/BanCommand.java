@@ -98,9 +98,8 @@ public final class BanCommand implements CommandExecutor, TabCompleter {
             durationDisplay = DurationFormat.formatDuration(duration);
         }
         String reason = join(args, reasonStart);
-        if (reason.isBlank()) {
-            reason = plugin.defaultReason();
-        }
+        try { reason = plugin.grund(reason); }
+        catch (IllegalArgumentException failure) { sender.sendMessage(plugin.msg("reason-invalid")); return true; }
 
         BanStore.BanEntry existing = plugin.bans().get(target.getUniqueId());
         if (existing != null) {
@@ -112,20 +111,12 @@ public final class BanCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        try {
-            plugin.bans().ban(target.getUniqueId(), expiresAt, reason, sender.getName());
-        } catch (IllegalStateException failure) {
-            sender.sendMessage(Nachrichten.text("<red>Die Änderung konnte nicht gespeichert werden. Der bisherige Stand gilt weiter; Details stehen im Serverlog."));
-            return true;
-        }
-        // Sofort aus der Gruppe werfen (wenn Voice bereit und verbunden)
-        if (plugin.voice().api() != null) {
-            plugin.voice().leaveGroup(target.getUniqueId());
-        }
-        sender.sendMessage(Nachrichten.text(plugin.msg("ban-ok", Map.of("target", displayName, "duration", durationDisplay))));
-        if (onlineTarget != null) {
-            onlineTarget.sendMessage(Nachrichten.text(plugin.msg("ban-target", Map.of("duration", durationDisplay, "reason", reason))));
-        }
+        String grund = reason, actor = sender.getName();
+        plugin.speichern(sender, () -> { plugin.bans().banIfAbsent(target.getUniqueId(), expiresAt, grund, actor); return true; }, ok -> {
+            if (plugin.voice().api() != null) plugin.voice().leaveGroup(target.getUniqueId());
+            sender.sendMessage(plugin.msg("ban-ok", Map.of("target", displayName, "duration", durationDisplay)));
+            if (onlineTarget != null && onlineTarget.isOnline()) onlineTarget.sendMessage(plugin.msg("ban-target", Map.of("duration", durationDisplay, "reason", grund)));
+        });
         return true;
     }
 
