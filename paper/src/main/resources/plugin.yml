@@ -1,6 +1,6 @@
-name: VcExtension
+name: AdvancedSVC
 version: '${project.version}'
-main: de.lightrixx.vcextension.VcExtensionPlugin
+main: de.lightrixx.advancedsvc.AdvancedSVCPlugin
 api-version: '${api.version}'
 folia-supported: false
 description: Admin-Erweiterung für Simple Voice Chat (AdminJoin, Voice-Mute, Voice-Kick, Voice-Ban).
@@ -8,97 +8,100 @@ authors: [lightrixx]
 load: POSTWORLD
 depend: [voicechat]
 commands:
-  vc-adminjoin:
+  asvc-adminjoin:
     description: Tritt als Admin einer Voice-Gruppe bei (Passwort wird umgangen).
-    usage: /vc-adminjoin <Gruppenname>
-    permission: vc-extension.adminjoin
+    usage: /asvc-adminjoin <Gruppenname>
+    permission: advancedsvc.adminjoin
     permission-message: "§cDazu hast du keine Berechtigung."
-  vc-mute:
+  asvc-mute:
     description: Mutet einen Spieler im VoiceChat (Gruppe oder überall).
-    usage: /vc-mute <Spieler> <Gruppenname|everywhere> [Dauer] [Grund]
-    permission: vc-extension.mute
+    usage: /asvc-mute <Spieler> <Gruppenname|everywhere> [Dauer] [Grund]
+    permission: advancedsvc.mute
     permission-message: "§cDazu hast du keine Berechtigung."
-  vc-unmute:
+  asvc-unmute:
     description: Hebt einen Voice-Mute auf.
-    usage: /vc-unmute <Spieler> [Gruppenname|everywhere|all]
-    permission: vc-extension.unmute
+    usage: /asvc-unmute <Spieler> [Gruppenname|everywhere|all]
+    permission: advancedsvc.unmute
     permission-message: "§cDazu hast du keine Berechtigung."
-  vc-kick:
+  asvc-kick:
     description: Wirft einen Spieler aus seiner aktuellen Voice-Gruppe.
-    usage: /vc-kick <Spieler> [Grund]
-    permission: vc-extension.kick
+    usage: /asvc-kick <Spieler> [Grund]
+    permission: advancedsvc.kick
     permission-message: "§cDazu hast du keine Berechtigung."
-  vc-ban:
+  asvc-ban:
     description: Sperrt einen Spieler zeitweise vom VoiceChat aus.
-    usage: /vc-ban <Spieler> [Dauer|perm] [Grund]
-    permission: vc-extension.ban
+    usage: /asvc-ban <Spieler> [Dauer|perm] [Grund]
+    permission: advancedsvc.ban
     permission-message: "§cDazu hast du keine Berechtigung."
-  vc-unban:
+  asvc-unban:
     description: Hebt einen Voice-Ban auf.
-    usage: /vc-unban <Spieler>
-    permission: vc-extension.unban
+    usage: /asvc-unban <Spieler>
+    permission: advancedsvc.unban
     permission-message: "§cDazu hast du keine Berechtigung."
-  vc-list:
+  asvc-list:
     description: Listet alle aktiven Voice-Gruppen auf.
-    usage: /vc-list [Seite]
-    permission: vc-extension.list
+    usage: /asvc-list [Seite]
+    permission: advancedsvc.list
     permission-message: "§cDazu hast du keine Berechtigung."
-  vc-status:
+  asvc-status:
     description: Zeigt Voice-Status eines Spielers (Gruppe, Mute, Ban).
-    usage: /vc-status [Spieler]
-    permission: vc-extension.status
+    usage: /asvc-status [Spieler]
+    permission: advancedsvc.status
     permission-message: "§cDazu hast du keine Berechtigung."
-  vc-reload:
-    description: Lädt die VcExtension-Konfiguration neu.
-    usage: /vc-reload
-    permission: vc-extension.reload
+  asvc-reload:
+    description: Lädt die AdvancedSVC-Konfiguration neu.
+    usage: /asvc-reload
+    permission: advancedsvc.reload
     permission-message: "§cDazu hast du keine Berechtigung."
-  vcextension:
+  advancedsvc:
     description: Hilfe, Version, Diagnose und Neuladen.
-    usage: /vcextension help
-    aliases: [vce]
-  vc-punishments:
+    usage: /advancedsvc help
+    aliases: [asvc]
+  asvc-punishments:
     description: Aktive Voice-Mutes und Bans mit Grund anzeigen.
-    usage: /vc-punishments [all|mute|ban] [Seite]
-    permission: vc-extension.punishments
-  vc-history:
+    usage: /asvc-punishments [all|mute|ban] [Seite]
+    permission: advancedsvc.punishments
+  asvc-history:
     description: Gespeicherte Änderungen und Abläufe der Voice-Strafen anzeigen.
-    usage: /vc-history <Spieler|UUID> [Seite]
-    permission: vc-extension.history
+    usage: /asvc-history <Spieler|UUID> [Seite]
+    permission: advancedsvc.history
 permissions:
-  vc-extension.history: { description: Darf den Voice-Strafverlauf lesen., default: op }
-  vc-extension.punishments: { description: Darf alle aktiven Voice-Strafen lesen., default: op }
-  vc-extension.adminjoin: { description: Darf jeder Voice-Gruppe per AdminJoin beitreten., default: op }
-  vc-extension.mute: { description: Darf Spieler im VoiceChat muten., default: op }
-  vc-extension.unmute: { description: Darf Voice-Mutes aufheben., default: op }
-  vc-extension.kick: { description: Darf Spieler aus Voice-Gruppen kicken., default: op }
-  vc-extension.ban: { description: Darf Spieler vom VoiceChat aussperren., default: op }
-  vc-extension.ban.perm: { description: Darf dauerhafte Voice-Bans setzen., default: op }
-  vc-extension.unban: { description: Darf Voice-Bans aufheben., default: op }
-  vc-extension.list: { description: Darf Voice-Gruppen auflisten., default: op }
-  vc-extension.status: { description: Darf Voice-Status einsehen., default: op }
-  vc-extension.reload: { description: Darf die Config neu laden., default: op }
-  vc-extension.bypass: { description: Schutz vor Voice-Mute/Kick/Ban., default: op }
-  vc-extension.admin:
+  advancedsvc.update: { description: Updates prüfen und bestätigt für den nächsten Start vorbereiten., default: op }
+  advancedsvc.history: { description: Darf den Voice-Strafverlauf lesen., default: op }
+  advancedsvc.punishments: { description: Darf alle aktiven Voice-Strafen lesen., default: op }
+  advancedsvc.adminjoin: { description: Darf jeder Voice-Gruppe per AdminJoin beitreten., default: op }
+  advancedsvc.mute: { description: Darf Spieler im VoiceChat muten., default: op }
+  advancedsvc.unmute: { description: Darf Voice-Mutes aufheben., default: op }
+  advancedsvc.kick: { description: Darf Spieler aus Voice-Gruppen kicken., default: op }
+  advancedsvc.ban: { description: Darf Spieler vom VoiceChat aussperren., default: op }
+  advancedsvc.ban.perm: { description: Darf dauerhafte Voice-Bans setzen., default: op }
+  advancedsvc.unban: { description: Darf Voice-Bans aufheben., default: op }
+  advancedsvc.list: { description: Darf Voice-Gruppen auflisten., default: op }
+  advancedsvc.status: { description: Darf Voice-Status einsehen., default: op }
+  advancedsvc.reload: { description: Darf die Config neu laden., default: op }
+  advancedsvc.bypass: { description: Schutz vor Voice-Mute/Kick/Ban., default: op }
+  advancedsvc.admin:
     description: Alle Voice-Adminrechte (ohne Bypass-Immunität).
     default: op
     children:
-      vc-extension.adminjoin: true
-      vc-extension.mute: true
-      vc-extension.unmute: true
-      vc-extension.kick: true
-      vc-extension.ban: true
-      vc-extension.ban.perm: true
-      vc-extension.unban: true
-      vc-extension.list: true
-      vc-extension.status: true
-      vc-extension.history: true
-      vc-extension.punishments: true
-      vc-extension.reload: true
-  vc-extension.*:
+      advancedsvc.update: true
+      advancedsvc.adminjoin: true
+      advancedsvc.mute: true
+      advancedsvc.unmute: true
+      advancedsvc.kick: true
+      advancedsvc.ban: true
+      advancedsvc.ban.perm: true
+      advancedsvc.unban: true
+      advancedsvc.list: true
+      advancedsvc.status: true
+      advancedsvc.history: true
+      advancedsvc.punishments: true
+      advancedsvc.reload: true
+  advancedsvc.*:
     description: Alle Rechte inkl. Bypass-Immunität (vorsichtig vergeben).
     default: op
     children:
-      vc-extension.admin: true
-      vc-extension.bypass: true
-website: https://thelightrixx.github.io/VcExtension/
+      advancedsvc.admin: true
+      advancedsvc.bypass: true
+
+website: https://thelightrixx.github.io/AdvancedSVC/

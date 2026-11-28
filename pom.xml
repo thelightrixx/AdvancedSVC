@@ -2,12 +2,12 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>de.lightrixx</groupId>
-  <artifactId>vcextension-parent</artifactId>
+  <artifactId>advancedsvc-parent</artifactId>
   <version>v1.2.1</version>
   <packaging>pom</packaging>
-  <name>VcExtension (Parent)</name>
+  <name>AdvancedSVC (Parent)</name>
   <description>Administration für Simple Voice Chat mit Gruppenbeitritt, Mute, Kick und Ban.</description>
-  <url>https://github.com/thelightrixx/VcExtension</url>
+  <url>https://github.com/thelightrixx/AdvancedSVC</url>
   <licenses>
     <license>
       <name>MIT License</name>
@@ -143,7 +143,7 @@
             <forceCreation>true</forceCreation>
             <archive>
               <manifestEntries>
-                <Implementation-Title>VcExtension</Implementation-Title>
+                <Implementation-Title>AdvancedSVC</Implementation-Title>
                 <Implementation-Version>${project.version}</Implementation-Version>
               </manifestEntries>
             </archive>

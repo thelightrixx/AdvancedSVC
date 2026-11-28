@@ -3,10 +3,10 @@
   <modelVersion>4.0.0</modelVersion>
   <parent>
     <groupId>de.lightrixx</groupId>
-    <artifactId>vcextension-parent</artifactId>
+    <artifactId>advancedsvc-parent</artifactId>
     <version>v1.2.1</version>
   </parent>
-  <artifactId>vcextension-common</artifactId>
-  <name>VcExtension (Common)</name>
+  <artifactId>advancedsvc-common</artifactId>
+  <name>AdvancedSVC (Common)</name>
   <build />
 </project>

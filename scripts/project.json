@@ -1,6 +1,6 @@
 {
-  "name": "VcExtension",
-  "repository": "thelightrixx/VcExtension",
+  "name": "AdvancedSVC",
+  "repository": "thelightrixx/AdvancedSVC",
   "reference": "PunishSystem",
   "javaRelease": 21,
   "buildJdk": 25,
