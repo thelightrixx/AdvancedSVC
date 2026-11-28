@@ -13,17 +13,19 @@ import java.nio.file.StandardOpenOption;
 
 /** Liest YAML ohne stillen Fallback und sichert beim Speichern die vorherige Datei. */
 public final class YamlDateien {
+    private static final int MAX_BYTES = 4 * 1024 * 1024;
     private YamlDateien() {
     }
 
     public static YamlConfiguration laden(File file) {
         var yaml = new YamlConfiguration();
         try {
-            if (Files.size(file.toPath()) > 4 * 1024 * 1024) throw new IOException("YAML-Datei größer als 4 MiB.");
+            if (Files.size(file.toPath()) > MAX_BYTES) throw new IOException("YAML-Datei größer als 4 MiB.");
             String text = Files.readString(file.toPath(), StandardCharsets.UTF_8);
             var options = new org.yaml.snakeyaml.LoaderOptions();
-            options.setAllowDuplicateKeys(false); options.setMaxAliasesForCollections(0); options.setCodePointLimit(4 * 1024 * 1024);
+            options.setAllowDuplicateKeys(false); options.setMaxAliasesForCollections(0); options.setCodePointLimit(MAX_BYTES);
             new org.yaml.snakeyaml.Yaml(new org.yaml.snakeyaml.constructor.SafeConstructor(options)).load(text);
+            yaml.options().codePointLimit(MAX_BYTES);
             yaml.loadFromString(text);
             return yaml;
         } catch (Exception failure) {
@@ -32,11 +34,13 @@ public final class YamlDateien {
     }
 
     public static void speichern(YamlConfiguration yaml, File file) throws IOException {
+        byte[] content = yaml.saveToString().getBytes(StandardCharsets.UTF_8);
+        if (content.length > MAX_BYTES) throw new IOException("YAML-Datei würde größer als 4 MiB; bisheriger Stand und Sicherung bleiben erhalten: " + file);
         var target = file.toPath().toAbsolutePath().normalize();
         Files.createDirectories(target.getParent());
         var temporary = Files.createTempFile(target.getParent(), target.getFileName().toString(), ".tmp");
         try {
-            Files.writeString(temporary, yaml.saveToString(), StandardCharsets.UTF_8, StandardOpenOption.WRITE,
+            Files.write(temporary, content, StandardOpenOption.WRITE,
                     StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.SYNC);
             if (Files.exists(target)) {
                 Files.copy(target, target.resolveSibling(target.getFileName() + ".bak"), StandardCopyOption.REPLACE_EXISTING);

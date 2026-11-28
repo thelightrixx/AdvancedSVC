@@ -1,4 +1,4 @@
-# VcExtension v1.2.0
+# VcExtension v1.2.1
 
 VcExtension ergänzt Simple Voice Chat um Gruppenverwaltung, Mutes, Kicks und Bans. Voice-Strafen betreffen den Sprachchat; ein Voice-Kick entfernt den Spieler aus seiner Gruppe, ohne ihn vom Minecraft-Server zu trennen.
 
@@ -30,13 +30,15 @@ Mit `/vc-punishments all` siehst du aktive Mutes und Bans, mit `/vc-history Alex
 
 Für Gruppennamen mit Leerzeichen verwende etwa `/vc-mute Alex "Raid Team" 30m @spam`. Grundvorlagen stehen unter `reasons` in `config.yml`. `/vce help`, `version` und `diagnostics` ergänzen die bisherigen Einzelbefehle. Gruppen- und Straflisten haben Seiten.
 
+Schreibänderungen werden vor dem Ersetzen gegen die Lesegrenze von 4 MiB je YAML-Datei geprüft. Eine zu große Änderung lässt den bisherigen Stand und seine Sicherung erhalten.
+
 ## Nachlesen
 
 Im [Handbuch](https://thelightrixx.github.io/VcExtension/) stehen [erste Schritte](docs/index.html#/schnellstart), [Rechte](docs/index.html#/rechte), [Dauern](docs/index.html#/funktionsweise/dauern) und [Fehlerbehebung](docs/index.html#/fehlerbehebung). `docs/index.html` funktioniert auch offline.
 
 ## Download und eigener Build
 
-Im [Release v1.2.0](https://github.com/thelightrixx/VcExtension/releases/tag/v1.2.0) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
+Im [Release v1.2.1](https://github.com/thelightrixx/VcExtension/releases/tag/v1.2.1) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
 
 Zum Bauen brauchst du JDK 25 oder neuer und Python ab 3.10. Unter Windows führt `build_all_jars.bat nobump ci` alle Prüfungen aus und stellt die Ergebnisse in `dist/` bereit. Maven wird gefunden oder als Version 3.9.11 heruntergeladen. Die [Entwicklungsanleitung](docs/index.html#/projektstandard) beschreibt auch den Build unter Linux und macOS. Ein Build erhöht keine Versionsnummer.
 
