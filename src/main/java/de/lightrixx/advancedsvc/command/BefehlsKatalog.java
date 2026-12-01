@@ -2,7 +2,7 @@ package de.lightrixx.advancedsvc.command;
 
 import java.util.List;
 
-/** Aus scripts/project.json erzeugt; mit sync-standard.py aktualisieren. */
+/** Befehle, Argumente und Rechte dieses Plugins. */
 public final class BefehlsKatalog {
     private BefehlsKatalog() { }
     public static final String WURZEL = "advancedsvc";
